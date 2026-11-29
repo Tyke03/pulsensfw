@@ -1,0 +1,79 @@
+{
+  "slug": "wan-video",
+  "type": "ai_app",
+  "name": "Wan2.1 / Wan2.2 (Alibaba Open Video)",
+  "url": "https://github.com/Wan-Video/Wan2.1",
+  "affiliate_url": null,
+  "affiliate_status": "no_program",
+  "monetization_methods": [
+    "none"
+  ],
+  "summary": "State-of-the-art Apache-2.0 open-weight text-to-video and image-to-video diffusion model family running locally inside ComfyUI on consumer GPUs.",
+  "tags": [
+    "local",
+    "image",
+    "open-source",
+    "privacy"
+  ],
+  "ranking_rationale": "Current gold-standard open-weight local video model (1.3B & 14B) with massive community LoRA support in ComfyUI (trade-off: 14B flagship weights require 16–24GB+ VRAM or heavy quantization for reasonable render times).",
+  "pricing": {
+    "model": "100% free open-weight video model",
+    "free_tier": "100% free open-source",
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Pricing and promos change frequently; verify directly at official checkout."
+  },
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "score": 8.6,
+  "pros": [
+    "Current gold-standard open-weight local video model (1.3B & 14B) with massive community LoRA support in ComfyUI",
+    "100% private offline execution—1.3B/quantized GGUF weights run even on 8–12GB VRAM",
+    "Apache-2.0 open-source license"
+  ],
+  "cons": [
+    "14B flagship weights require 16–24GB+ VRAM or heavy quantization for reasonable render times",
+    "Requires ComfyUI or Python workflow setup"
+  ],
+  "image": {
+    "src": "/media/entities/ai/wan-video.webp",
+    "alt": "Wan2.1 / Wan2.2 (Alibaba Open Video) logo and brand card",
+    "source_url": "https://github.com/Wan-Video/Wan2.1",
+    "license": "brand-kit",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "Local AI",
+      "source_url": "https://github.com/Wan-Video/Wan2.1",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Access model",
+      "value": "100% free open-weight video model",
+      "source_url": "https://github.com/Wan-Video/Wan2.1",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Platforms",
+      "value": "Windows, Linux",
+      "source_url": "https://github.com/Wan-Video/Wan2.1",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Primary domain",
+      "value": "github.com",
+      "source_url": "https://github.com/Wan-Video/Wan2.1",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-30"
+}

@@ -1,0 +1,79 @@
+{
+  "slug": "stockroom",
+  "type": "site",
+  "name": "The Stockroom",
+  "url": "https://www.stockroom.com",
+  "affiliate_url": null,
+  "affiliate_status": "program_found_signup_queued",
+  "monetization_methods": [
+    "affiliate"
+  ],
+  "summary": "Iconic Los Angeles manufacturer & boutique (founded by Joel Tucker in 1989) crafting professional leather restraints, heavy rubber, and studio-grade BDSM gear.",
+  "tags": [
+    "bdsm",
+    "fetish",
+    "kink",
+    "store"
+  ],
+  "ranking_rationale": "First-party LA leather & metal workshop trusted by professional dungeons and film studios for 35+ years (trade-off: professional-grade leather & stainless hardware commands premium prices).",
+  "pricing": {
+    "model": "First-party BDSM gear store",
+    "free_tier": null,
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Pricing and promos change frequently; verify directly at official checkout."
+  },
+  "platforms": [
+    "Web",
+    "Mobile web"
+  ],
+  "score": 8.7,
+  "pros": [
+    "First-party LA leather & metal workshop trusted by professional dungeons and film studios for 35+ years",
+    "Heirloom-grade rivets, locking cuffs, paddles & custom latex line (Syren)",
+    "Discreet shipping & honest material specs"
+  ],
+  "cons": [
+    "Professional-grade leather & stainless hardware commands premium prices",
+    "Hardcore BDSM catalog can overwhelm casual beginners"
+  ],
+  "image": {
+    "src": "/media/entities/sites/stockroom.webp",
+    "alt": "The Stockroom logo and brand card",
+    "source_url": "https://www.stockroom.com",
+    "license": "brand-kit",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "Niche / Fetish",
+      "source_url": "https://www.stockroom.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Access model",
+      "value": "First-party BDSM gear store",
+      "source_url": "https://www.stockroom.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Platforms",
+      "value": "Web, Mobile web",
+      "source_url": "https://www.stockroom.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Primary domain",
+      "value": "stockroom.com",
+      "source_url": "https://www.stockroom.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-30"
+}

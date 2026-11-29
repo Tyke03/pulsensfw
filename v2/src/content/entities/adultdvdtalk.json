@@ -1,0 +1,78 @@
+{
+  "slug": "adultdvdtalk",
+  "type": "site",
+  "name": "AdultDVDTalk",
+  "url": "https://www.adultdvdtalk.com",
+  "affiliate_url": null,
+  "affiliate_status": "no_program",
+  "monetization_methods": [
+    "none"
+  ],
+  "summary": "Long-running independent adult movie review database & fan forum (online since 1999) hosting tens of thousands of scene-by-scene critic & member reviews.",
+  "tags": [
+    "community",
+    "reviews",
+    "research"
+  ],
+  "ranking_rationale": "25+ years of honest, unfiltered scene-by-scene studio reviews & active industry discussion boards (trade-off: forum software looks straight out of the mid-2000s).",
+  "pricing": {
+    "model": "100% free review DB & forum",
+    "free_tier": "Completely free",
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Pricing and promos change frequently; verify directly at official checkout."
+  },
+  "platforms": [
+    "Web",
+    "Mobile web"
+  ],
+  "score": 8.4,
+  "pros": [
+    "25+ years of honest, unfiltered scene-by-scene studio reviews & active industry discussion boards",
+    "Comprehensive star & studio release database with user ratings",
+    "100% free independent community"
+  ],
+  "cons": [
+    "Forum software looks straight out of the mid-2000s",
+    "Focuses more on traditional studio VOD/DVD than TikTok/OnlyFans"
+  ],
+  "image": {
+    "src": "/media/entities/sites/adultdvdtalk.webp",
+    "alt": "AdultDVDTalk logo and brand card",
+    "source_url": "https://www.adultdvdtalk.com",
+    "license": "brand-kit",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "Directory / Forum",
+      "source_url": "https://www.adultdvdtalk.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Access model",
+      "value": "100% free review DB & forum",
+      "source_url": "https://www.adultdvdtalk.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Platforms",
+      "value": "Web, Mobile web",
+      "source_url": "https://www.adultdvdtalk.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Primary domain",
+      "value": "adultdvdtalk.com",
+      "source_url": "https://www.adultdvdtalk.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-30"
+}

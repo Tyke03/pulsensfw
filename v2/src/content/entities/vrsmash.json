@@ -1,0 +1,79 @@
+{
+  "slug": "vrsmash",
+  "type": "site",
+  "name": "VRSmash",
+  "url": "https://www.vrsmash.com",
+  "affiliate_url": null,
+  "affiliate_status": "program_found_signup_queued",
+  "monetization_methods": [
+    "affiliate"
+  ],
+  "summary": "Multi-studio VR porn aggregator & scene index organizing 180-degree headset releases across Quest, PSVR2, and PCVR.",
+  "tags": [
+    "vr",
+    "aggregator",
+    "streaming"
+  ],
+  "ranking_rationale": "Clean cross-studio VR scene discovery by headset, resolution & star (trade-off: aggregator/portal rather than an original first-party film studio).",
+  "pricing": {
+    "model": "VR scene directory & trailers",
+    "free_tier": "Free VR search & trailers",
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Pricing and promos change frequently; verify directly at official checkout."
+  },
+  "platforms": [
+    "Web",
+    "Meta Quest",
+    "PCVR"
+  ],
+  "score": 7.9,
+  "pros": [
+    "Clean cross-studio VR scene discovery by headset, resolution & star",
+    "Tracks multi-studio VR discounts & trailers",
+    "Fast dark headset-friendly web UI"
+  ],
+  "cons": [
+    "Aggregator/portal rather than an original first-party film studio",
+    "Full downloads require partner studio memberships"
+  ],
+  "image": {
+    "src": "/media/entities/sites/vrsmash.webp",
+    "alt": "VRSmash logo and brand card",
+    "source_url": "https://www.vrsmash.com",
+    "license": "brand-kit",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "VR Studio",
+      "source_url": "https://www.vrsmash.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Access model",
+      "value": "VR scene directory & trailers",
+      "source_url": "https://www.vrsmash.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Platforms",
+      "value": "Web, Meta Quest, PCVR",
+      "source_url": "https://www.vrsmash.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Primary domain",
+      "value": "vrsmash.com",
+      "source_url": "https://www.vrsmash.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-30"
+}

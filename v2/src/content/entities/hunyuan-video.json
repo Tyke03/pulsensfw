@@ -1,0 +1,79 @@
+{
+  "slug": "hunyuan-video",
+  "type": "ai_app",
+  "name": "HunyuanVideo",
+  "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+  "affiliate_url": null,
+  "affiliate_status": "no_program",
+  "monetization_methods": [
+    "none"
+  ],
+  "summary": "Open-weight 13B text-to-video & image-to-video foundation model powering local ComfyUI motion workflows and custom LoRA fine-tunes.",
+  "tags": [
+    "local",
+    "image",
+    "open-source",
+    "privacy"
+  ],
+  "ranking_rationale": "Strong motion coherence & broad ComfyUI/Diffusers ecosystem support, weighed against high VRAM & compute footprint per 5-second clip.",
+  "pricing": {
+    "model": "100% free open-weight model",
+    "free_tier": "100% free open-source",
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Pricing and promos change frequently; verify directly at official checkout."
+  },
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "score": 8.4,
+  "pros": [
+    "Strong motion coherence & broad ComfyUI/Diffusers ecosystem support",
+    "Runs 100% locally with FP8/GGUF quantization options",
+    "Free open weights"
+  ],
+  "cons": [
+    "High VRAM & compute footprint per 5-second clip",
+    "Developer/ComfyUI setup required"
+  ],
+  "image": {
+    "src": "/media/entities/ai/hunyuan-video.webp",
+    "alt": "HunyuanVideo logo and brand card",
+    "source_url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+    "license": "brand-kit",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "Local AI",
+      "source_url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Access model",
+      "value": "100% free open-weight model",
+      "source_url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Platforms",
+      "value": "Windows, Linux",
+      "source_url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Primary domain",
+      "value": "github.com",
+      "source_url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-30"
+}

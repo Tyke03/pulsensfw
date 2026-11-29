@@ -1,0 +1,80 @@
+{
+  "slug": "massage-rooms",
+  "type": "site",
+  "name": "MassageRooms",
+  "url": "https://www.massagerooms.com",
+  "affiliate_url": null,
+  "affiliate_status": "program_found_signup_queued",
+  "monetization_methods": [
+    "affiliate"
+  ],
+  "summary": "Polished European spa-fantasy 4K studio pairing luxury massage-parlor cinematography with top European & UK performers.",
+  "tags": [
+    "premium",
+    "studio",
+    "european",
+    "story",
+    "4k"
+  ],
+  "ranking_rationale": "Relaxing, atmospheric spa lighting & sensual slow-build pacing in 4K (trade-off: identical massage-table premise every episode).",
+  "pricing": {
+    "model": "4K spa-fantasy pass",
+    "free_tier": null,
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Pricing and promos change frequently; verify directly at official checkout."
+  },
+  "platforms": [
+    "Web",
+    "Mobile web"
+  ],
+  "score": 8.2,
+  "pros": [
+    "Relaxing, atmospheric spa lighting & sensual slow-build pacing in 4K",
+    "Top European & British female/male casts",
+    "Clean responsive streaming & downloads"
+  ],
+  "cons": [
+    "Identical massage-table premise every episode",
+    "Best value inside network pass"
+  ],
+  "image": {
+    "src": "/media/entities/sites/massage-rooms.webp",
+    "alt": "MassageRooms logo and brand card",
+    "source_url": "https://www.massagerooms.com",
+    "license": "brand-kit",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "Premium Studio",
+      "source_url": "https://www.massagerooms.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Access model",
+      "value": "4K spa-fantasy pass",
+      "source_url": "https://www.massagerooms.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Platforms",
+      "value": "Web, Mobile web",
+      "source_url": "https://www.massagerooms.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Primary domain",
+      "value": "massagerooms.com",
+      "source_url": "https://www.massagerooms.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-30"
+}
