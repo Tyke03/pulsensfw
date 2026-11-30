@@ -12,34 +12,23 @@ const LIVE_LIMIT = 8;
 /**
  * Search-events log (search-weekly, Search Engineer lane): one row per served
  * query lands in Supabase `search_events` (migration 0010, service-role only).
- * Best-effort and fail-open — a logging failure never breaks the search
- * response. Empty queries (the initial suggestion fetch, nothing typed yet)
- * are not logged. The optional WAIT-until hook keeps the write off the
- * response's critical path; without it the write is awaited inside its own
- * try/catch.
+ * Awaited inline (verified live: the background waitUntil path silently
+ * dropped the write), fail-open — a logging failure never breaks the search
+ * response, and the Supabase env simply being unset skips the write so local
+ * dev keeps working. Empty queries (the initial suggestion fetch, nothing
+ * typed yet) are not logged.
  */
-async function logSearchEvent(
-  q: string,
-  resultsShown: number,
-  waitUntil?: (p: Promise<unknown>) => void,
-): Promise<void> {
-  const write = (async () => {
-    try {
-      if (!supabaseConfigured() || !runtimeEnv('SUPABASE_SERVICE_ROLE_KEY')) return;
-      const buildId = runtimeEnv('SEARCH_INDEX_BUILD') ?? null;
-      const { error } = await supabaseAdmin()
-        .from('search_events')
-        .insert({ query: q, results_shown: resultsShown, build_id: buildId });
-      if (error) console.warn('search_events insert failed:', error.message);
-    } catch (e) {
-      console.warn('search_events insert failed:', e instanceof Error ? e.message : e);
-    }
-  })();
-  if (waitUntil) {
-    waitUntil(write);
-    return;
+async function logSearchEvent(q: string, resultsShown: number): Promise<void> {
+  try {
+    if (!supabaseConfigured() || !runtimeEnv('SUPABASE_SERVICE_ROLE_KEY')) return;
+    const buildId = runtimeEnv('SEARCH_INDEX_BUILD') ?? null;
+    const { error } = await supabaseAdmin()
+      .from('search_events')
+      .insert({ query: q, results_shown: resultsShown, build_id: buildId });
+    if (error) console.warn('search_events insert failed:', error.message);
+  } catch (e) {
+    console.warn('search_events insert failed:', e instanceof Error ? e.message : e);
   }
-  await write;
 }
 
 export const GET: APIRoute = async ({ request, cookies, locals }) => {
@@ -54,11 +43,7 @@ export const GET: APIRoute = async ({ request, cookies, locals }) => {
     ? []
     : searchCatalog(await repo.listArticles(), await repo.listCatalog(), q, type, reader).slice(0, LIVE_LIMIT);
   if (q) {
-    const waitUntil = (locals as {
-      runtime?: { ctx?: { waitUntil?: (p: Promise<unknown>) => void } };
-    }).runtime?.ctx?.waitUntil;
-    const logged = logSearchEvent(q, hits.length, waitUntil);
-    if (!waitUntil) await logged;
+    await logSearchEvent(q, hits.length);
   }
   return Response.json(
     { q, type, count: hits.length, hits },
