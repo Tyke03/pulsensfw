@@ -24,14 +24,20 @@
   "score": null,
   "pros": [],
   "cons": [],
-  "image": "https://images.xbiz.com/editor-images/news/300579/dsc04319.jpg",
+  "image": {
+    "src": "/media/entities/stars/charlotte-sins.jpg",
+    "alt": "SFW portrait of Charlotte Sins from the X3 September 2026 cover-shoot feature",
+    "source_url": "https://www.xbiz.com/news/300579/",
+    "license": "unverified-tracked",
+    "nsfw": false
+  },
   "facts": [
     {
       "key": "Born",
       "value": "August 5, 1996, Las Vegas, Nevada",
       "source_url": "https://www.iafd.com/person.rme/id=b990b67c-15b4-4013-ae51-af4834417fbf/gender=f",
       "checked": "2026-12-04",
-      "evidence_type": "database_profile",
+      "evidence_type": "aggregator",
       "notes": "IAFD and Babepedia agree exactly on date and place."
     },
     {
@@ -39,7 +45,7 @@
       "value": "2019",
       "source_url": "https://www.iafd.com/person.rme/id=b990b67c-15b4-4013-ae51-af4834417fbf/gender=f",
       "checked": "2026-12-04",
-      "evidence_type": "database_profile",
+      "evidence_type": "aggregator",
       "notes": "Both databases agree on the year; their age-at-start figures conflict (IAFD 'around 23', Babepedia 'around 22') - omitted."
     },
     {
@@ -47,7 +53,7 @@
       "value": "5'9\" (175 cm)",
       "source_url": "https://www.babepedia.com/babe/Charlotte_Sins",
       "checked": "2026-12-04",
-      "evidence_type": "database_profile",
+      "evidence_type": "aggregator",
       "notes": "IAFD and Babepedia agree. Weight and measurements conflict between the databases in format and figure - not printed."
     },
     {
@@ -63,7 +69,7 @@
       "value": "IAFD performer page; Babepedia biography; campsite.bio/charlottesins link hub",
       "source_url": "https://campsite.bio/charlottesins",
       "checked": "2026-12-04",
-      "evidence_type": "database_profile",
+      "evidence_type": "aggregator",
       "notes": "All three fetched 200 on 2026-12-04. The hub lists OnlyFans, Mynx, Pornhub, Clips4Sale, LoyalFans, ManyVids and more; individual platform handles are not verified live and stay unlinked. The self-titled site candidate charlottesinsweb.com is NOT in the hub or IAFD's website field - ownership unverified, never linked."
     },
     {
@@ -71,7 +77,7 @@
       "value": "Performer page (identity source this run); awards block lists nominations only, 2021-2026 - database lag",
       "source_url": "https://www.iafd.com/person.rme/id=b990b67c-15b4-4013-ae51-af4834417fbf/gender=f",
       "checked": "2026-12-04",
-      "evidence_type": "database_profile",
+      "evidence_type": "aggregator",
       "notes": "Its AVN/XBIZ/XRCO/Fleshbot/TEA nomination lines are attributed to IAFD. Credit counts deliberately not printed. The organizers' own records supersede the block: the XMAs' winners record has her 2026 win (see below)."
     },
     {

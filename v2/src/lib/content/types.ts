@@ -26,6 +26,8 @@ export const LICENSES = [
   'cc-by-2.0',
   'cc-by-sa-2.0',
   'public-domain',
+  /** Brent media rule 2026-12-04: tier-2 fallback, tagged + tracked in Shared/pulsensfw/media/unverified-license-tracker.md. */
+  'unverified-tracked',
   'example',
 ] as const;
 export type LicenseNote = (typeof LICENSES)[number];

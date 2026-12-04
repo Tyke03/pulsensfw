@@ -25,6 +25,8 @@ export const ENTITY_LICENSES = [
   'cc-by-2.0',
   'cc-by-sa-2.0',
   'public-domain',
+  /** Brent media rule 2026-12-04: tier-2 fallback. Licensed but license UNVERIFIED — ships only when tagged and tracked in Shared/pulsensfw/media/unverified-license-tracker.md for later replacement or removal. */
+  'unverified-tracked',
 ] as const;
 export type EntityLicense = (typeof ENTITY_LICENSES)[number];
 
@@ -116,7 +118,7 @@ export const entitySchema = z.object({
   score: z.number().min(0).max(10).nullable(),
   pros: z.array(z.string()).default([]),
   cons: z.array(z.string()).default([]),
-  /** null image = category fallback cover. Explicit images of real people are never allowed. */
+  /** null image = category fallback cover. Explicit (NSFW) images of real people are never allowed; SFW portraits need a license, and unverified-licensed images ship only under Brent's 2026-12-04 tier rule with license 'unverified-tracked' + a row in Shared/pulsensfw/media/unverified-license-tracker.md. */
   image: entityImageSchema.nullable(),
   facts: z.array(entityFactSchema).default([]),
   updated: isoDate,
