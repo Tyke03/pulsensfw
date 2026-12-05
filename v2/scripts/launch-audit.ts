@@ -58,7 +58,7 @@ console.log('');
 row('SEO', 'canonicals', 'code-complete', 'BaseLayout emits <link rel="canonical"> per page using Astro.site.');
 row('SEO', 'sitemap.xml', 'code-complete', 'src/pages/sitemap.xml.ts generates the sitemap from the content repository.');
 row('SEO', 'robots.txt', 'code-complete', 'public/robots.txt: allow-desk, disallow /api/*, /you, /concierge; sitemap listed.');
-row('SEO', 'preview noindex', 'code-complete', 'noindex pages: /search, /you, /concierge, /contact, 404s; published pages carry canonicals instead.');
+row('SEO', 'preview noindex', 'code-complete', 'noindex pages: /search, /you, /concierge, /contact, /content-removal, 404s; published pages carry canonicals instead.');
 row('SEO', 'redirects', 'live-needed', 'Cloudflare static assets `_redirects` accepted in `public/` — the file lists planned public placements at cutover (see docs/launch-readiness.md §redirects).');
 row('Content', 'sample/fixtures exclusion', 'code-complete', 'Fixtures use license "example" and stay behind REQUEST branches in dev; launch-audit lists files for exclusion.');
 row('Content', 'fabricated scores/prices', 'code-complete', 'No invented rating rows exist in grepable content; compare/related never invent (round 2C tests).');
@@ -67,7 +67,7 @@ row('Media', 'age/SFW delivery boundaries', 'mocked', 'presentImage gates explic
 row('Affiliate', 'rel="sponsored" placement', 'code-complete', 'EntityDataPanel + StarProfile use rel="sponsored noopener noreferrer" ONLY for active programs; inactive links stay plain.');
 row('Affiliate', 'disclosures', 'code-complete', '/affiliate-disclosure page exists and Footer/Sidebar render the label; affiliate is marked in rank rows.');
 row('Infra', 'Cloudflare deploy steps', 'code-complete', 'wrangler + @astrojs/cloudflare adapter configured; deploy commands live in docs/launch-readiness.md (updates: migrations, secrets, deployment, cutover, rollback).');
-row('Infra', 'migrations', 'code-complete', 'supabase/migrations: 0001 reader profiles+RLS, 0002 agent content (transactional idempotency, append-only revisions, publications view), 0003 model usage, 0004 reconciliation (hardened definer fn, grant revokes, updated_at trigger), 0005 access lockdown (function/definer EXECUTE revoked from PUBLIC+client roles → service_role; publications view security_invoker + client revocations), 0006 idempotency claim RPCs (atomic one-statement classification; required before agent publishing resumes). Apply via `supabase db push`.');
+row('Infra', 'migrations', 'code-complete', 'supabase/migrations: 0001 reader profiles+RLS, 0002 agent content (transactional idempotency, append-only revisions, publications view), 0003 model usage, 0004 reconciliation (hardened definer fn, grant revokes, updated_at trigger), 0005 access lockdown (function/definer EXECUTE revoked from PUBLIC+client roles → service_role; publications view security_invoker + client revocations), 0006 idempotency claim RPCs (atomic one-statement classification; required before agent publishing resumes), 0011 content_removal_requests (RLS closed, service-role-only takedown intake). Apply via `supabase db push`.');
 row('Infra', 'backups', 'live-needed', 'Documented per docs/launch-readiness.md §backups (pg_dump / Supabase PITR toggle) — needs a Supabase project.');
 row('Auth', 'Supabase email magic link', 'mocked', 'Round 2D implementation + unit tests; live sign-in needs the project URL + keys.');
 row('Mail', 'SES sends', 'mocked', 'SigV4 verified against the AWS official vector (unit); live send needs MAIL_* creds.');
