@@ -49,6 +49,11 @@ const notice = noticeCopy(Astro.url.searchParams.get('notice'));
 const fullTitle = reader.discreet ? SITE.discreetTitle : title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const ageFailed = Astro.url.searchParams.get('notice') === 'age-failed';
+// Gate exemption (Brent ruling 2026-12-05, Option A): the compliance page
+// must reach possibly-minor NCII victims without an 18+ click. Only this
+// route skips the overlay; NSFW stays cookie-off for the unverified reader
+// and every other route keeps the gate.
+const gateExempt = Astro.url.pathname === '/content-removal';
 ---
 <!doctype html>
 <html lang="en" data-age={reader.ageVerified ? '1' : '0'} data-nsfw={reader.nsfw ? '1' : '0'} data-discreet={reader.discreet ? '1' : '0'} data-blur={reader.blur ? '1' : '0'} class:list={{ 'is-blur': reader.blur, 'is-discreet': reader.discreet }}>
@@ -85,8 +90,8 @@ const ageFailed = Astro.url.searchParams.get('notice') === 'age-failed';
     <div class="nav-loader" aria-hidden="true">
       <svg viewBox="0 0 88 16"><path d="M1 9 H28 L34 9 L38 2 L44 14 L48 5 L52 9 H87" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </div>
-    {!reader.ageVerified && <AgeGate returnTo={returnTo} failed={ageFailed} />}
-    <div id="site" inert={!reader.ageVerified ? true : undefined}>
+    {!reader.ageVerified && !gateExempt && <AgeGate returnTo={returnTo} failed={ageFailed} />}
+    <div id="site" inert={!reader.ageVerified && !gateExempt ? true : undefined}>
       <div class="chrome">
         <Header reader={reader} topics={topics} featured={featured} section={section} returnTo={returnTo} />
         <div id="pulse-rail" class="pulse-rail" transition:persist="pulse-rail">
