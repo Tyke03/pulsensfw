@@ -1,0 +1,145 @@
+---
+import ErrorState from '../components/states/ErrorState.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { readReader } from '../lib/reader/cookies';
+import { SITE } from '../lib/site';
+import { isTicketId } from '../lib/removal/ticket';
+
+const reader = readReader(Astro.cookies, Astro.url.protocol === 'https:');
+const notice = Astro.url.searchParams.get('notice');
+const why = Astro.url.searchParams.get('why');
+const failedTrack = Astro.url.searchParams.get('track') ?? '';
+const openTrack = (['copyright', 'performer', 'brand'].includes(failedTrack) ? failedTrack : 'copyright') as string;
+const submitted = Astro.url.searchParams.get('submitted');
+const submittedAt = Astro.url.searchParams.get('at');
+const showTicket = isTicketId(submitted) && submittedAt !== null && !Number.isNaN(Date.parse(submittedAt));
+const errorCopy: Record<string, string> = {
+  'removal-captcha': 'The human check did not pass. Try again.',
+  'removal-rate-limited': 'Too many requests came from this network. Wait a bit and try again, or email us below.',
+  'removal-unconfigured': 'The form intake is not connected yet. Please email us directly instead — we read both addresses.',
+};
+---
+<BaseLayout
+  title={`Content removal & DMCA · ${SITE.name}`}
+  description="Ask PulseNSFW to remove content: copyright/DMCA, performer/NCII/privacy, and brand/attribution requests, with direct email contacts."
+  reader={reader}
+  noindex
+>
+  <article class="page" style="padding-bottom:48px;max-width:720px">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Content removal & DMCA' }]} />
+    <p class="kicker">Content removal & DMCA</p>
+    <h1>Request content removal</h1>
+    <p class="dek">
+      Pick the track that fits. Every claim gets an expeditious human review; urgent performer/privacy
+      reports are reviewed within 48 hours of a valid written request. You never need to upload an
+      intimate image to us — just describe the page.
+    </p>
+
+    <p class="meta">
+      Prefer email? Write to <a href="mailto:removal@pulsensfw.com">removal@pulsensfw.com</a>
+      (all tracks) or <a href="mailto:dmca@pulsensfw.com">dmca@pulsensfw.com</a> (copyright only).
+      Both go straight to the desk.
+    </p>
+
+    {showTicket && submitted && submittedAt && (
+      <div class="error-state" role="status">
+        <h2>Request received</h2>
+        <p class="dek">
+          Ticket <strong>{submitted}</strong> — keep this. Submitted at {new Date(submittedAt).toISOString().replace('T', ' ').replace('Z', ' UTC')}.
+          We review urgent performer/privacy reports within 48 hours; all other claims are handled expeditiously.
+        </p>
+      </div>
+    )}
+
+    {notice && errorCopy[notice] && <ErrorState title="That did not go through" body={errorCopy[notice]} />}
+    {notice === 'removal-invalid' && why && <ErrorState title="Check the form" body={why} />}
+
+    <details open={openTrack === 'copyright'} class="acc">
+      <summary>Track 1 — Copyright / DMCA</summary>
+      <p class="dek">
+        For a copyrighted work (your photo, video, or article) that appears on this site. A valid DMCA
+        notice includes the six items below (17 U.S.C. § 512(c)(3)(A)).
+      </p>
+      <form method="post" action="/api/content-removal" data-astro-reload style="display:grid;gap:12px">
+        <input type="hidden" name="track" value="copyright" />
+        <label class="c-field">Copyrighted work — describe it, or give its source URL
+          <textarea class="c-textarea" name="work_description" required></textarea>
+        </label>
+        <label class="c-field">Exact PulseNSFW URL(s) — one per line, name the specific image or link
+          <textarea class="c-textarea" name="site_urls" rows="3" required></textarea>
+        </label>
+        <label class="c-field">Claimant name <input class="c-input" name="contact_name" autocomplete="name" required /></label>
+        <label class="c-field">Organization (optional) <input class="c-input" name="claimant_org" autocomplete="organization" /></label>
+        <label class="c-field">Street address (no P.O. Box needed here) <input class="c-input" name="address" autocomplete="street-address" required /></label>
+        <label class="c-field">Phone <input class="c-input" name="phone" type="tel" autocomplete="tel" required /></label>
+        <label class="c-field">Email <input class="c-input" name="contact_email" type="email" autocomplete="email" required /></label>
+        <label class="c-check"><input type="checkbox" name="good_faith" required /> I have a good-faith belief the use is not authorized by the owner, its agent, or the law.</label>
+        <label class="c-check"><input type="checkbox" name="accuracy_under_perjury" required /> I state that the information is accurate and, under penalty of perjury, that I am authorized to act for the owner.</label>
+        <label class="c-field">Typed electronic signature (your full name) <input class="c-input" name="signature" required /></label>
+        <button class="c-btn c-btn--primary" type="submit">Submit DMCA notice</button>
+      </form>
+    </details>
+
+    <details open={openTrack === 'performer'} class="acc">
+      <summary>Track 2 — Performer / NCII / Privacy</summary>
+      <p class="dek">
+        For a depiction of you, or intimate media shared without consent (including AI fakes), or any
+        other privacy request. Do <strong>not</strong> upload the image here — describe the page instead.
+        You can also create a free case at
+        <a href="https://stopncii.org/" rel="noopener noreferrer">StopNCII.org</a> (adults) or
+        <a href="https://takeitdown.ftc.gov/" rel="noopener noreferrer">TakeItDown.ftc.gov</a> (if you were a minor),
+        which hash the image on your own device without uploading it anywhere.
+      </p>
+      <form method="post" action="/api/content-removal" data-astro-reload style="display:grid;gap:12px">
+        <input type="hidden" name="track" value="performer" />
+        <label class="c-field">Exact PulseNSFW URL(s) — one per line
+          <textarea class="c-textarea" name="site_urls" rows="3" required></textarea>
+        </label>
+        <label class="c-field">Describe the media on that page (do not attach files)
+          <textarea class="c-textarea" name="media_description" required></textarea>
+        </label>
+        <label class="c-field">Your name (or the depicted person, if you represent them)
+          <input class="c-input" name="contact_name" autocomplete="name" required />
+        </label>
+        <label class="c-field">How you are connected
+          <select class="c-input" name="relationship" required>
+            <option value="depicted">I am the person depicted</option>
+            <option value="representative">I am an authorized representative</option>
+          </select>
+        </label>
+        <label class="c-field">Brief statement: the depiction was not consensual, or why the content invades privacy
+          <textarea class="c-textarea" name="statement" required></textarea>
+        </label>
+        <label class="c-field">Email or preferred contact method <input class="c-input" name="contact_email" type="email" autocomplete="email" required /></label>
+        <label class="c-field">Typed electronic signature (your full name) <input class="c-input" name="signature" required /></label>
+        <button class="c-btn c-btn--primary" type="submit">Submit removal request</button>
+      </form>
+    </details>
+
+    <details open={openTrack === 'brand'} class="acc">
+      <summary>Track 3 — Brand / Attribution / Media</summary>
+      <p class="dek">
+        For studios, brands, and rights holders who want an image removed, a credit or link updated, or
+        a listing taken down. No legal formality needed.
+      </p>
+      <form method="post" action="/api/content-removal" data-astro-reload style="display:grid;gap:12px">
+        <input type="hidden" name="track" value="brand" />
+        <label class="c-field">Your name or brand <input class="c-input" name="contact_name" autocomplete="name" required /></label>
+        <label class="c-field">Email <input class="c-input" name="contact_email" type="email" autocomplete="email" required /></label>
+        <label class="c-field">Exact PulseNSFW URL(s) — one per line, name the specific asset or link
+          <textarea class="c-textarea" name="site_urls" rows="3" required></textarea>
+        </label>
+        <label class="c-field">Requested action
+          <select class="c-input" name="action" required>
+            <option value="remove-image">Remove image</option>
+            <option value="update-credit">Update credit/link</option>
+            <option value="remove-listing">Remove listing</option>
+          </select>
+        </label>
+        <label class="c-field">Brief reason <textarea class="c-textarea" name="reason" required></textarea></label>
+        <button class="c-btn c-btn--primary" type="submit">Submit request</button>
+      </form>
+    </details>
+  </article>
+</BaseLayout>
