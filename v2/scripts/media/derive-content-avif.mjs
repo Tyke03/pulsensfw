@@ -37,7 +37,7 @@ const SOURCES = [
   '/media/entities/stars/lola-fae.jpg',
   '/media/entities/stars/ai-haneda.jpg',
   '/media/entities/stars/ai-kawana.jpg',
-  '/media/entities/stars/kazumi.png',
+  '/media/entities/stars/kazumi.jpg',
   '/media/entities/ai/crushon-ai.png',
   '/media/entities/ai/draw-things.webp',
   '/media/entities/ai/open-webui.webp',
