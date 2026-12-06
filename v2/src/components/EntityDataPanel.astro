@@ -23,8 +23,10 @@ interface Props {
   compact?: boolean;
   /** Page-hero usage on an entity page: eager + high fetch priority. */
   priority?: boolean;
+  /** Render-width hint for the hero rendition. */
+  sizes?: string;
 }
-const { entity, media, topic, uid, articleSlug, anchor, showName = true, showSummary = true, showSources = true, compact = false, priority = false } = Astro.props;
+const { entity, media, topic, uid, articleSlug, anchor, showName = true, showSummary = true, showSources = true, compact = false, priority = false, sizes } = Astro.props;
 const affiliate = entityHasActiveAffiliate(entity);
 const href = affiliate ? goHref(entity.slug, { articleSlug, slot: 'dossier' }) : entity.url;
 const pricing = pricingRows(entity.pricing);
@@ -32,7 +34,7 @@ const pricing = pricingRows(entity.pricing);
 <section class:list={["gear", "entity-data", compact && "entity-data--compact"]} id={anchor} aria-label={`${entity.name} review data`}>
   <div class="entity-data-grid">
     <div class="entity-data-media">
-      <MediaFrame media={media} topic={topic} uid={uid} priority={priority} />
+      <MediaFrame media={media} topic={topic} uid={uid} priority={priority} sizes={sizes} />
       {entity.image ? (
         entity.image.license === 'brand-kit' ? (
           <p class="meta" style="margin-top:6px">{entity.name} brand emblem · PulseNSFW editorial card</p>

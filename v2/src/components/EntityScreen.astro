@@ -61,8 +61,14 @@ const saveReturn = Astro.url.pathname;
           page.score !== null && (
             <p class="meta review-byline">
               <span class="reviewer-chip">
-                <img class="reviewer-avatar" src={BRAND_ART.reviewerAvatar} alt="" width="72" height="72" loading="lazy" />
-                <img class="reviewer-badge" src={BRAND_ART.reviewerBadge} alt="Reviewed by PulseNSFW" width="132" height="40" loading="lazy" />
+                <picture>
+                  <source type="image/avif" srcset="/media/brand/avatar-144.avif" />
+                  <img class="reviewer-avatar" src={BRAND_ART.reviewerAvatar} alt="" width="72" height="72" loading="lazy" />
+                </picture>
+                <picture>
+                  <source type="image/avif" srcset="/media/brand/reviewer-badge-264.avif" />
+                  <img class="reviewer-badge" src={BRAND_ART.reviewerBadge} alt="Reviewed by PulseNSFW" width="132" height="40" loading="lazy" />
+                </picture>
               </span>
               <span class="meta">Checked {page.entity.updated}</span>
             </p>
@@ -70,9 +76,9 @@ const saveReturn = Astro.url.pathname;
         )}
       </header>
       {isStar ? (
-        <StarProfile entity={page.entity} media={page.media} topic={page.topic} uid={`entity-${page.entity.type}-${page.slug}`} showName={false} showSummary={false} priority />
+        <StarProfile entity={page.entity} media={page.media} topic={page.topic} uid={`entity-${page.entity.type}-${page.slug}`} showName={false} showSummary={false} priority sizes="(max-width: 700px) 100vw, 360px" />
       ) : (
-        <EntityDataPanel entity={page.entity} media={page.media} topic={page.topic} uid={`entity-${page.entity.type}-${page.slug}`} showName={false} showSummary={false} priority />
+        <EntityDataPanel entity={page.entity} media={page.media} topic={page.topic} uid={`entity-${page.entity.type}-${page.slug}`} showName={false} showSummary={false} priority sizes="(max-width: 700px) 100vw, 360px" />
       )}
       {(page.entity.nominations ?? []).length > 0 && (
         <section style="margin-top:28px" aria-labelledby="entity-nominations">
