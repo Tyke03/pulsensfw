@@ -1,0 +1,455 @@
+{
+  "decision": "DEC-20261206-04",
+  "generated": "2026-12-06T12:53:11.167Z",
+  "note": "AVIF renditions of the measured above-fold content media. Originals stay on disk and as the <img> fallback; entity JSON license fields unchanged.",
+  "entries": [
+    {
+      "source": "/media/entities/stars/angela-white.jpg",
+      "source_sha256": "0ff47b27c266c0beff981a1134b4e65f7b08b9e2f734f20192301c188af5f7c1",
+      "source_width": 960,
+      "source_height": 1440,
+      "output": "/media/entities/stars/angela-white-640.avif",
+      "width": 640,
+      "height": 960,
+      "bytes": 58631,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/angela-white.jpg",
+      "source_sha256": "0ff47b27c266c0beff981a1134b4e65f7b08b9e2f734f20192301c188af5f7c1",
+      "source_width": 960,
+      "source_height": 1440,
+      "output": "/media/entities/stars/angela-white-960.avif",
+      "width": 960,
+      "height": 1440,
+      "bytes": 153312,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/riley-reid.jpg",
+      "source_sha256": "2fdffb99a7e7d246932df40f7ba445d6261c5c2b6ee4149173a2704e217f6b3d",
+      "source_width": 960,
+      "source_height": 1200,
+      "output": "/media/entities/stars/riley-reid-640.avif",
+      "width": 640,
+      "height": 800,
+      "bytes": 37204,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/riley-reid.jpg",
+      "source_sha256": "2fdffb99a7e7d246932df40f7ba445d6261c5c2b6ee4149173a2704e217f6b3d",
+      "source_width": 960,
+      "source_height": 1200,
+      "output": "/media/entities/stars/riley-reid-960.avif",
+      "width": 960,
+      "height": 1200,
+      "bytes": 89158,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/ana-foxxx.jpg",
+      "source_sha256": "dfd3cbb440798e422b1cc8d781ee4c5d67e2c88601c5a9c9507b7fe8973f7868",
+      "source_width": 960,
+      "source_height": 870,
+      "output": "/media/entities/stars/ana-foxxx-640.avif",
+      "width": 640,
+      "height": 580,
+      "bytes": 25914,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/ana-foxxx.jpg",
+      "source_sha256": "dfd3cbb440798e422b1cc8d781ee4c5d67e2c88601c5a9c9507b7fe8973f7868",
+      "source_width": 960,
+      "source_height": 870,
+      "output": "/media/entities/stars/ana-foxxx-960.avif",
+      "width": 960,
+      "height": 870,
+      "bytes": 41597,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/alyssia-kent.jpg",
+      "source_sha256": "8b53664581c3a55d66e2165f87b1d09601eef638cb8d185f591391f9618b294c",
+      "source_width": 546,
+      "source_height": 760,
+      "output": "/media/entities/stars/alyssia-kent-546.avif",
+      "width": 546,
+      "height": 760,
+      "bytes": 42817,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/kira-noir.jpg",
+      "source_sha256": "e448384bd31be03d2719d943495a4a19ce2a2456f1f516b6625ced1ffbd54f08",
+      "source_width": 960,
+      "source_height": 849,
+      "output": "/media/entities/stars/kira-noir-640.avif",
+      "width": 640,
+      "height": 566,
+      "bytes": 13174,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/kira-noir.jpg",
+      "source_sha256": "e448384bd31be03d2719d943495a4a19ce2a2456f1f516b6625ced1ffbd54f08",
+      "source_width": 960,
+      "source_height": 849,
+      "output": "/media/entities/stars/kira-noir-960.avif",
+      "width": 960,
+      "height": 849,
+      "bytes": 20998,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/amouranth.jpg",
+      "source_sha256": "34f995cb991fbd8e691a88b83d08cf8ea2d0722a41197ac87eeba1e1b5f8941b",
+      "source_width": 356,
+      "source_height": 516,
+      "output": "/media/entities/stars/amouranth-356.avif",
+      "width": 356,
+      "height": 516,
+      "bytes": 15049,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/aria-lee.jpg",
+      "source_sha256": "fa3c41ca97b5134d876b9999c9f2a397114713358e046c8ee08c2c29f78377ef",
+      "source_width": 571,
+      "source_height": 760,
+      "output": "/media/entities/stars/aria-lee-571.avif",
+      "width": 571,
+      "height": 760,
+      "bytes": 14138,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/angelika-grays.jpg",
+      "source_sha256": "fb47c0c861f518a59abd426ade1671d62ac4bc6589309f0773b6a6dbaa153994",
+      "source_width": 760,
+      "source_height": 507,
+      "output": "/media/entities/stars/angelika-grays-640.avif",
+      "width": 640,
+      "height": 427,
+      "bytes": 9268,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/angelika-grays.jpg",
+      "source_sha256": "fb47c0c861f518a59abd426ade1671d62ac4bc6589309f0773b6a6dbaa153994",
+      "source_width": 760,
+      "source_height": 507,
+      "output": "/media/entities/stars/angelika-grays-760.avif",
+      "width": 760,
+      "height": 507,
+      "bytes": 14169,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/ai/crushon-ai.png",
+      "source_sha256": "51aead538259bef3a7a3e574c7008258e13595ace352b75c44372369889c7e20",
+      "source_width": 1200,
+      "source_height": 750,
+      "output": "/media/entities/ai/crushon-ai-640.avif",
+      "width": 640,
+      "height": 400,
+      "bytes": 5380,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/ai/crushon-ai.png",
+      "source_sha256": "51aead538259bef3a7a3e574c7008258e13595ace352b75c44372369889c7e20",
+      "source_width": 1200,
+      "source_height": 750,
+      "output": "/media/entities/ai/crushon-ai-1200.avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 9381,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/ai/draw-things.webp",
+      "source_sha256": "b5b1f737fe5026329dfc1932c5579a81a55a30ee9f5e7dde52ac0ca0f087784f",
+      "source_width": 1200,
+      "source_height": 750,
+      "output": "/media/entities/ai/draw-things-640.avif",
+      "width": 640,
+      "height": 400,
+      "bytes": 5336,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/ai/draw-things.webp",
+      "source_sha256": "b5b1f737fe5026329dfc1932c5579a81a55a30ee9f5e7dde52ac0ca0f087784f",
+      "source_width": 1200,
+      "source_height": 750,
+      "output": "/media/entities/ai/draw-things-1200.avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 11669,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/ai/open-webui.webp",
+      "source_sha256": "106a8cc4b82a66b38e719710f70fff8cb264dc6555dc562cddbf2b4140b194e1",
+      "source_width": 1200,
+      "source_height": 750,
+      "output": "/media/entities/ai/open-webui-640.avif",
+      "width": 640,
+      "height": 400,
+      "bytes": 5210,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/ai/open-webui.webp",
+      "source_sha256": "106a8cc4b82a66b38e719710f70fff8cb264dc6555dc562cddbf2b4140b194e1",
+      "source_width": 1200,
+      "source_height": 750,
+      "output": "/media/entities/ai/open-webui-1200.avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 10779,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/ai/lm-studio.webp",
+      "source_sha256": "183ecda4edcd2bd0edce68e52b54fe4d1346cb8e3b14d1931ad42d96b7767537",
+      "source_width": 1200,
+      "source_height": 750,
+      "output": "/media/entities/ai/lm-studio-640.avif",
+      "width": 640,
+      "height": 400,
+      "bytes": 4747,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/ai/lm-studio.webp",
+      "source_sha256": "183ecda4edcd2bd0edce68e52b54fe4d1346cb8e3b14d1931ad42d96b7767537",
+      "source_width": 1200,
+      "source_height": 750,
+      "output": "/media/entities/ai/lm-studio-1200.avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 10445,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/ai/stable-diffusion-forge.webp",
+      "source_sha256": "16c248ba4414905ce400f96bcd8eadce39965933d6b439207e92b1e59a56b4d5",
+      "source_width": 1200,
+      "source_height": 750,
+      "output": "/media/entities/ai/stable-diffusion-forge-640.avif",
+      "width": 640,
+      "height": 400,
+      "bytes": 5156,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/ai/stable-diffusion-forge.webp",
+      "source_sha256": "16c248ba4414905ce400f96bcd8eadce39965933d6b439207e92b1e59a56b4d5",
+      "source_width": 1200,
+      "source_height": 750,
+      "output": "/media/entities/ai/stable-diffusion-forge-1200.avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 10623,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/ai/comfyui.webp",
+      "source_sha256": "956f2e7cfbfbcd238a40bd9b22fab2806d59d9ee2c5bcdfd0ea594b52f265bc8",
+      "source_width": 1200,
+      "source_height": 750,
+      "output": "/media/entities/ai/comfyui-640.avif",
+      "width": 640,
+      "height": 400,
+      "bytes": 4720,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/ai/comfyui.webp",
+      "source_sha256": "956f2e7cfbfbcd238a40bd9b22fab2806d59d9ee2c5bcdfd0ea594b52f265bc8",
+      "source_width": 1200,
+      "source_height": 750,
+      "output": "/media/entities/ai/comfyui-1200.avif",
+      "width": 1200,
+      "height": 750,
+      "bytes": 10005,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/brand/hero-bg.png",
+      "source_sha256": "af41b53672377ead7cfe2f7ddc33dc0fc4e26a1955b0c3ac2d006e9f851ec287",
+      "source_width": 1280,
+      "source_height": 720,
+      "output": "/media/brand/hero-bg-640.avif",
+      "width": 640,
+      "height": 360,
+      "bytes": 11740,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/brand/hero-bg.png",
+      "source_sha256": "af41b53672377ead7cfe2f7ddc33dc0fc4e26a1955b0c3ac2d006e9f851ec287",
+      "source_width": 1280,
+      "source_height": 720,
+      "output": "/media/brand/hero-bg-1200.avif",
+      "width": 1200,
+      "height": 675,
+      "bytes": 28824,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/brand/hero-bg.png",
+      "source_sha256": "af41b53672377ead7cfe2f7ddc33dc0fc4e26a1955b0c3ac2d006e9f851ec287",
+      "source_width": 1280,
+      "source_height": 720,
+      "output": "/media/brand/hero-bg-1280.avif",
+      "width": 1280,
+      "height": 720,
+      "bytes": 32373,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    }
+  ]
+}

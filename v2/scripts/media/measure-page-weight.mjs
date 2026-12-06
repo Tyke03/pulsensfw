@@ -75,6 +75,9 @@ try {
         .map((entry) => ({ name: entry.name.replace(location.origin, ''), kb: Math.round((entry.transferSize || 0) / 1024) }))
         .sort((a, b) => b.kb - a.kb)
         .slice(0, 8),
+      requests: entries
+        .map((entry) => ({ name: entry.name.replace(location.origin, ''), kb: Math.round((entry.transferSize || 0) / 1024) }))
+        .sort((a, b) => b.kb - a.kb),
     };
   });
 

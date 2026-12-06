@@ -1,0 +1,230 @@
+{
+  "/media/entities/stars/angela-white.jpg": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/angela-white-640.avif",
+        "width": 640,
+        "height": 960,
+        "bytes": 58631
+      },
+      {
+        "src": "/media/entities/stars/angela-white-960.avif",
+        "width": 960,
+        "height": 1440,
+        "bytes": 153312
+      }
+    ]
+  },
+  "/media/entities/stars/riley-reid.jpg": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/riley-reid-640.avif",
+        "width": 640,
+        "height": 800,
+        "bytes": 37204
+      },
+      {
+        "src": "/media/entities/stars/riley-reid-960.avif",
+        "width": 960,
+        "height": 1200,
+        "bytes": 89158
+      }
+    ]
+  },
+  "/media/entities/stars/ana-foxxx.jpg": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/ana-foxxx-640.avif",
+        "width": 640,
+        "height": 580,
+        "bytes": 25914
+      },
+      {
+        "src": "/media/entities/stars/ana-foxxx-960.avif",
+        "width": 960,
+        "height": 870,
+        "bytes": 41597
+      }
+    ]
+  },
+  "/media/entities/stars/alyssia-kent.jpg": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/alyssia-kent-546.avif",
+        "width": 546,
+        "height": 760,
+        "bytes": 42817
+      }
+    ]
+  },
+  "/media/entities/stars/kira-noir.jpg": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/kira-noir-640.avif",
+        "width": 640,
+        "height": 566,
+        "bytes": 13174
+      },
+      {
+        "src": "/media/entities/stars/kira-noir-960.avif",
+        "width": 960,
+        "height": 849,
+        "bytes": 20998
+      }
+    ]
+  },
+  "/media/entities/stars/amouranth.jpg": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/amouranth-356.avif",
+        "width": 356,
+        "height": 516,
+        "bytes": 15049
+      }
+    ]
+  },
+  "/media/entities/stars/aria-lee.jpg": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/aria-lee-571.avif",
+        "width": 571,
+        "height": 760,
+        "bytes": 14138
+      }
+    ]
+  },
+  "/media/entities/stars/angelika-grays.jpg": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/angelika-grays-640.avif",
+        "width": 640,
+        "height": 427,
+        "bytes": 9268
+      },
+      {
+        "src": "/media/entities/stars/angelika-grays-760.avif",
+        "width": 760,
+        "height": 507,
+        "bytes": 14169
+      }
+    ]
+  },
+  "/media/entities/ai/crushon-ai.png": {
+    "variants": [
+      {
+        "src": "/media/entities/ai/crushon-ai-640.avif",
+        "width": 640,
+        "height": 400,
+        "bytes": 5380
+      },
+      {
+        "src": "/media/entities/ai/crushon-ai-1200.avif",
+        "width": 1200,
+        "height": 750,
+        "bytes": 9381
+      }
+    ]
+  },
+  "/media/entities/ai/draw-things.webp": {
+    "variants": [
+      {
+        "src": "/media/entities/ai/draw-things-640.avif",
+        "width": 640,
+        "height": 400,
+        "bytes": 5336
+      },
+      {
+        "src": "/media/entities/ai/draw-things-1200.avif",
+        "width": 1200,
+        "height": 750,
+        "bytes": 11669
+      }
+    ]
+  },
+  "/media/entities/ai/open-webui.webp": {
+    "variants": [
+      {
+        "src": "/media/entities/ai/open-webui-640.avif",
+        "width": 640,
+        "height": 400,
+        "bytes": 5210
+      },
+      {
+        "src": "/media/entities/ai/open-webui-1200.avif",
+        "width": 1200,
+        "height": 750,
+        "bytes": 10779
+      }
+    ]
+  },
+  "/media/entities/ai/lm-studio.webp": {
+    "variants": [
+      {
+        "src": "/media/entities/ai/lm-studio-640.avif",
+        "width": 640,
+        "height": 400,
+        "bytes": 4747
+      },
+      {
+        "src": "/media/entities/ai/lm-studio-1200.avif",
+        "width": 1200,
+        "height": 750,
+        "bytes": 10445
+      }
+    ]
+  },
+  "/media/entities/ai/stable-diffusion-forge.webp": {
+    "variants": [
+      {
+        "src": "/media/entities/ai/stable-diffusion-forge-640.avif",
+        "width": 640,
+        "height": 400,
+        "bytes": 5156
+      },
+      {
+        "src": "/media/entities/ai/stable-diffusion-forge-1200.avif",
+        "width": 1200,
+        "height": 750,
+        "bytes": 10623
+      }
+    ]
+  },
+  "/media/entities/ai/comfyui.webp": {
+    "variants": [
+      {
+        "src": "/media/entities/ai/comfyui-640.avif",
+        "width": 640,
+        "height": 400,
+        "bytes": 4720
+      },
+      {
+        "src": "/media/entities/ai/comfyui-1200.avif",
+        "width": 1200,
+        "height": 750,
+        "bytes": 10005
+      }
+    ]
+  },
+  "/media/brand/hero-bg.png": {
+    "variants": [
+      {
+        "src": "/media/brand/hero-bg-640.avif",
+        "width": 640,
+        "height": 360,
+        "bytes": 11740
+      },
+      {
+        "src": "/media/brand/hero-bg-1200.avif",
+        "width": 1200,
+        "height": 675,
+        "bytes": 28824
+      },
+      {
+        "src": "/media/brand/hero-bg-1280.avif",
+        "width": 1280,
+        "height": 720,
+        "bytes": 32373
+      }
+    ]
+  }
+}

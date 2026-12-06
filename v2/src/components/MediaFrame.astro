@@ -1,6 +1,7 @@
 ---
 import CoverPlate from './CoverPlate.astro';
 import Icon from './Icon.astro';
+import renditions from '../lib/media/renditions.json';
 import type { MediaView, TopicId } from '../lib/content/types';
 
 interface Props {
@@ -9,17 +10,32 @@ interface Props {
   uid: string;
   /** LCP image only (page hero): eager + high fetch priority. Default is lazy. */
   priority?: boolean;
+  /** Real render width hint so a 1x screen does not pull the largest rendition. */
+  sizes?: string;
 }
-const { media, topic, uid, priority = false } = Astro.props;
+const { media, topic, uid, priority = false, sizes } = Astro.props;
 const isPortrait = topic === 'stars';
 const hasFileSrc = (media.state === 'file' || media.state === 'explicit' || media.state === 'withheld') && Boolean(media.src);
 const loading = priority ? 'eager' : 'lazy';
 const fetchpriority = priority ? 'high' : undefined;
+const renderSizes = sizes ?? (priority ? '(max-width: 1000px) 100vw, 1000px' : '(max-width: 700px) 100vw, 400px');
+type Rendition = { variants: Array<{ src: string; width: number; height: number }> };
+const rendition = media.state === 'file'
+  ? (renditions as Record<string, Rendition>)[media.src]
+  : undefined;
+const srcset = rendition && rendition.variants.length > 0
+  ? rendition.variants.map((variant) => `${variant.src} ${variant.width}w`).join(', ')
+  : null;
 ---
 <div class:list={['media', isPortrait && 'media--portrait']}>
   {media.state === 'plate' && <CoverPlate plate={media.plate} topic={media.topic} alt={media.alt} uid={uid} />}
   {media.state === 'file' && hasFileSrc && (
-    media.avifSrc ? (
+    srcset ? (
+      <picture>
+        <source type="image/avif" srcset={srcset} sizes={renderSizes} />
+        <img src={media.src} alt={media.alt} width="1200" height="750" loading={loading} fetchpriority={fetchpriority} decoding="async" />
+      </picture>
+    ) : media.avifSrc ? (
       <picture>
         <source type="image/avif" srcset={media.avifSrc} />
         <img src={media.src} alt={media.alt} width="1200" height="750" loading={loading} fetchpriority={fetchpriority} decoding="async" />
