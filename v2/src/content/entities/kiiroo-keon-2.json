@@ -1,0 +1,78 @@
+{
+  "slug": "kiiroo-keon-2",
+  "type": "product",
+  "name": "Kiiroo Keon 2",
+  "url": "https://www.kiiroo.com/products/keon-2",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [],
+  "summary": "Second-generation automatic male masturbator from Kiiroo, now shipping per the official page: longer 95 mm stroke, faster top speed, 8 modes, USB-C PD and a universal-fit accessory for third-party sleeves.",
+  "tags": [
+    "toys",
+    "interactive",
+    "stroker",
+    "kiiroo"
+  ],
+  "pricing": {
+    "model": "One-time hardware (early-bird pricing as-seen)",
+    "free_tier": null,
+    "from_price": "$219.00",
+    "currency": "USD",
+    "plans": [],
+    "notes": "Early bird $249.00 (reg $289.00, stroker included) / from $219.00 (reg $249.00), ends Dec 8 per the announcement bar. Facts were checked 2026-11-30; a 2026-12-06 re-fetch answered HTTP 429, so this page carries the 2026-11-30 check date rather than a fresher one."
+  },
+  "platforms": [
+    "Web (Bluetooth + Wi-Fi)"
+  ],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": null,
+  "portrait_note": "portrait_missing",
+  "nominations": [],
+  "facts": [
+    {
+      "key": "Stroke & speed",
+      "value": "95 mm stroke (+36% vs 70 mm); top speed 436.2 mm/s vs 259 mm/sec; 12-450 strokes/min",
+      "source_url": "https://www.kiiroo.com/products/keon-2",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Modes",
+      "value": "8 modes vs 3; Finisher Mode (one button, max/min speed from any mode) and Custom Mode are new to Keon 2",
+      "source_url": "https://www.kiiroo.com/blogs/articles/keon-1-vs-keon-2",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Battery & power",
+      "value": "Battery up to 3 h (vs 30 min-2 h); about 90 min USB-C PD charge (vs about 4 h); wall power via 100 W USB-C PD for unlimited sessions; thermal protection above 85 C",
+      "source_url": "https://www.kiiroo.com/blogs/articles/keon-1-vs-keon-2",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Hardware & connectivity",
+      "value": "996 g (-10% vs 1.1 kg); 6 front-facing buttons; dual Bluetooth + Wi-Fi; WebSocket-native; FeelMe AI 1 month free; 1-year warranty",
+      "source_url": "https://www.kiiroo.com/products/keon-2",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Universal Fit",
+      "value": "Universal Fit accessory $13.97 sale / $19.95 regular is required for third-party sleeves; Sleeve Protection Ring included",
+      "source_url": "https://www.kiiroo.com/products/keon-2",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Availability (as-seen)",
+      "value": "Availability states conflict on the page: 'now shipping' + 'Ships mid to late December' + 'Pre-Order Sold Out - Notify me' + a Pre-Order button. Reported as seen; cause not inferred.",
+      "source_url": "https://www.kiiroo.com/products/keon-2",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-30"
+}
