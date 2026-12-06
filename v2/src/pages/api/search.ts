@@ -3,35 +3,12 @@ import { searchCatalog, suggestSearchQuery } from '../../lib/content/present';
 import { getContentRepository } from '../../lib/content/local-repository';
 import { readReader } from '../../lib/reader/cookies';
 import { SEARCH_TYPES, type SearchType } from '../../lib/content/types';
-import { supabaseAdmin, supabaseConfigured } from '../../lib/auth/supabase';
-import { runtimeEnv } from '../../lib/env';
+import { logSearchEvent } from '../../lib/search/events';
 
 /** Live suggestion feed for the header / home search forms. Read-only, sends no state. */
 const LIVE_LIMIT = 8;
 
-/**
- * Search-events log (search-weekly, Search Engineer lane): one row per served
- * query lands in Supabase `search_events` (migration 0010, service-role only).
- * Awaited inline (verified live: the background waitUntil path silently
- * dropped the write), fail-open — a logging failure never breaks the search
- * response, and the Supabase env simply being unset skips the write so local
- * dev keeps working. Empty queries (the initial suggestion fetch, nothing
- * typed yet) are not logged.
- */
-async function logSearchEvent(q: string, resultsShown: number): Promise<void> {
-  try {
-    if (!supabaseConfigured() || !runtimeEnv('SUPABASE_SERVICE_ROLE_KEY')) return;
-    const buildId = runtimeEnv('SEARCH_INDEX_BUILD') ?? null;
-    const { error } = await supabaseAdmin()
-      .from('search_events')
-      .insert({ query: q, results_shown: resultsShown, build_id: buildId });
-    if (error) console.warn('search_events insert failed:', error.message);
-  } catch (e) {
-    console.warn('search_events insert failed:', e instanceof Error ? e.message : e);
-  }
-}
-
-export const GET: APIRoute = async ({ request, cookies, locals }) => {
+export const GET: APIRoute = async ({ request, cookies }) => {
   const url = new URL(request.url);
   const secure = url.protocol === 'https:';
   const reader = readReader(cookies, secure);
@@ -50,11 +27,13 @@ export const GET: APIRoute = async ({ request, cookies, locals }) => {
   const correction = hits.length === 0 && q.length >= 4 ? suggestSearchQuery(catalog, q) : null;
   const alt = correction ? searchCatalog(articles, catalog, correction, type, reader).slice(0, LIVE_LIMIT) : [];
   const suggestion = correction && alt.length > 0 ? { query: correction, count: alt.length, hits: alt } : null;
-  if (q) {
-    await logSearchEvent(q, hits.length);
-  }
+  // DEC-20261206-01: one row per served suggest query, keyed by search_id.
+  // Zero-result suggest rows are not logged.
+  const searchId = q && hits.length > 0
+    ? await logSearchEvent(q, hits.length, 'suggest')
+    : null;
   return Response.json(
-    { q, type, count: hits.length, hits, suggestion },
+    { q, type, count: hits.length, hits, suggestion, search_id: searchId },
     { headers: { 'cache-control': 'no-store' } },
   );
 };

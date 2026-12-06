@@ -353,11 +353,45 @@ function livePanelFor(input: HTMLInputElement): HTMLElement {
 }
 
 type LiveHit = { title: string; href: string; kicker: string; topic: string };
+type ClickContext = { searchId: string | null; hits: LiveHit[] };
 
-function lifSearchRow(hit: LiveHit): HTMLElement {
+const panelClicks = new WeakMap<HTMLElement, ClickContext>();
+
+function clickedSlug(href: string): string {
+  const clean = href.split(/[?#]/)[0].replace(/\/+$/, '');
+  const slug = clean.slice(clean.lastIndexOf('/') + 1);
+  try {
+    return decodeURIComponent(slug);
+  } catch {
+    return slug;
+  }
+}
+
+/** DEC-20261206-01: attach a click to its search row. Advisory analytics only. */
+function reportClick(searchId: string | null, slug: string, rank: number) {
+  if (!searchId || !slug || !Number.isInteger(rank) || rank < 1) return;
+  const body = JSON.stringify({ search_id: searchId, slug, rank });
+  try {
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('/api/search/click', new Blob([body], { type: 'text/plain;charset=UTF-8' }));
+      return;
+    }
+    void fetch('/api/search/click', {
+      method: 'POST',
+      body,
+      headers: { 'content-type': 'text/plain;charset=UTF-8' },
+      keepalive: true,
+    });
+  } catch {
+    // never let telemetry break navigation
+  }
+}
+
+function lifSearchRow(hit: LiveHit, rank: number): HTMLElement {
   const link = document.createElement('a');
   link.className = 'search-live-row';
   link.href = hit.href;
+  link.dataset.rank = String(rank);
   const kicker = document.createElement('span');
   kicker.className = 'search-live-kind';
   kicker.textContent = hit.kicker;
@@ -394,9 +428,11 @@ async function runLiveSearch(input: HTMLInputElement) {
       count: number;
       hits: LiveHit[];
       suggestion?: { query: string; count: number } | null;
+      search_id?: string | null;
     };
     panel.replaceChildren();
-    for (const hit of data.hits.slice(0, 7)) panel.appendChild(lifSearchRow(hit));
+    panelClicks.set(panel, { searchId: data.search_id ?? null, hits: data.hits });
+    data.hits.slice(0, 7).forEach((hit, index) => panel.appendChild(lifSearchRow(hit, index + 1)));
     if (data.suggestion) {
       const guess = document.createElement('a');
       guess.className = 'search-live-row search-live-suggestion';
@@ -449,3 +485,25 @@ document.addEventListener('click', (event) => {
     node.hidden = true;
   });
 }, true);
+
+// DEC-20261206-01: click capture for the suggestion panel and the /search results.
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return;
+  const link = event.target.closest('a[href]');
+  if (!(link instanceof HTMLAnchorElement)) return;
+  const slug = clickedSlug(link.getAttribute('href') ?? '');
+  if (!slug) return;
+  const panel = link.closest('.search-live');
+  if (panel instanceof HTMLElement) {
+    const context = panelClicks.get(panel);
+    const rank = Number(link.dataset.rank ?? 0);
+    if (context) reportClick(context.searchId, slug, rank);
+    return;
+  }
+  const results = link.closest('.results[data-search-id]');
+  if (results instanceof HTMLElement) {
+    const card = link.closest('[data-search-rank]');
+    const rank = card instanceof HTMLElement ? Number(card.dataset.searchRank ?? 0) : 0;
+    reportClick(results.dataset.searchId || null, slug, rank);
+  }
+});

@@ -6,10 +6,12 @@ import type { SearchHit } from '../lib/content/types';
 interface Props {
   hit: SearchHit;
   uid: string;
+  /** 1-based position in the search result set; enables click capture. */
+  rank?: number;
 }
-const { hit, uid } = Astro.props;
+const { hit, uid, rank } = Astro.props;
 ---
-<article class="card card--standard search-hit">
+<article class="card card--standard search-hit" data-search-rank={rank}>
   <MediaFrame media={hit.media} topic={hit.topic} uid={uid} />
   <div class="card-body">
     <div class="card-meta">

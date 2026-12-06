@@ -5,6 +5,7 @@ import RelatedRow from '../components/RelatedRow.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getContentRepository } from '../lib/content/local-repository';
 import { searchCatalog } from '../lib/content/present';
+import { logSearchEvent } from '../lib/search/events';
 import { compareGroups, entityHit, recentOfKind, relatedForSearch } from '../lib/content/related';
 import { readReader } from '../lib/reader/cookies';
 import { SEARCH_FILTERS, SITE } from '../lib/site';
@@ -20,6 +21,9 @@ const catalog = await repo.listCatalog();
 const hits = !q && type === 'all'
   ? []
   : searchCatalog(articles, catalog, q, type, reader);
+// DEC-20261206-01: one surface='results' row per served results page, keyed by
+// search_id so a click (including inside the in-page swap) can attach to it.
+const searchId = q ? await logSearchEvent(q, hits.length, 'results') : null;
 const title = q ? `Search “${q}” · ${SITE.name}` : `Search · ${SITE.name}`;
 const related: SearchHit[] = (hits.length > 0 ? relatedForSearch(hits, catalog, articles) : []).map((entity) => entityHit(entity, reader));
 const chips = hits.length > 0 ? compareGroups(hits, catalog) : [];
@@ -79,8 +83,8 @@ const seeds = (['star', 'site', 'ai', 'product', 'game'] as EntityKind[])
       )}
       {(q || type !== 'all') && hits.length === 0 && <EmptyState title="No matches" body={`Nothing in the catalog matches${q ? ` “${q}”` : ''}. Try a shorter word.`} />}
       {hits.length > 0 && (
-        <div class="results">
-          {hits.map((hit, index) => <HitCard hit={hit} uid={`hit-${index}-${hit.href}`} />)}
+        <div class="results" data-search-id={searchId ?? ''}>
+          {hits.map((hit, index) => <HitCard hit={hit} uid={`hit-${index}-${hit.href}`} rank={index + 1} />)}
         </div>
       )}
       {chips.length > 0 && (
