@@ -253,6 +253,24 @@ function tokenMatches(text: string, variant: string): boolean {
   return re.test(text);
 }
 
+/** Whole-word *prefix* test (R1). A hit is prefix-only: it never counts as a token match. */
+function tokenPrefixMatches(text: string, variant: string): boolean {
+  const re = new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(variant)}[a-z0-9]`, 'i');
+  return re.test(text);
+}
+
+/**
+ * Suggestion-feed option. `suggest: true` adds a whole-word prefix tier (R1) for
+ * tokens of 3+ characters. Only the header feed (/api/search with suggest=1)
+ * sets it; /search and the agent read API stay exact-word.
+ */
+export type SearchOptions = { suggest?: boolean };
+
+/** Rank points (R1/R3). Prefix sits below a tag hit and above a body hit. */
+const PREFIX_POINTS = 25;
+/** Contiguous whole-query phrase in body text (multi-token queries only). */
+const PHRASE_POINTS = 75;
+
 function expandSearchToken(token: string): string[] {
   const out = new Set<string>([token]);
   const syn = SEARCH_SYNONYMS[token];
@@ -267,8 +285,10 @@ export function searchCatalog(
   query: string,
   type: SearchType,
   reader: ReaderMode,
+  options: SearchOptions = {},
 ): SearchHit[] {
   const needle = query.trim().toLowerCase();
+  const suggest = options.suggest === true;
   const rawTokens = needle.split(/[^a-z0-9.+_-]+/).filter(Boolean);
   const hintTypes = new Set<SearchType>();
   for (const raw of rawTokens) {
@@ -304,8 +324,7 @@ export function searchCatalog(
     // unsupported `nominations_held[]` field is deliberately never indexed.
     const awardLabels = (source?.nominations ?? [])
       .map((nom) => `${nom.award} ${nom.year} ${nom.category}`.toLowerCase());
-    const tagList = [...card.tags, card.topic, card.kicker, ...awardLabels].map((t) => t.toLowerCase());
-    const tagText = `${tagList.join(' ')} ${card.meta}`.toLowerCase();
+    const tagList = [...card.tags, card.topic, card.kicker, ...awardLabels].map((t) => t.toLowerCase());    const tagText = `${tagList.join(' ')} ${card.meta}`.toLowerCase();
     const extra = source
       ? [
           source.platforms.join(' '),
@@ -330,20 +349,36 @@ export function searchCatalog(
   const scored = pool
     .map((item) => {
       let matchedTokens = 0;
+      let matchedNonDigit = 0;
       let rankScore = 0;
       let strongHit = false;
+      let prefixHit = false;
+      let phraseHit = false;
       if (item.titleText.includes(needle)) {
         rankScore += 140;
         strongHit = true;
       }
 
+      // R3 phrase tier: for multi-token queries a contiguous whole-query match
+      // in the body (e.g. "quest 3" in a player's summary) is a strong signal
+      // even though the digit alone still earns no token credit.
+      if (tokens.length > 1 && !item.titleText.includes(needle) && tokenMatches(item.fullText, needle)) {
+        rankScore += PHRASE_POINTS;
+        strongHit = true;
+        phraseHit = true;
+      }
+
       for (const token of tokens) {
         const variants = expandSearchToken(token);
+        const allDigits = /^\d+$/.test(token);
         const inTitle = variants.some((v) => tokenMatches(item.titleText, v));
         const inTags = variants.some((v) => item.tagList.some((tag) => tokenMatches(tag, v)));
         const inBody = variants.some((v) => tokenMatches(item.fullText, v));
-        if (inTitle || inTags || inBody) {
+        // R3: an all-digit token must match the title or a tag before it counts.
+        // A stray "3" in body prose earns nothing, not even the body tier.
+        if (inTitle || inTags || (inBody && !allDigits)) {
           matchedTokens += 1;
+          if (!allDigits) matchedNonDigit += 1;
           const isCategoryToken = Boolean(SEARCH_SYNONYMS[token]);
           if (isCategoryToken) {
             if (inTitle && inTags) {
@@ -367,21 +402,40 @@ export function searchCatalog(
           } else {
             rankScore += 8;
           }
+        } else if (
+          suggest
+          && token.length >= 3
+          && !allDigits
+          && !SEARCH_MODIFIERS.has(token)
+          && (tokenPrefixMatches(item.titleText, token)
+            || item.tagList.some((tag) => tokenPrefixMatches(tag, token)))
+        ) {
+          // R1: prefix-only. Sits below a title hit and above a body hit, and
+          // never increments matchedTokens (so never earns the +55 all-match).
+          rankScore += PREFIX_POINTS;
+          prefixHit = true;
         }
       }
-      if (matchedTokens === 0) return null;
+      if (matchedTokens === 0 && !prefixHit) return null;
       if (matchedTokens === tokens.length) rankScore += 55;
       if (type === 'all' && hintTypes.size > 0) {
         if (hintTypes.has(item.hit.type)) rankScore += 65;
         else rankScore -= 25;
       }
       rankScore += item.rating * 6 + (item.hasPhoto ? 4 : 0);
-      return { item, matchedTokens, rankScore, strongHit };
+      return { item, matchedTokens, matchedNonDigit, rankScore, strongHit, prefixHit, phraseHit };
     })
     .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
 
   const allMatched = scored.filter((entry) => entry.matchedTokens === tokens.length);
-  const candidates = allMatched.length > 0 ? allMatched : scored;
+  // Partially strong rows (title/tag/prefix/phrase) stay visible after exact
+  // matches instead of being narrowed away by the all-match pass. A row whose
+  // only hit is an all-digit title/tag (e.g. a "…3" product on "quest 3") is
+  // digit noise and stays out.
+  const partialStrong = scored.filter((entry) =>
+    entry.matchedTokens < tokens.length
+    && (entry.prefixHit || (entry.strongHit && (entry.matchedNonDigit > 0 || entry.phraseHit))));
+  const candidates = allMatched.length > 0 ? [...allMatched, ...partialStrong] : scored;
   const strongOnly = candidates.filter((entry) => entry.strongHit);
   const finalSet = strongOnly.length >= 6 ? strongOnly : candidates;
 
@@ -391,8 +445,77 @@ export function searchCatalog(
     .map((entry) => entry.item.hit);
 }
 
-const TOPIC_TYPE: Partial<Record<TopicId, EntityType>> = {
-  stars: 'star',
+/** Query-token vocabulary built from the served entity pool (R2). */
+const SUGGEST_VOCAB = new WeakMap<Catalog, Map<string, number>>();
+
+function servedVocabulary(catalog: Catalog): Map<string, number> {
+  const cached = SUGGEST_VOCAB.get(catalog);
+  if (cached) return cached;
+  const vocab = new Map<string, number>();
+  for (const entity of catalog.entities) {
+    const text = [entity.name, entity.slug, entity.summary, entity.tags.join(' '), entity.platforms.join(' ')].join(' ');
+    const seen = new Set(text.toLowerCase().split(/[^a-z0-9]+/).filter((token) => token.length >= 3));
+    for (const token of seen) vocab.set(token, (vocab.get(token) ?? 0) + 1);
+  }
+  SUGGEST_VOCAB.set(catalog, vocab);
+  return vocab;
+}
+
+function sharedPrefixLength(a: string, b: string): number {
+  const cap = Math.min(a.length, b.length);
+  let i = 0;
+  while (i < cap && a[i] === b[i]) i += 1;
+  return i;
+}
+
+/** Damerau-Levenshtein (insert/delete/substitute/transpose), the contract in search/INDEX-README.md. */
+function damerauLevenshtein(a: string, b: string): number {
+  const rows = a.length + 1;
+  const cols = b.length + 1;
+  const matrix: number[][] = Array.from({ length: rows }, (_, i) =>
+    Array.from({ length: cols }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
+  for (let i = 1; i < rows; i += 1) {
+    for (let j = 1; j < cols; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      matrix[i][j] = Math.min(matrix[i - 1][j] + 1, matrix[i][j - 1] + 1, matrix[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        matrix[i][j] = Math.min(matrix[i][j], matrix[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return matrix[a.length][b.length];
+}
+
+/**
+ * Runtime "did you mean" (R2). Advisory, one candidate, only for a single-token
+ * query of 4+ chars that returned nothing. The vocabulary comes from the
+ * *served* catalog (the entity pool behind searchCatalog), never from the
+ * derived search_index mirror, so a suggestion always names something a reader
+ * can open. Damerau-Levenshtein <= 2, or a shared prefix >= 4 with a length
+ * gap <= 4; ties go to the more common token.
+ */
+export function suggestSearchQuery(catalog: Catalog, query: string): string | null {
+  const needle = query.trim().toLowerCase();
+  if (needle.length < 4 || !/^[a-z0-9]+$/.test(needle)) return null;
+  let best: { token: string; distance: number; count: number } | null = null;
+  for (const [token, count] of servedVocabulary(catalog)) {
+    if (token === needle) continue;
+    const distance = damerauLevenshtein(needle, token);
+    const shared = sharedPrefixLength(needle, token);
+    const eligible = distance <= 2 || (shared >= 4 && Math.abs(needle.length - token.length) <= 4);
+    if (!eligible) continue;
+    if (
+      !best
+      || distance < best.distance
+      || (distance === best.distance && (count > best.count || (count === best.count && token < best.token)))
+    ) {
+      best = { token, distance, count };
+    }
+  }
+  return best?.token ?? null;
+}
+
+const TOPIC_TYPE: Partial<Record<TopicId, EntityType>> = {  stars: 'star',
   sites: 'site',
   ai: 'ai_app',
   toys: 'product',

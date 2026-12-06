@@ -381,7 +381,7 @@ async function runLiveSearch(input: HTMLInputElement) {
   const next = new AbortController();
   liveControllers.set(input, next);
   try {
-    const response = await fetch(`/api/search?q=${encodeURIComponent(q)}&type=all`, {
+    const response = await fetch(`/api/search?q=${encodeURIComponent(q)}&type=all&suggest=1`, {
       signal: next.signal,
       credentials: 'same-origin',
     });
@@ -389,9 +389,21 @@ async function runLiveSearch(input: HTMLInputElement) {
       panel.hidden = true;
       return;
     }
-    const data = (await response.json()) as { q: string; count: number; hits: LiveHit[] };
+    const data = (await response.json()) as {
+      q: string;
+      count: number;
+      hits: LiveHit[];
+      suggestion?: { query: string; count: number } | null;
+    };
     panel.replaceChildren();
     for (const hit of data.hits.slice(0, 7)) panel.appendChild(lifSearchRow(hit));
+    if (data.suggestion) {
+      const guess = document.createElement('a');
+      guess.className = 'search-live-row search-live-suggestion';
+      guess.href = `/search?q=${encodeURIComponent(data.suggestion.query)}`;
+      guess.textContent = `Did you mean "${data.suggestion.query}"?`;
+      panel.appendChild(guess);
+    }
     const footer = document.createElement('a');
     footer.className = 'search-live-all';
     footer.href = `/search?q=${encodeURIComponent(data.q)}`;
