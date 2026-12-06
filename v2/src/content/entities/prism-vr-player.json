@@ -1,0 +1,56 @@
+{
+  "slug": "prism-vr-player",
+  "type": "game",
+  "name": "Prism VR Player",
+  "url": "https://prismvr.com/",
+  "affiliate_url": null,
+  "affiliate_status": "no_program",
+  "monetization_methods": [],
+  "summary": "Free VR video player for Meta Quest headsets from Altima Marketing SL; plays local and streamed 180/360 stereo and mono video and has an App Lab listing rated 2.5 from 35 ratings.",
+  "tags": [
+    "vr",
+    "player",
+    "meta quest"
+  ],
+  "pricing": {
+    "model": "Free app",
+    "free_tier": "Free player on Meta App Lab",
+    "from_price": "$0",
+    "currency": null,
+    "plans": [],
+    "notes": null
+  },
+  "platforms": [
+    "Meta Quest"
+  ],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": null,
+  "portrait_note": "portrait_missing",
+  "nominations": [],
+  "facts": [
+    {
+      "key": "Official site",
+      "value": "prismvr.com verified 2026-12-03; linked from the badoinkvr.com and vrcosplayx.com help pages and is the website field on the Meta listing",
+      "source_url": "https://prismvr.com/",
+      "checked": "2026-12-03",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Meta listing",
+      "value": "App Lab listing 9443892762349694 'Prism VR Player Video Streaming': free, 2.5 from 35 ratings, version 2.0.1b, released 2024-03-02, supports Quest 3S/3/Pro/2",
+      "source_url": "https://www.meta.com/experiences/9443892762349694/",
+      "checked": "2026-12-03",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Formats (developer claims)",
+      "value": "mp4/mkv/webm containers, H.265/H.264/VP8/VP9 codecs, 180/360 and stereo/mono/flat video; developer-listed, not independently tested",
+      "source_url": "https://prismvr.com/",
+      "checked": "2026-12-03",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-12-03"
+}

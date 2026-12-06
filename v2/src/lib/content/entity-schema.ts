@@ -107,6 +107,14 @@ export const affiliateInfoSchema = z.object({
 });
 export type AffiliateInfo = z.infer<typeof affiliateInfoSchema>;
 
+export const entityNominationSchema = z.object({
+  award: z.string().min(1),
+  year: z.number().int().min(2020).max(2100),
+  category: z.string().min(1),
+  status: z.literal('nominated'),
+});
+export type EntityNomination = z.infer<typeof entityNominationSchema>;
+
 export const entitySchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use a lowercase slug'),
   type: z.enum(ENTITY_TYPES),
@@ -134,6 +142,10 @@ export const entitySchema = z.object({
   cons: z.array(z.string()).default([]),
   /** null image = category fallback cover. Explicit (NSFW) images of real people are never allowed; SFW portraits need a license, and unverified-licensed images ship only under Brent's 2026-12-04 tier rule with license 'unverified-tracked' + a row in Shared/pulsensfw/media/unverified-license-tracker.md. */
   image: entityImageSchema.nullable(),
+  /** Explicit marker for a shipped page with no licensed portrait (Curator stub policy). Only valid with image === null. */
+  portrait_note: z.literal('portrait_missing').optional(),
+  /** Verified award nominations only (published, fact-checked articles); status is always 'nominated'. */
+  nominations: z.array(entityNominationSchema).optional(),
   facts: z.array(entityFactSchema).default([]),
   /** Award nominations (R4). Searchable labels: award, year, category. */
   nominations: z.array(nominationSchema).optional(),

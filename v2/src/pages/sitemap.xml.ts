@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getContentRepository } from '../lib/content/local-repository';
 import { RAIL_IDS } from '../lib/content/types';
 import { entityHref } from '../lib/content/entities';
+import { AWARDS } from '../lib/content/awards';
 
 export const GET: APIRoute = async ({ site }) => {
   const origin = site ?? new URL('https://pulsensfw.com');
@@ -23,6 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...RAIL_IDS.map((rail) => `/desk/${rail}`),
     ...articles.map((article) => `/story/${article.slug}`),
     ...catalog.entities.map((entity) => entityHref(entity.type, entity.slug)),
+    ...AWARDS.map((award) => `/awards/${award.slug}`),
   ];
   const urls = paths.map((path) => `<url><loc>${new URL(path, origin).href}</loc></url>`).join('');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`, {

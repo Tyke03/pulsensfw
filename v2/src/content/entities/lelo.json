@@ -1,0 +1,49 @@
+{
+  "slug": "lelo",
+  "type": "site",
+  "name": "LELO",
+  "url": "https://www.lelo.com/",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [],
+  "summary": "Sexual-wellness brand and direct-to-consumer store behind the F1s, SONA, SORAYA, SILA and TIANI lines; runs its own affiliate program page and store-side promos.",
+  "tags": [
+    "brand",
+    "toys",
+    "sexual wellness"
+  ],
+  "pricing": {
+    "model": "Retail brand (direct-to-consumer)",
+    "free_tier": null,
+    "from_price": null,
+    "currency": null,
+    "plans": [],
+    "notes": null
+  },
+  "platforms": [
+    "Web"
+  ],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": null,
+  "portrait_note": "portrait_missing",
+  "nominations": [],
+  "facts": [
+    {
+      "key": "Official site",
+      "value": "Homepage title 'LELO Sex Toys | Buy Adult Toys and Sexual Wellness Products' (HTTP 200, re-verified 2026-12-06)",
+      "source_url": "https://www.lelo.com/",
+      "checked": "2026-12-06",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Affiliate program",
+      "value": "Affiliate page live: '5-20% commission on all sales sent to our site. Commissions are determined by the type of publisher and their traffic sources.' Signup networks printed: Rakuten Linkshare (MID 41168), Commission Junction, TimeOne",
+      "source_url": "https://www.lelo.com/affiliates",
+      "checked": "2026-12-06",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-12-06"
+}

@@ -1,0 +1,81 @@
+---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import NotFound from '../../components/states/NotFound.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { awardNomineeCount, findAward } from '../../lib/content/awards';
+import { entityHref } from '../../lib/content/entities';
+import type { Entity } from '../../lib/content/entity-schema';
+import { getContentRepository } from '../../lib/content/local-repository';
+import { readReader } from '../../lib/reader/cookies';
+import { SITE } from '../../lib/site';
+
+const slug = Astro.params.slug ?? '';
+const award = findAward(slug);
+if (!award) Astro.response.status = 404;
+const reader = readReader(Astro.cookies, Astro.url.protocol === 'https:');
+const repo = getContentRepository();
+const catalog = await repo.listCatalog();
+const articles = await repo.listArticles();
+const bySlug = new Map<string, Entity>(catalog.entities.map((entity) => [entity.slug, entity]));
+const sources = award ? award.source_articles.filter((article) => articles.some((row) => row.slug === article)) : [];
+const nomineeCount = award ? awardNomineeCount(award) : 0;
+const title = award ? `${award.award} ${award.year} nominees · ${SITE.name}` : `Page not found · ${SITE.name}`;
+const winnersNote = award && award.award === 'Cammy Awards'
+  ? 'Statuses are "nominated" only; the 2026 Cammys announce winners 13 December 2026.'
+  : 'Statuses are "nominated" only; no 2027 show has run yet.';
+---
+<BaseLayout
+  title={title}
+  description={award ? `Verified ${award.award} ${award.year} nominees by category, linked to the entities the desk covers.` : SITE.description}
+  reader={reader}
+  noindex={!award}
+>
+  {award ? (
+    <article class="page" style="padding-bottom:48px;max-width:860px">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: `${award.award} ${award.year}` }]} />
+      <p class="kicker">Awards</p>
+      <h1>{award.award} {award.year}</h1>
+      <p class="dek">
+        Verified nominees by category, drawn from the desk's published award coverage. {winnersNote}
+      </p>
+      <p class="meta">
+        {award.categories.length} categories · {nomineeCount} nominee entries · verified 2026-12-06.
+        Where a profile article lists a larger slate, only the verified award-tag subset is shown.
+      </p>
+
+      {award.categories.map((category) => {
+        const unlinked = category.nominees.filter((nominee) => !bySlug.has(nominee.slug)).length;
+        return (
+          <section class="acc" style="padding:14px 0 8px">
+            <h2>{category.name} <span class="meta">· {category.nominees.length} nominated</span></h2>
+            <div class="tag-row" style="margin-top:8px">
+              {category.nominees.map((nominee) => {
+                const entity = bySlug.get(nominee.slug);
+                return entity ? (
+                  <a class="c-chip" href={entityHref(entity.type, nominee.slug)}>{nominee.name}</a>
+                ) : (
+                  <span class="c-chip" aria-label={`${nominee.name}, no profile page yet`} title="No profile page yet">{nominee.name}</span>
+                );
+              })}
+            </div>
+            {unlinked > 0 && <p class="meta" style="margin-top:6px">{unlinked} of these have no profile page yet.</p>}
+          </section>
+        );
+      })}
+
+      <p class="meta" style="margin-top:24px">
+        Award statuses are verified against the organizers' own pages and the desk's published coverage; nothing here is
+        inferred from aggregators.
+      </p>
+      {sources.length > 0 && (
+        <p class="meta">
+          Verified from: {sources.map((source, index) => (
+            <>{index > 0 ? ' · ' : ''}<a href={`/story/${source}`}>{source}</a></>
+          ))}
+        </p>
+      )}
+    </article>
+  ) : (
+    <NotFound articles={articles} reader={reader} />
+  )}
+</BaseLayout>

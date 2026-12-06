@@ -1,0 +1,42 @@
+{
+  "slug": "ohdoki",
+  "type": "site",
+  "name": "Ohdoki",
+  "url": "https://www.thehandy.com/",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [],
+  "summary": "Ohdoki is the company behind The Handy, The Handy 2 and The Oh, sold through thehandy.com and branded as the Handyverse ecosystem.",
+  "tags": [
+    "brand",
+    "toys",
+    "interactive"
+  ],
+  "pricing": {
+    "model": "Retail brand (official store)",
+    "free_tier": null,
+    "from_price": null,
+    "currency": null,
+    "plans": [],
+    "notes": null
+  },
+  "platforms": [
+    "Web"
+  ],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": null,
+  "portrait_note": "portrait_missing",
+  "nominations": [],
+  "facts": [
+    {
+      "key": "Operator & products",
+      "value": "Operator Ohdoki INC per the site footer; product line The Handy, The Handy 2 and The Oh; the official ecosystem name is Handyverse.",
+      "source_url": "https://www.thehandy.com/",
+      "checked": "2026-12-01",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-12-01"
+}
