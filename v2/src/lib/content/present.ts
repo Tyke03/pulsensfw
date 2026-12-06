@@ -300,7 +300,11 @@ export function searchCatalog(
   const entityItems = entities.map((card) => {
     const source = catalog.entities.find((entity) => entity.slug === card.slug);
     const titleText = `${card.title} ${card.slug.replaceAll('-', ' ')} ${card.kicker}`.toLowerCase();
-    const tagList = [...card.tags, card.topic, card.kicker].map((t) => t.toLowerCase());
+    // R4: award labels from `nominations[]` only - award, year, category. The
+    // unsupported `nominations_held[]` field is deliberately never indexed.
+    const awardLabels = (source?.nominations ?? [])
+      .map((nom) => `${nom.award} ${nom.year} ${nom.category}`.toLowerCase());
+    const tagList = [...card.tags, card.topic, card.kicker, ...awardLabels].map((t) => t.toLowerCase());
     const tagText = `${tagList.join(' ')} ${card.meta}`.toLowerCase();
     const extra = source
       ? [
