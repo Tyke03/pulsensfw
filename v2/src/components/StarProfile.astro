@@ -22,8 +22,10 @@ interface Props {
   showSummary?: boolean;
   /** Page-hero usage on a star profile: eager + high fetch priority. */
   priority?: boolean;
+  /** Render-width hint for the hero rendition. */
+  sizes?: string;
 }
-const { entity, media, topic, uid, articleSlug, showName = true, showSummary = true, priority = false } = Astro.props;
+const { entity, media, topic, uid, articleSlug, showName = true, showSummary = true, priority = false, sizes } = Astro.props;
 const pricing = entity.pricing.from_price ?? entity.pricing.free_tier ?? null;
 const affiliate = entityHasActiveAffiliate(entity);
 const outboundHref = affiliate ? goHref(entity.slug, { articleSlug, slot: 'dossier' }) : entity.url;
@@ -32,7 +34,7 @@ const outboundHref = affiliate ? goHref(entity.slug, { articleSlug, slot: 'dossi
 <section class="star-profile" aria-label={`${entity.name} profile`}>
   <div class="star-hero">
     <div class="star-hero-media">
-      <MediaFrame media={media} topic={topic} uid={`star-hero-${uid}`} priority={priority} />
+      <MediaFrame media={media} topic={topic} uid={`star-hero-${uid}`} priority={priority} sizes={sizes} />
     </div>
     <div class="star-hero-body">
       <p class="kicker">{ENTITY_LABEL[entity.type]} · Last checked {lastCheckedLabel(entity.updated)}</p>

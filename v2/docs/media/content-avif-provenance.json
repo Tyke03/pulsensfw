@@ -1,6 +1,6 @@
 {
   "decision": "DEC-20261206-04",
-  "generated": "2026-12-06T12:53:11.167Z",
+  "generated": "2026-12-06T13:20:12.084Z",
   "note": "AVIF renditions of the measured above-fold content media. Originals stay on disk and as the <img> fallback; entity JSON license fields unchanged.",
   "entries": [
     {
@@ -204,6 +204,134 @@
       "width": 760,
       "height": 507,
       "bytes": 14169,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/dainty-wilder.jpg",
+      "source_sha256": "92b0222f09a4f4188b5ababa8b4deabc742d945703158296af88e964d5ba12bf",
+      "source_width": 760,
+      "source_height": 670,
+      "output": "/media/entities/stars/dainty-wilder-640.avif",
+      "width": 640,
+      "height": 564,
+      "bytes": 15471,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/dainty-wilder.jpg",
+      "source_sha256": "92b0222f09a4f4188b5ababa8b4deabc742d945703158296af88e964d5ba12bf",
+      "source_width": 760,
+      "source_height": 670,
+      "output": "/media/entities/stars/dainty-wilder-760.avif",
+      "width": 760,
+      "height": 670,
+      "bytes": 21696,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/lola-fae.jpg",
+      "source_sha256": "20afb4a1f55cadca70daacaf160c2c457eb779cf44da613a51c7b3e440420239",
+      "source_width": 760,
+      "source_height": 507,
+      "output": "/media/entities/stars/lola-fae-640.avif",
+      "width": 640,
+      "height": 427,
+      "bytes": 16442,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/lola-fae.jpg",
+      "source_sha256": "20afb4a1f55cadca70daacaf160c2c457eb779cf44da613a51c7b3e440420239",
+      "source_width": 760,
+      "source_height": 507,
+      "output": "/media/entities/stars/lola-fae-760.avif",
+      "width": 760,
+      "height": 507,
+      "bytes": 24489,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/ai-haneda.jpg",
+      "source_sha256": "deaf078de446b3e1990faad1a4c03edfe7a3f54705c8f5659f06289f3eb9115d",
+      "source_width": 428,
+      "source_height": 760,
+      "output": "/media/entities/stars/ai-haneda-428.avif",
+      "width": 428,
+      "height": 760,
+      "bytes": 16480,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/ai-kawana.jpg",
+      "source_sha256": "9b72dd81da262a9da504d505ed66e7ccc81228ea3edc1869f4da01fcfbde76c0",
+      "source_width": 460,
+      "source_height": 760,
+      "output": "/media/entities/stars/ai-kawana-460.avif",
+      "width": 460,
+      "height": 760,
+      "bytes": 21671,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/kazumi.png",
+      "source_sha256": "becd12e03adf31b8d874b427910a159663547004b66877135712b173f2e55b56",
+      "source_width": 800,
+      "source_height": 1000,
+      "output": "/media/entities/stars/kazumi-640.avif",
+      "width": 640,
+      "height": 800,
+      "bytes": 8380,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/entities/stars/kazumi.png",
+      "source_sha256": "becd12e03adf31b8d874b427910a159663547004b66877135712b173f2e55b56",
+      "source_width": 800,
+      "source_height": 1000,
+      "output": "/media/entities/stars/kazumi-800.avif",
+      "width": 800,
+      "height": 1000,
+      "bytes": 8791,
       "encoder": {
         "format": "avif",
         "quality": 55,
@@ -444,6 +572,38 @@
       "width": 1280,
       "height": 720,
       "bytes": 32373,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/brand/avatar.png",
+      "source_sha256": "20b922d01a156fce94405f06dacb1d99d67aacb0444ea51bd5d31dda45e4de6d",
+      "source_width": 1280,
+      "source_height": 720,
+      "output": "/media/brand/avatar-144.avif",
+      "width": 144,
+      "height": 144,
+      "bytes": 1602,
+      "encoder": {
+        "format": "avif",
+        "quality": 55,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      }
+    },
+    {
+      "source": "/media/brand/reviewer-badge.png",
+      "source_sha256": "10c4baf6e028c4fac65ca588dd0484533ca7bd72c2d39dd2140e7a909f9edf1f",
+      "source_width": 1280,
+      "source_height": 720,
+      "output": "/media/brand/reviewer-badge-264.avif",
+      "width": 264,
+      "height": 80,
+      "bytes": 1282,
       "encoder": {
         "format": "avif",
         "quality": 55,

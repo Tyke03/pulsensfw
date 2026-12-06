@@ -33,6 +33,11 @@ const SOURCES = [
   '/media/entities/stars/amouranth.jpg',
   '/media/entities/stars/aria-lee.jpg',
   '/media/entities/stars/angelika-grays.jpg',
+  '/media/entities/stars/dainty-wilder.jpg',
+  '/media/entities/stars/lola-fae.jpg',
+  '/media/entities/stars/ai-haneda.jpg',
+  '/media/entities/stars/ai-kawana.jpg',
+  '/media/entities/stars/kazumi.png',
   '/media/entities/ai/crushon-ai.png',
   '/media/entities/ai/draw-things.webp',
   '/media/entities/ai/open-webui.webp',
@@ -40,6 +45,11 @@ const SOURCES = [
   '/media/entities/ai/stable-diffusion-forge.webp',
   '/media/entities/ai/comfyui.webp',
   '/media/brand/hero-bg.png',
+];
+/** Fixed-size brand art rendered through its own <picture> (DEC-05 part 2). */
+const BRAND_SOURCES = [
+  { source: '/media/brand/avatar.png', output: '/media/brand/avatar-144.avif', width: 144, height: 144 },
+  { source: '/media/brand/reviewer-badge.png', output: '/media/brand/reviewer-badge-264.avif', width: 264, height: 80 },
 ];
 const TARGET_WIDTHS = [1200, 640];
 const ENCODER = { format: 'avif', quality: 55, effort: 4, chromaSubsampling: '4:2:0' };
@@ -89,6 +99,29 @@ for (const source of SOURCES) {
     });
   }
   renditions[source] = { variants };
+}
+
+for (const brand of BRAND_SOURCES) {
+  const sourcePath = join(publicDir, brand.source.replace(/^\//, ''));
+  const buffer = readFileSync(sourcePath);
+  const meta = await sharp(sourcePath).metadata();
+  const outputPath = join(publicDir, brand.output.replace(/^\//, ''));
+  await sharp(sourcePath)
+    .resize({ width: brand.width, height: brand.height, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .avif({ quality: ENCODER.quality, effort: ENCODER.effort, chromaSubsampling: ENCODER.chromaSubsampling })
+    .toFile(outputPath);
+  const bytes = statSync(outputPath).size;
+  provenance.entries.push({
+    source: brand.source,
+    source_sha256: createHash('sha256').update(buffer).digest('hex'),
+    source_width: meta.width,
+    source_height: meta.height,
+    output: brand.output,
+    width: brand.width,
+    height: brand.height,
+    bytes,
+    encoder: ENCODER,
+  });
 }
 
 writeFileSync(renditionsPath, `${JSON.stringify(renditions, null, 2)}\n`);

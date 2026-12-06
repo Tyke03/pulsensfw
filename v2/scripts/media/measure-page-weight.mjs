@@ -16,6 +16,9 @@ import puppeteer from 'puppeteer-core';
 
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const base = process.argv[2] ?? 'http://127.0.0.1:4321';
+const targetPath = process.argv[3] ?? '/';
+const targetWidth = Number(process.argv[4] ?? 1366);
+const targetHeight = Number(process.argv[5] ?? 900);
 const userDataDir = mkdtempSync(join(tmpdir(), 'pulse-weight-'));
 
 const browser = await puppeteer.launch({
@@ -26,7 +29,7 @@ const browser = await puppeteer.launch({
 });
 try {
   const page = await browser.newPage();
-  await page.setViewport({ width: 1366, height: 900, deviceScaleFactor: 1 });
+  await page.setViewport({ width: targetWidth, height: targetHeight, deviceScaleFactor: 1 });
   await page.evaluateOnNewDocument(() => {
     window.__lcp = 0;
     window.__cls = 0;
@@ -48,7 +51,21 @@ try {
     connectionType: 'cellular3g',
   });
 
-  await page.goto(`${base}/`, { waitUntil: 'load', timeout: 180000 });
+  await page.goto(`${base}${targetPath}`, { waitUntil: 'load', timeout: 180000 });
+  // Cold visitor: pass the 18+ gate so the measured first screen is the
+  // reader's page, not the gate overlay.
+  const gated = await page.evaluate(() => Boolean(document.querySelector('#site[inert]')));
+  if (gated) {
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'load', timeout: 120000 }),
+      page.evaluate(() => {
+        const box = document.querySelector('.age-gate input[type=checkbox]');
+        if (box) box.click();
+        const button = [...document.querySelectorAll('.age-gate button')].find((item) => /enter/i.test(item.textContent ?? ''));
+        if (button) button.click();
+      }),
+    ]);
+  }
   // Dev-mode module waterfall keeps the network busy; wait on the images
   // themselves (eager ones first), not networkidle.
   await page.waitForFunction(
@@ -60,6 +77,22 @@ try {
     const imgs = [...document.querySelectorAll('img')];
     const entries = performance.getEntriesByType('resource')
       .filter((entry) => entry.initiatorType === 'img' || /\/media\/|_astro\//.test(entry.name));
+    const byName = new Map(entries.map((entry) => [entry.name, entry.transferSize || 0]));
+    const inFirstScreen = (img) => {
+      const rect = img.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+    };
+    const firstScreen = imgs.filter(inFirstScreen);
+    const firstScreenBytes = firstScreen.reduce((sum, img) => sum + (byName.get(img.currentSrc) ?? 0), 0);
+    const first20 = imgs.slice(0, 20);
+    const first20Seen = new Set();
+    let first20Bytes = 0;
+    for (const img of first20) {
+      const key = img.currentSrc || img.src;
+      if (!key || first20Seen.has(key)) continue;
+      first20Seen.add(key);
+      first20Bytes += byName.get(key) ?? 0;
+    }
     return {
       imgTags: imgs.length,
       lazyImgs: imgs.filter((img) => img.loading === 'lazy').length,
@@ -67,6 +100,10 @@ try {
       avifSources: document.querySelectorAll('source[type="image/avif"]').length,
       imageRequests: entries.length,
       imageBytes: entries.reduce((sum, entry) => sum + (entry.transferSize || 0), 0),
+      firstScreenImages: firstScreen.length,
+      firstScreenBytes,
+      first20Images: first20.length,
+      first20Bytes,
       broken: imgs.filter((img) => img.getAttribute('src') && img.complete && img.naturalWidth === 0).length,
       missingSrc: imgs.filter((img) => !img.getAttribute('src')).length,
       lcp: Math.round(window.__lcp),

@@ -109,6 +109,74 @@
       }
     ]
   },
+  "/media/entities/stars/dainty-wilder.jpg": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/dainty-wilder-640.avif",
+        "width": 640,
+        "height": 564,
+        "bytes": 15471
+      },
+      {
+        "src": "/media/entities/stars/dainty-wilder-760.avif",
+        "width": 760,
+        "height": 670,
+        "bytes": 21696
+      }
+    ]
+  },
+  "/media/entities/stars/lola-fae.jpg": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/lola-fae-640.avif",
+        "width": 640,
+        "height": 427,
+        "bytes": 16442
+      },
+      {
+        "src": "/media/entities/stars/lola-fae-760.avif",
+        "width": 760,
+        "height": 507,
+        "bytes": 24489
+      }
+    ]
+  },
+  "/media/entities/stars/ai-haneda.jpg": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/ai-haneda-428.avif",
+        "width": 428,
+        "height": 760,
+        "bytes": 16480
+      }
+    ]
+  },
+  "/media/entities/stars/ai-kawana.jpg": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/ai-kawana-460.avif",
+        "width": 460,
+        "height": 760,
+        "bytes": 21671
+      }
+    ]
+  },
+  "/media/entities/stars/kazumi.png": {
+    "variants": [
+      {
+        "src": "/media/entities/stars/kazumi-640.avif",
+        "width": 640,
+        "height": 800,
+        "bytes": 8380
+      },
+      {
+        "src": "/media/entities/stars/kazumi-800.avif",
+        "width": 800,
+        "height": 1000,
+        "bytes": 8791
+      }
+    ]
+  },
   "/media/entities/ai/crushon-ai.png": {
     "variants": [
       {
