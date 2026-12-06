@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { searchCatalog, suggestSearchQuery } from './present';
-import type { Entity, EntityType, Nomination } from './entity-schema';
+import type { Entity, EntityNomination, EntityType } from './entity-schema';
 import type { Catalog, ReaderMode } from './types';
 
 const reader: ReaderMode = { ageVerified: true, nsfw: true, discreet: false, blur: false, seed: 1 };
@@ -29,7 +29,7 @@ function entity(partial: Partial<Entity> & { slug: string; type: EntityType }): 
 
 const catalog = (entities: Entity[]): Catalog => ({ entities } as unknown as Catalog);
 
-const nom = (award: string, year: number, category: string): Nomination => ({
+const nom = (award: string, year: number, category: string): EntityNomination => ({
   award,
   year,
   category,

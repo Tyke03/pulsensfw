@@ -70,20 +70,6 @@ export const entityFactSchema = z.object({
 });
 export type EntityFact = z.infer<typeof entityFactSchema>;
 
-/**
- * R4 award nominations (2026-12-06). Only fact-checked, published-article
- * claims land here. `nominations` is searchable; the separate
- * `nominations_held` list (unsupported tags paused on 22 rows) is intentionally
- * not part of this schema and must never be indexed.
- */
-export const nominationSchema = z.object({
-  award: z.string().min(1),
-  year: z.number().int(),
-  category: z.string().min(1),
-  status: z.string().min(1).default('nominated'),
-});
-export type Nomination = z.infer<typeof nominationSchema>;
-
 export const AFFILIATE_STATUSES = [
   'active',
   'paused',
@@ -147,8 +133,6 @@ export const entitySchema = z.object({
   /** Verified award nominations only (published, fact-checked articles); status is always 'nominated'. */
   nominations: z.array(entityNominationSchema).optional(),
   facts: z.array(entityFactSchema).default([]),
-  /** Award nominations (R4). Searchable labels: award, year, category. */
-  nominations: z.array(nominationSchema).optional(),
   updated: isoDate,
 });
 export type Entity = z.infer<typeof entitySchema>;
