@@ -20,6 +20,18 @@ export const TOPIC_LABEL: Record<TopicId, string> = {
   news: 'News',
 };
 
+/** Editorial desk per topic, used where a story names its desk (e.g. news ledes). */
+export const DESK_LABEL: Record<TopicId, string> = {
+  stars: 'Stars & Creators desk',
+  sites: 'Sites desk',
+  ai: 'AI Companions desk',
+  toys: 'Toys & Tech desk',
+  vr: 'VR & Games desk',
+  guides: 'Guides desk',
+  lists: 'Top Lists desk',
+  news: 'News & Guides desk',
+};
+
 export const RAIL_META: Record<RailId, { title: string; href: string; lede: string }> = {
   trending: { title: 'Trending', href: '/desk/trending', lede: 'What people are opening first tonight.' },
   latest: { title: 'Latest', href: '/desk/latest', lede: 'New releases, new scenes, new gear.' },

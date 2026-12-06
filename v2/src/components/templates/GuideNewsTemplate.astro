@@ -4,6 +4,7 @@ import EntityDataPanel from '../EntityDataPanel.astro';
 import SourceList from './SourceList.astro';
 import type { TemplateEntity } from '../../lib/content/templates';
 import type { ArticlePage } from '../../lib/content/types';
+import { DESK_LABEL } from '../../lib/site';
 
 interface Props {
   article: ArticlePage;
@@ -11,11 +12,14 @@ interface Props {
 }
 const { article, entities } = Astro.props;
 const isNews = article.kind === 'news';
+// News ledes name the story's own desk (Sites desk, AI Companions desk, ...)
+// instead of a blanket "News desk"; guide copy is unchanged.
+const deskLabel = DESK_LABEL[article.topic];
 ---
 <div class:list={['template', isNews ? 'template--news' : 'template--guide']}>
   <div class="template-lede">
     <p class="kicker">
-      {isNews ? 'News desk' : 'Guide'}{article.checkedLabel ? ` · facts checked ${article.checkedLabel}` : ''}
+      {isNews ? deskLabel : 'Guide'}{article.checkedLabel ? ` · facts checked ${article.checkedLabel}` : ''}
     </p>
     <p class="dek">
       {isNews
