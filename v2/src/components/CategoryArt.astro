@@ -1,0 +1,28 @@
+---
+/**
+ * Brand-kit category art with an AVIF source and the PNG as fallback
+ * (DEC-20261206-03). The PNG path stays in the <img> so catalog checks and
+ * brand-kit references keep resolving; the AVIF only changes the bytes served.
+ */
+interface Props {
+  avif: string;
+  png: string;
+  alt?: string;
+  width: number;
+  height: number;
+  priority?: boolean;
+}
+const { avif, png, alt = '', width, height, priority = false } = Astro.props;
+---
+<picture>
+  <source type="image/avif" srcset={avif} />
+  <img
+    src={png}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+</picture>

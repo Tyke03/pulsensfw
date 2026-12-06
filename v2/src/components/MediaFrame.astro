@@ -7,18 +7,31 @@ interface Props {
   media: MediaView;
   topic: TopicId;
   uid: string;
+  /** LCP image only (page hero): eager + high fetch priority. Default is lazy. */
+  priority?: boolean;
 }
-const { media, topic, uid } = Astro.props;
+const { media, topic, uid, priority = false } = Astro.props;
 const isPortrait = topic === 'stars';
 const hasFileSrc = (media.state === 'file' || media.state === 'explicit' || media.state === 'withheld') && Boolean(media.src);
+const loading = priority ? 'eager' : 'lazy';
+const fetchpriority = priority ? 'high' : undefined;
 ---
 <div class:list={['media', isPortrait && 'media--portrait']}>
   {media.state === 'plate' && <CoverPlate plate={media.plate} topic={media.topic} alt={media.alt} uid={uid} />}
-  {media.state === 'file' && hasFileSrc && <img src={media.src} alt={media.alt} width="1200" height="750" loading="eager" />}
-  {media.state === 'explicit' && hasFileSrc && <img src={media.src} alt={media.alt} width="1200" height="750" loading="eager" />}
+  {media.state === 'file' && hasFileSrc && (
+    media.avifSrc ? (
+      <picture>
+        <source type="image/avif" srcset={media.avifSrc} />
+        <img src={media.src} alt={media.alt} width="1200" height="750" loading={loading} fetchpriority={fetchpriority} decoding="async" />
+      </picture>
+    ) : (
+      <img src={media.src} alt={media.alt} width="1200" height="750" loading={loading} fetchpriority={fetchpriority} decoding="async" />
+    )
+  )}
+  {media.state === 'explicit' && hasFileSrc && <img src={media.src} alt={media.alt} width="1200" height="750" loading={loading} fetchpriority={fetchpriority} decoding="async" />}
   {media.state === 'withheld' && (
     <>
-      {hasFileSrc && <img src={media.src} alt="" width="1200" height="750" loading="eager" />}
+      {hasFileSrc && <img src={media.src} alt="" width="1200" height="750" loading={loading} fetchpriority={fetchpriority} decoding="async" />}
       <div class="withheld">
         <div class="withheld-full">
           <p>Available in NSFW mode</p>

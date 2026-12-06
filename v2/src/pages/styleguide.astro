@@ -10,7 +10,8 @@ import StoryCard from '../components/StoryCard.astro';
 import EmptyState from '../components/states/EmptyState.astro';
 import ErrorState from '../components/states/ErrorState.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { BRAND_ART, categoryCover, categoryHero } from '../lib/brand/slots';
+import { BRAND_ART, categoryCover, categoryCoverAvif, categoryHero, categoryHeroAvif, categoryArtDims } from '../lib/brand/slots';
+import CategoryArt from '../components/CategoryArt.astro';
 import { getContentRepository } from '../lib/content/local-repository';
 import { presentArticle, presentDeal } from '../lib/content/present';
 import { readReader } from '../lib/reader/cookies';
@@ -223,8 +224,8 @@ const swatches = [
       <div class="brand-plates">
         {TOPICS.map((topic) => (
           <figure class="brand-plate">
-            <img src={categoryHero(topic as TopicId)} alt={`${topic} section header plate`} loading="lazy" />
-            <img src={categoryCover(topic as TopicId)} alt={`${topic} category cover plate`} loading="lazy" />
+            <CategoryArt avif={categoryHeroAvif(topic as TopicId)} png={categoryHero(topic as TopicId)} alt={`${topic} section header plate`} width={categoryArtDims(topic as TopicId).hero[0]} height={categoryArtDims(topic as TopicId).hero[1]} />
+            <CategoryArt avif={categoryCoverAvif(topic as TopicId)} png={categoryCover(topic as TopicId)} alt={`${topic} category cover plate`} width={categoryArtDims(topic as TopicId).cover[0]} height={categoryArtDims(topic as TopicId).cover[1]} />
             <figcaption class="meta">{topic}</figcaption>
           </figure>
         ))}

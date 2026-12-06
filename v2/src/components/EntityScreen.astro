@@ -70,9 +70,9 @@ const saveReturn = Astro.url.pathname;
         )}
       </header>
       {isStar ? (
-        <StarProfile entity={page.entity} media={page.media} topic={page.topic} uid={`entity-${page.entity.type}-${page.slug}`} showName={false} showSummary={false} />
+        <StarProfile entity={page.entity} media={page.media} topic={page.topic} uid={`entity-${page.entity.type}-${page.slug}`} showName={false} showSummary={false} priority />
       ) : (
-        <EntityDataPanel entity={page.entity} media={page.media} topic={page.topic} uid={`entity-${page.entity.type}-${page.slug}`} showName={false} showSummary={false} />
+        <EntityDataPanel entity={page.entity} media={page.media} topic={page.topic} uid={`entity-${page.entity.type}-${page.slug}`} showName={false} showSummary={false} priority />
       )}
       {(page.entity.nominations ?? []).length > 0 && (
         <section style="margin-top:28px" aria-labelledby="entity-nominations">

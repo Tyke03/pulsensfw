@@ -1,0 +1,295 @@
+{
+  "decision": "DEC-20261206-03",
+  "generated": "2026-12-06T12:19:22.000Z",
+  "note": "AVIF derivatives of the brand-kit category art. Source PNGs stay on disk and remain the fallback <img> src; brand-kit license label and credit are unchanged.",
+  "entries": [
+    {
+      "output": "public/media/categories/stars/cover.avif",
+      "source": "public/media/categories/stars/cover.png",
+      "source_sha256": "994457653d12d3be6409b43dfc34e11658dc9f905481d8993b4de50fba7c5205",
+      "source_width": 1376,
+      "source_height": 768,
+      "width": 960,
+      "height": 536,
+      "bytes": 17349,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/stars/hero.avif",
+      "source": "public/media/categories/stars/hero.png",
+      "source_sha256": "994457653d12d3be6409b43dfc34e11658dc9f905481d8993b4de50fba7c5205",
+      "source_width": 1376,
+      "source_height": 768,
+      "width": 1376,
+      "height": 768,
+      "bytes": 27568,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/sites/cover.avif",
+      "source": "public/media/categories/sites/cover.png",
+      "source_sha256": "6633845091881edc6f3845bca516998b8608cd1de73f4917969a3952813b508a",
+      "source_width": 1376,
+      "source_height": 768,
+      "width": 960,
+      "height": 536,
+      "bytes": 14646,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/sites/hero.avif",
+      "source": "public/media/categories/sites/hero.png",
+      "source_sha256": "6633845091881edc6f3845bca516998b8608cd1de73f4917969a3952813b508a",
+      "source_width": 1376,
+      "source_height": 768,
+      "width": 1376,
+      "height": 768,
+      "bytes": 23339,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/ai/cover.avif",
+      "source": "public/media/categories/ai/cover.png",
+      "source_sha256": "9ce05316a4a54b0e386fd71ba6cf26e0a935fd4388e58e282a9451d9e26dba98",
+      "source_width": 1280,
+      "source_height": 720,
+      "width": 960,
+      "height": 540,
+      "bytes": 16325,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/ai/hero.avif",
+      "source": "public/media/categories/ai/hero.png",
+      "source_sha256": "d8f7f4b9d1351fb449259c9760d1ce85bd915c162959a71de71ec963fafbde19",
+      "source_width": 1280,
+      "source_height": 720,
+      "width": 1280,
+      "height": 720,
+      "bytes": 52007,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/toys/cover.avif",
+      "source": "public/media/categories/toys/cover.png",
+      "source_sha256": "7abc4a0260ff1467b6720d0f86fb6038144da6a1ba62c61d8b00b0a0e4d58b5e",
+      "source_width": 1376,
+      "source_height": 768,
+      "width": 960,
+      "height": 536,
+      "bytes": 8408,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/toys/hero.avif",
+      "source": "public/media/categories/toys/hero.png",
+      "source_sha256": "7abc4a0260ff1467b6720d0f86fb6038144da6a1ba62c61d8b00b0a0e4d58b5e",
+      "source_width": 1376,
+      "source_height": 768,
+      "width": 1376,
+      "height": 768,
+      "bytes": 13165,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/vr/cover.avif",
+      "source": "public/media/categories/vr/cover.png",
+      "source_sha256": "fdb28951d074e88f886357eabe0a8e2b1c9b1ecede929495addf7affe3cf7bc1",
+      "source_width": 1376,
+      "source_height": 768,
+      "width": 960,
+      "height": 536,
+      "bytes": 12067,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/vr/hero.avif",
+      "source": "public/media/categories/vr/hero.png",
+      "source_sha256": "fdb28951d074e88f886357eabe0a8e2b1c9b1ecede929495addf7affe3cf7bc1",
+      "source_width": 1376,
+      "source_height": 768,
+      "width": 1376,
+      "height": 768,
+      "bytes": 18185,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/guides/cover.avif",
+      "source": "public/media/categories/guides/cover.png",
+      "source_sha256": "84bf81b0b28f4712667f1c58b987d94ee4d3bc2246f2557fa0406b4af90422d3",
+      "source_width": 1280,
+      "source_height": 720,
+      "width": 960,
+      "height": 540,
+      "bytes": 14342,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/guides/hero.avif",
+      "source": "public/media/categories/guides/hero.png",
+      "source_sha256": "32c7e152d9655990d0e4db426735d47deba856a88a84ad9cd1d24d707f79a653",
+      "source_width": 1280,
+      "source_height": 720,
+      "width": 1280,
+      "height": 720,
+      "bytes": 30675,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/lists/cover.avif",
+      "source": "public/media/categories/lists/cover.png",
+      "source_sha256": "c2db99298e4bd215394a8a895a5b92c4cc8cce121cb5f19d6690da5e51a98912",
+      "source_width": 1280,
+      "source_height": 720,
+      "width": 960,
+      "height": 540,
+      "bytes": 14779,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/lists/hero.avif",
+      "source": "public/media/categories/lists/hero.png",
+      "source_sha256": "3058c2b361b2acded785c4b2a65e0e1bc74be03f6a70518d306eb762fedcaeea",
+      "source_width": 1280,
+      "source_height": 720,
+      "width": 1280,
+      "height": 720,
+      "bytes": 28881,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/news/cover.avif",
+      "source": "public/media/categories/news/cover.png",
+      "source_sha256": "5d42abf49f5c7b43aa78708ba991ef0e23dcf7f4be2ac70cb778b7bd9d8e08cb",
+      "source_width": 1280,
+      "source_height": 720,
+      "width": 960,
+      "height": 540,
+      "bytes": 18763,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    },
+    {
+      "output": "public/media/categories/news/hero.avif",
+      "source": "public/media/categories/news/hero.png",
+      "source_sha256": "7d56a60b48aa71417fd802ac80689b0eb47aec4f8be9396eeebf38c7b8f25ba8",
+      "source_width": 1280,
+      "source_height": 720,
+      "width": 1280,
+      "height": 720,
+      "bytes": 55903,
+      "encoder": {
+        "format": "avif",
+        "quality": 50,
+        "effort": 4,
+        "chromaSubsampling": "4:2:0"
+      },
+      "brand_kit": true,
+      "credit": "PulseNSFW brand kit"
+    }
+  ]
+}

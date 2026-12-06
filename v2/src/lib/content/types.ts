@@ -131,7 +131,7 @@ export type Catalog = {
 
 export type MediaView =
   | { state: 'plate'; plate: string; topic: TopicId; alt: string }
-  | { state: 'file'; src: string; alt: string }
+  | { state: 'file'; src: string; alt: string; avifSrc?: string }
   | { state: 'explicit'; src: string; alt: string }
   | { state: 'withheld'; src: string; alt: string };
 
