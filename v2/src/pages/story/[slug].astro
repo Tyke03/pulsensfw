@@ -42,7 +42,7 @@ const title = page ? `${page.title} · ${SITE.name}` : `Page not found · ${SITE
         <h1>{page.title}</h1>
         <p class="dek">{page.dek}</p>
         <p class="meta">{page.author} · {page.publishedLabel}{page.updatedLabel ? ` · Updated ${page.updatedLabel}` : ''} · {page.readingMinutes} min read</p>
-        <MediaFrame media={page.media} topic={page.topic} uid={`story-${page.slug}`} />
+        <MediaFrame media={page.media} topic={page.topic} uid={`story-${page.slug}`} priority />
       </header>
 
       {page.kind === 'top_list' ? (

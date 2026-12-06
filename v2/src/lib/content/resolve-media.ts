@@ -1,4 +1,4 @@
-import { categoryCover } from '../brand/slots';
+import { categoryCover, categoryCoverAvif } from '../brand/slots';
 import { coverMarkup, hashString } from '../media/cover-plate';
 import type { MediaView, RawImage, ReaderMode, TopicId } from './types';
 
@@ -37,12 +37,16 @@ export function presentImage(image: RawImage, topic: TopicId, key: string, reade
     };
   }
   if (image.url && image.url.trim()) {
-    return { state: 'file', src: image.url.trim(), alt: image.alt };
+    const src = image.url.trim();
+    // Raw content refs to the category art (cover/hero PNG) also get the AVIF
+    // derivative; the PNG stays the <img> fallback (DEC-20261206-03).
+    const avifSrc = /^\/media\/categories\/[a-z]+\/(?:cover|hero)\.png$/.test(src) ? src.replace(/\.png$/, '.avif') : undefined;
+    return avifSrc ? { state: 'file', src, avifSrc, alt: image.alt } : { state: 'file', src, alt: image.alt };
   }
   if (image.plate) {
     return { state: 'plate', plate: image.plate, topic, alt: image.alt };
   }
-  return { state: 'file', src: categoryCover(topic), alt: image.alt };
+  return { state: 'file', src: categoryCover(topic), avifSrc: categoryCoverAvif(topic), alt: image.alt };
 }
 
 export function explicitSvg(id: string, topic: TopicId, plate: string): string {

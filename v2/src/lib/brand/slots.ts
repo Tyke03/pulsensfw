@@ -25,6 +25,21 @@ export function categoryCover(topic: TopicId): string {
   return CATEGORY_ART[topic].cover;
 }
 
+/** AVIF derivatives (DEC-20261206-03); the PNG above stays the fallback. */
+export function categoryHeroAvif(topic: TopicId): string {
+  return CATEGORY_ART[topic].hero.replace(/\.png$/, '.avif');
+}
+
+export function categoryCoverAvif(topic: TopicId): string {
+  return CATEGORY_ART[topic].cover.replace(/\.png$/, '.avif');
+}
+
+/** Intrinsic source dimensions, kept for width/height (no CLS). */
+export function categoryArtDims(topic: TopicId): { cover: [number, number]; hero: [number, number] } {
+  const large = topic === 'stars' || topic === 'sites' || topic === 'toys' || topic === 'vr';
+  return large ? { cover: [1376, 768], hero: [1376, 768] } : { cover: [1280, 720], hero: [1280, 720] };
+}
+
 /**
  * Owner chrome from the brand kit (`PulseNSFW-Site-Assets/chrome/*` plus the
  * numbered plates), at the drop-in paths under `public/`. Favicon/PWA sizes are
