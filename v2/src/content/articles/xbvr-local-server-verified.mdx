@@ -1,0 +1,93 @@
+---
+title: "XBVR, verified from its own code: the free local library server behind DeoVR and HereSphere"
+dek: "Our /sites/xbvr card has sat live with no article behind it since November. Today that gap closes — on the developer's own repository, not on anyone's marketing."
+topic: vr
+kind: guide
+publishedAt: "2026-12-04"
+updatedAt: "2026-12-04"
+badges: ["new"]
+author: "Pulse Desk"
+kicker: "Explainer · VR & Games · December 4, 2026"
+readingMinutes: 6
+placement: "none"
+rails: ["latest", "trending"]
+tags: ["vr", "xbvr", "players", "local-server", "deovr", "heresphere"]
+cover: {"alt": "PulseNSFW vr category cover", "url": "/media/categories/vr/cover.png", "license": "brand-kit", "explicit": false, "credit": "PulseNSFW brand kit"}
+entities: ["xbvr"]
+sources: [{"label": "GitHub repo xbapps/xbvr — description \"Tool to organize and stream your VR porn library\" (developer's own words), created 2019-05-09, not archived, 496 stars / 179 forks / 220 open issues (platform data, dated); QC re-verified live 2026-12-04", "url": "https://github.com/xbapps/xbvr", "checked": "2026-12-04"}, {"label": "README.md (raw master) — \"The ultimate tool for managing your VR porn library.\", \"Automatically match title, tags, cast, cover image, and more to your videos\", supported-sites list verbatim (not extended), \"Directly supports DeoVR and HereSphere VR players via API\", DLNA quote naming Pigasus/Skybox/Mobile Station VR, \"Sleek and simple web UI\", \"Browse your content by cast, site, tags, and release date\", Quick Start http://127.0.0.1:9999, ffbinaries first-run quote, platforms quote + ghcr.io/xbapps/xbvr Docker image, Discord as support channel, zero 8K strings (grep)", "url": "https://raw.githubusercontent.com/xbapps/xbvr/master/README.md", "checked": "2026-12-04"}, {"label": ".goreleaser.yml (master) — darwin amd64 + arm64 build targets", "url": "https://github.com/xbapps/xbvr/blob/master/.goreleaser.yml", "checked": "2026-12-04"}, {"label": "pkg/api/deovr.go (master source read) — serves scenes to DeoVR with video URLs and per-scene .funscript files; .hsp files served per scene", "url": "https://github.com/xbapps/xbvr/blob/master/pkg/api/deovr.go", "checked": "2026-12-04"}, {"label": "pkg/api/heresphere.go (master source read) — per-scene script URLs; tags \"Is scripted\", \"Hand Crafted Funscript\", \"AI Generated Funscript\" verbatim in code", "url": "https://github.com/xbapps/xbvr/blob/master/pkg/api/heresphere.go", "checked": "2026-12-04"}, {"label": "pkg/config/config.go (master source read) — Funscripts.ScrapeFunscripts default false (opt-in); Web.UpdateCheck default true; optional StashDB/TPDB lookups", "url": "https://github.com/xbapps/xbvr/blob/master/pkg/config/config.go", "checked": "2026-12-04"}, {"label": "pkg/tasks/heatmap.go (master source read) — funscript heatmap rendering", "url": "https://github.com/xbapps/xbvr/blob/master/pkg/tasks/heatmap.go", "checked": "2026-12-04"}, {"label": "Source-clone greps (local shallow clone of master) — buttplug / intiface / handy: 0 code hits (device-control absence, dated); sentry / posthog / mixpanel / analytics: 0 hits; local SQLite database, local server (partial telemetry check, labeled)", "url": "https://github.com/xbapps/xbvr", "checked": "2026-12-04"}, {"label": "GitHub releases API — latest 0.4.40 published 2026-09-14 (fix-inconsistencies library tool; scraper updates VRPorn AR/passthrough, SexBabesVR, RealJamVR/PornCornVR, FuckPassVR, VirtualRealPorn); prior 0.4.39 2026-05-11, 0.4.38 2026-01-20, 0.4.37 2026-01-16; no release after 0.4.40 as of 2026-12-04 (dated absence); QC re-verified latest release live 2026-12-04", "url": "https://api.github.com/repos/xbapps/xbvr/releases/latest", "checked": "2026-12-04"}, {"label": "GitHub commits + branches API — master latest commit 2026-09-14; repo pushed through 2026-12-03 via dependency-automation branches only (23 branches, dependabot/renovate)", "url": "https://api.github.com/repos/xbapps/xbvr/commits?per_page=5", "checked": "2026-12-04"}, {"label": "GitHub license API + repo root contents — no LICENSE/COPYING; license endpoint 404, license field null (negative check, dated); QC re-verified license endpoint 404 live 2026-12-04", "url": "https://api.github.com/repos/xbapps/xbvr/license", "checked": "2026-12-04"}, {"label": "pkg/scrape/povr.go + bundled pkg/config/scrapers.json — POVR.com scraper; POVR studio list (POVR Originals / WankzVR / MilfVR / herPOVR, \"POVR.COM\"); scraper-list warning carries verbatim \"offical\" typo, quoted only as artifact", "url": "https://github.com/xbapps/xbvr/blob/master/pkg/scrape/povr.go", "checked": "2026-12-04"}, {"label": "/sites/xbvr card — INTERNAL COPY, not evidence: 8.8 score checked 2026-11-26; \"100% free open-source tool\" label unverified per source 11; \"serves synced Handy/Buttplug funscripts\" framing corrected per sources 4/5/8. Sitemap 3,351 URLs / 64 stories", "url": "https://pulsensfw.com/sites/xbvr", "checked": "2026-12-04"}]
+checkedAt: "2026-12-04"
+---
+
+[Our site-integration piece](/story/vr-sites-direct-player-integration) covered how five VR porn sites stream straight into player apps. The other half of that story runs the other direction: [XBVR](/sites/xbvr), a free local server that organizes your own file library and serves it directly to [DeoVR](/games/deovr) and [HereSphere](/games/heresphere) over their player APIs — confirmed in the developer's own source code, not just the README. Everything below is checked against [github.com/xbapps/xbvr](https://github.com/xbapps/xbvr) on December 4, 2026; our /sites/xbvr card is internal copy, never evidence.
+
+## The 30-second answer
+
+| | First-party facts, December 4, 2026 |
+|---|---|
+| What it is | "Tool to organize and stream your VR porn library" (the repo's own description) |
+| Price | Free to download and run; no paid tier anywhere |
+| Where | github.com/xbapps/xbvr — runs locally at http://127.0.0.1:9999 |
+| License | No LICENSE file found as of 2026-12-04 — "open-source" is a claim we won't make |
+| Players served | DeoVR + HereSphere via their APIs (source-verified); DLNA for Pigasus, Skybox, Mobile Station VR |
+| Devices | None — it serves script files; the toys are the player's business |
+| Latest release | 0.4.40, September 14, 2026 — none since, as of today |
+
+## What XBVR is
+
+The repo calls itself a "Tool to organize and stream your VR porn library" [1], and the README opens bigger: "The ultimate tool for managing your VR porn library." [2]. In practice that means it scrapes metadata for files already on your drive — "Automatically match title, tags, cast, cover image, and more to your videos" [2] — then serves them through a "Sleek and simple web UI" where you "Browse your content by cast, site, tags, and release date" [2] at http://127.0.0.1:9999 [2]. On first run, "XBVR automatically installs ffprobe and ffmpeg codecs from ffbinaries site" [2] — one of the outbound connections we'll come back to.
+
+The README claims site coverage, quoted as of December 4, 2026 and not extended by us: "Support for all the most popular VR sites: BadoinkVR, CzechVR Network, DDFNetworkVR, MilfVR, NaughtyAmericaVR, SexBabesVR, StasyQVR, TmwVRnet, VirtualRealPorn, VirtualTaboo, VRBangers, VRHush, VRLatina, WankzVR and many studios on SexLikeReal" [2]. One tie we verified in code: XBVR ships a POVR.com scraper and a POVR studio list (POVR Originals, WankzVR, MilfVR, herPOVR) [12] — a scraper fact, not an endorsement, and we link nothing. The bundled studio-list file warns "Do not alter the xbvr offical list, it is provided for your reference only..." — "offical" is theirs, kept verbatim [12].
+
+Platforms, verbatim: "Available for Windows, macOS, Linux (including ARM builds for RaspberryPi)" [2], plus a Docker image at ghcr.io/xbapps/xbvr [2]; the build config confirms macOS Intel and ARM targets [3]. The repo itself dates to May 2019 and isn't archived — 496 stars and 179 forks as of December 4, 2026, platform data, not a quality score [1].
+
+## How it feeds DeoVR and HereSphere
+
+The README's headline: "Directly supports DeoVR and HereSphere VR players via API" [2]. We went a level deeper and read the master source on December 4: the DeoVR API endpoint serves scenes with per-scene video URLs and .funscript script files [4], and the HereSphere endpoint adds per-scene script URLs plus the tags "Is scripted", "Hand Crafted Funscript", and "AI Generated Funscript" [5]. The app renders funscript heatmaps and serves DeoVR .hsp files per scene [7][4]. Script scraping is opt-in: the Funscripts.ScrapeFunscripts setting defaults to off [6].
+
+There's also a "Built-in DLNA streaming server compatible with popular VR players (Pigasus, Skybox, Mobile Station VR)" [2] — that's XBVR's own compatibility claim. We link our [Pigasus](/games/pigasus-vr) and [Skybox](/games/skybox-vr) cards and name Mobile Station VR only, because its official site is unverified. If you're picking between the two API players, our [DeoVR/HereSphere Quest 3 guide](/story/vr-player-guide-deovr-heresphere-quest-3) covers the setup side.
+
+## What XBVR does not do
+
+**No device control.** The source contains zero device-integration code as of December 4, 2026: greps for buttplug, intiface, and handy return no code hits [8]. XBVR serves the .funscript file; the sync with The Handy or Buttplug.io toys happens in the player after it loads the script. Any description of XBVR "controlling" a toy compresses that chain: the server serves scripts, the player does the syncing.
+
+**No streaming catalog, no price.** XBVR organizes your files; it doesn't sell or host anything. It's free to download and run per the README's releases-page note [2], with no paid tier anywhere [9].
+
+**No resolution claims.** XBVR publishes none — its README contains zero 8K strings as of December 4, 2026 [2]. Resolution belongs to your files and your player, not to the library server.
+
+**Telemetry, stated precisely.** We found no telemetry in the code we checked on December 4, 2026 — no analytics SDK strings (sentry, posthog, mixpanel, analytics) and the app runs local, with a local database [8]. That's a partial check, not an absolute. Outbound connections do exist: an optional version update check that defaults on [6], scrapers hitting the sites themselves [6], optional StashDB/TPDB aggregator lookups [6], and the first-run codec download from ffbinaries [2].
+
+## Maintenance, dated
+
+The latest release is 0.4.40, published September 14, 2026 — a library housekeeping tool plus scraper updates; none has followed as of December 4, 2026 [9]. The cadence before that ran roughly quarterly (0.4.39 in May, 0.4.38 and 0.4.37 in January) [9]. The master branch's latest commit is also September 14, 2026, while the repo as a whole was pushed as recently as December 3, 2026 — through dependency-automation branches only [10]. So the honest state is both facts, dated: hands-on code work paused mid-September, automated upkeep continued. No dead-or-abandoned verdict from us — this is the same dated method as our [player maintenance roundup](/story/vr-player-maintenance-status-late-2026).
+
+## Licensing, stated carefully
+
+Free is verifiable; "open-source" is not, yet. The repository has no LICENSE file — the root contains none, and GitHub's license API returns nothing [11]. The accurate sentence, as of December 4, 2026: free, source code public on GitHub, no license file found. If a LICENSE appears in a future release, that changes; we'll re-check then. Support, per the README, runs through their Discord — their support channel is Discord [2], plain.
+
+## What it means
+
+If your library is a folder of files and you play in DeoVR or HereSphere, XBVR is the piece that turns that folder into a browsable, scripted setup — and every integration claim above is backed by the developer's own code, which is rarer than it should be. Trade-offs in the same breath: it's local-first, so setup is on you; release work paused mid-September (dated above); and the licensing question stays open until a LICENSE file shows up. It's not for anyone wanting a hosted catalog or a player that drives their toys out of the box — the first isn't what it is, and the second is the players' job, which is a comparison this article declines to make.
+
+## Keep exploring
+
+More like this: check out our other [VR & Games guides and reviews](/vr). Also looking for a new site? <a href="/go/spicychat" rel="sponsored noopener noreferrer">SpicyChat</a> is one we follow - take a look.
+
+## Sources
+
+1. GitHub repo xbapps/xbvr — description "Tool to organize and stream your VR porn library" (developer's own words), created 2019-05-09, not archived, 496 stars / 179 forks / 220 open issues (platform data, dated), checked 2026-12-04
+2. README.md (raw master) — "The ultimate tool for managing your VR porn library.", "Automatically match title, tags, cast, cover image, and more to your videos", supported-sites list verbatim (not extended), "Directly supports DeoVR and HereSphere VR players via API", DLNA quote naming Pigasus/Skybox/Mobile Station VR, "Sleek and simple web UI", "Browse your content by cast, site, tags, and release date", Quick Start http://127.0.0.1:9999, ffbinaries first-run quote, platforms quote + ghcr.io/xbapps/xbvr Docker image, Discord as support channel, zero 8K strings (grep), checked 2026-12-04
+3. .goreleaser.yml (master) — darwin amd64 + arm64 build targets, checked 2026-12-04
+4. pkg/api/deovr.go (master source read, 2026-12-04) — serves scenes to DeoVR with video URLs and per-scene .funscript files; .hsp files served per scene
+5. pkg/api/heresphere.go (master source read, 2026-12-04) — per-scene script URLs; tags "Is scripted", "Hand Crafted Funscript", "AI Generated Funscript" verbatim in code
+6. pkg/config/config.go (master source read, 2026-12-04) — Funscripts.ScrapeFunscripts default false (opt-in); Web.UpdateCheck default true; optional StashDB/TPDB lookups
+7. pkg/tasks/heatmap.go (master source read, 2026-12-04) — funscript heatmap rendering
+8. Source-clone greps (local shallow clone of master, 2026-12-04) — buttplug / intiface / handy: 0 code hits (device-control absence, dated); sentry / posthog / mixpanel / analytics: 0 hits; local SQLite database, local server (partial telemetry check, labeled)
+9. GitHub releases API — latest 0.4.40 published 2026-09-14 (fix-inconsistencies library tool; scraper updates VRPorn AR/passthrough, SexBabesVR, RealJamVR/PornCornVR, FuckPassVR, VirtualRealPorn); prior 0.4.39 2026-05-11, 0.4.38 2026-01-20, 0.4.37 2026-01-16; no release after 0.4.40 as of 2026-12-04 (dated absence)
+10. GitHub commits + branches API — master latest commit 2026-09-14; repo pushed through 2026-12-03 via dependency-automation branches only (23 branches, dependabot/renovate), checked 2026-12-04
+11. GitHub license API + repo root contents — no LICENSE/COPYING; license endpoint 404, license field null (negative check, dated 2026-12-04)
+12. pkg/scrape/povr.go + bundled pkg/config/scrapers.json — POVR.com scraper; POVR studio list (POVR Originals / WankzVR / MilfVR / herPOVR, "POVR.COM"); scraper-list warning carries verbatim "offical" typo, quoted only as artifact, checked 2026-12-04
+13. /sites/xbvr card — INTERNAL COPY, not evidence: 8.8 score checked 2026-11-26; "100% free open-source tool" label unverified per source 11; "serves synced Handy/Buttplug funscripts" framing corrected per sources 4/5/8. Sitemap 3,351 URLs / 64 stories, checked 2026-12-04
+
+---
+
+*Disclosure: some links on this page are affiliate links; we may earn a commission if you sign up through them.*

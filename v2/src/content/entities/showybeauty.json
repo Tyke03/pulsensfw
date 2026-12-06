@@ -1,0 +1,80 @@
+{
+  "slug": "showybeauty",
+  "type": "site",
+  "name": "ShowyBeauty",
+  "url": "https://showybeauty.com",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [
+    "referral"
+  ],
+  "summary": "High-resolution European solo-glamour & sensual dance 4K studio spotlighting Ukrainian & Eastern European models in bright studio sets.",
+  "tags": [
+    "premium",
+    "studio",
+    "european",
+    "solo",
+    "4k"
+  ],
+  "ranking_rationale": "Crisp 4K/60fps solo beauty & sensual movement cinematography, weighed against strictly solo glamour & nude art — no couples hardcore.",
+  "pricing": {
+    "model": "4K solo glamour pass",
+    "free_tier": null,
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Pricing and promos change frequently; verify directly at official checkout."
+  },
+  "platforms": [
+    "Web",
+    "Mobile web"
+  ],
+  "score": 8.0,
+  "pros": [
+    "Crisp 4K/60fps solo beauty & sensual movement cinematography",
+    "High-res downloadable photo galleries alongside 4K video",
+    "Clean ad-free member design"
+  ],
+  "cons": [
+    "Strictly solo glamour & nude art (no couples hardcore)",
+    "Uniform studio backdrop look"
+  ],
+  "image": {
+    "src": "/media/entities/sites/showybeauty.webp",
+    "alt": "ShowyBeauty logo and brand card",
+    "source_url": "https://showybeauty.com",
+    "license": "brand-kit",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "Premium Studio",
+      "source_url": "https://showybeauty.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Access model",
+      "value": "4K solo glamour pass",
+      "source_url": "https://showybeauty.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Platforms",
+      "value": "Web, Mobile web",
+      "source_url": "https://showybeauty.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Primary domain",
+      "value": "showybeauty.com",
+      "source_url": "https://showybeauty.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-30"
+}

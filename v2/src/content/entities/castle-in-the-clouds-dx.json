@@ -1,0 +1,78 @@
+{
+  "slug": "castle-in-the-clouds-dx",
+  "type": "game",
+  "name": "Castle in the Clouds DX",
+  "url": "https://store.steampowered.com/app/1424060/Castle_In_The_Clouds_DX/",
+  "affiliate_url": null,
+  "affiliate_status": "no_program",
+  "monetization_methods": [
+    "none"
+  ],
+  "summary": "Polished retro-inspired 2D pixel-art adult Metroidvania platformer featuring tight boss combat, fluid sprite animations, and unlockable gallery scenes.",
+  "tags": [
+    "games",
+    "pixel-art",
+    "2d",
+    "action"
+  ],
+  "ranking_rationale": "Genuine responsive 2D Castlevania-style platforming & boss patterns—not a lazy asset flip, weighed against short 4-to-6-hour campaign length.",
+  "pricing": {
+    "model": "Paid 2D action Metroidvania",
+    "free_tier": null,
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Pricing and promos change frequently; verify directly at official checkout."
+  },
+  "platforms": [
+    "Windows"
+  ],
+  "score": 8.2,
+  "pros": [
+    "Genuine responsive 2D Castlevania-style platforming & boss patterns—not a lazy asset flip",
+    "Crisp hand-pixelated monster/boss animations & catchy chiptune OST",
+    "Full Steam Deck controller compatibility"
+  ],
+  "cons": [
+    "Short 4-to-6-hour campaign length",
+    "Requires official publisher free patch if Steam build is regionally trimmed"
+  ],
+  "image": {
+    "src": "/media/entities/games/castle-in-the-clouds-dx.webp",
+    "alt": "Castle in the Clouds DX logo and brand card",
+    "source_url": "https://store.steampowered.com/app/1424060/Castle_In_The_Clouds_DX/",
+    "license": "brand-kit",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "VR & Games",
+      "source_url": "https://store.steampowered.com/app/1424060/Castle_In_The_Clouds_DX/",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Access model",
+      "value": "Paid 2D action Metroidvania",
+      "source_url": "https://store.steampowered.com/app/1424060/Castle_In_The_Clouds_DX/",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Platforms",
+      "value": "Windows",
+      "source_url": "https://store.steampowered.com/app/1424060/Castle_In_The_Clouds_DX/",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Primary domain",
+      "value": "store.steampowered.com",
+      "source_url": "https://store.steampowered.com/app/1424060/Castle_In_The_Clouds_DX/",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-30"
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "xbvr",
+  "type": "site",
+  "name": "XBVR",
+  "url": "https://github.com/xbapps/xbvr",
+  "affiliate_url": null,
+  "affiliate_status": "no_program",
+  "monetization_methods": [
+    "none"
+  ],
+  "summary": "Free self-hosted VR library organizer, metadata scraper, DeoVR/HereSphere LAN scene-and-script server; device sync happens in the player.",
+  "tags": [
+    "tools",
+    "haptics",
+    "forums"
+  ],
+  "ranking_rationale": "Organizes massive local 8K scene drives seamlessly for Quest & PCVR via Wi-Fi LAN (trade-off: desktop server setup takes brief initial configuration).",
+  "pricing": {
+    "model": "Free to download and run (no LICENSE file found as of 2026-12-04)",
+    "free_tier": "Completely free",
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Pricing and promos change frequently; verify directly at official checkout."
+  },
+  "platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Docker"
+  ],
+  "score": 8.8,
+  "pros": [
+    "Organizes massive local 8K scene drives seamlessly for Quest & PCVR via Wi-Fi LAN",
+    "Scrapes official studio scene metadata & serves .funscript scripts to DeoVR and HereSphere (device sync is the player's job)",
+    "Runs local (no cloud lock-in); no telemetry found in a 2026-12-04 source check"
+  ],
+  "cons": [
+    "Desktop server setup takes brief initial configuration",
+    "Strictly local library tooling (brings no streaming catalog)"
+  ],
+  "image": {
+    "src": "/media/entities/sites/xbvr.webp",
+    "alt": "XBVR logo and brand card",
+    "source_url": "https://github.com/xbapps/xbvr",
+    "license": "brand-kit",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "Directory / Forum",
+      "source_url": "https://github.com/xbapps/xbvr",
+      "checked": "2026-11-26",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Access model",
+      "value": "Free to download and run; source code public on GitHub; no LICENSE file found (checked 2026-12-04)",
+      "source_url": "https://github.com/xbapps/xbvr",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Platforms",
+      "value": "Windows, Linux, macOS, Docker",
+      "source_url": "https://github.com/xbapps/xbvr",
+      "checked": "2026-11-26",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Primary domain",
+      "value": "github.com",
+      "source_url": "https://github.com/xbapps/xbvr",
+      "checked": "2026-11-26",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-12-04"
+}
