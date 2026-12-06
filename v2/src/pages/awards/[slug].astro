@@ -2,7 +2,7 @@
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import NotFound from '../../components/states/NotFound.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { awardNomineeCount, findAward } from '../../lib/content/awards';
+import { awardNomineeCount, AWARDS, findAward } from '../../lib/content/awards';
 import { entityHref } from '../../lib/content/entities';
 import type { Entity } from '../../lib/content/entity-schema';
 import { getContentRepository } from '../../lib/content/local-repository';
@@ -40,7 +40,7 @@ const winnersNote = award && award.award === 'Cammy Awards'
       </p>
       <p class="meta">
         {award.categories.length} categories · {nomineeCount} nominee entries · verified 2026-12-06.
-        Where a profile article lists a larger slate, only the verified award-tag subset is shown.
+        Where a profile article lists more, only nominations confirmed by our published award coverage are shown.
       </p>
 
       {award.categories.map((category) => {
@@ -54,7 +54,12 @@ const winnersNote = award && award.award === 'Cammy Awards'
                 return entity ? (
                   <a class="c-chip" href={entityHref(entity.type, nominee.slug)}>{nominee.name}</a>
                 ) : (
-                  <span class="c-chip" aria-label={`${nominee.name}, no profile page yet`} title="No profile page yet">{nominee.name}</span>
+                  <span
+                    class="c-chip"
+                    style="border-style:dashed;opacity:.72"
+                    aria-label={`${nominee.name}, no profile page yet`}
+                    title="No profile page yet"
+                  >{nominee.name} <span style="opacity:.85">· no page yet</span></span>
                 );
               })}
             </div>
@@ -71,6 +76,13 @@ const winnersNote = award && award.award === 'Cammy Awards'
         <p class="meta">
           Verified from: {sources.map((source, index) => (
             <>{index > 0 ? ' · ' : ''}<a href={`/story/${source}`}>{source}</a></>
+          ))}
+        </p>
+      )}
+      {AWARDS.length > 1 && (
+        <p class="meta">
+          More award coverage: {AWARDS.filter((other) => other.slug !== award.slug).map((other, index) => (
+            <>{index > 0 ? ' · ' : ''}<a href={`/awards/${other.slug}`}>{other.award} {other.year}</a></>
           ))}
         </p>
       )}

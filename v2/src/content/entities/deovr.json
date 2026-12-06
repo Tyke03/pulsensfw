@@ -50,7 +50,28 @@
     "license": "brand-kit",
     "nsfw": false
   },
+  "compatibility": {
+    "quest3": {
+      "claimed": true,
+      "as_seen": "Download for Meta Quest 3/3s",
+      "source_url": "https://deovr.com/app",
+      "checked": "2026-12-06",
+      "other_headsets": [
+        "Apple Vision Pro",
+        "Pico 4 Ultra/4 Pro",
+        "Galaxy XR",
+        "XREAL Aura"
+      ]
+    }
+  },
   "facts": [
+    {
+      "key": "Meta Quest 3",
+      "value": "Download for Meta Quest 3/3s (deovr.com/app) - first-party support statement",
+      "source_url": "https://deovr.com/app",
+      "checked": "2026-12-06",
+      "evidence_type": "first_party"
+    },
     {
       "key": "Category",
       "value": "Cross-platform VR video player & browser",
@@ -73,5 +94,5 @@
       "evidence_type": "first_party"
     }
   ],
-  "updated": "2026-11-23"
+  "updated": "2026-12-06"
 }

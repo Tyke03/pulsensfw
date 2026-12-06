@@ -101,6 +101,17 @@ export const entityNominationSchema = z.object({
 });
 export type EntityNomination = z.infer<typeof entityNominationSchema>;
 
+/** Structured vendor compatibility claims (e.g. a specific headset generation). */
+export const entityCompatibilitySchema = z.object({
+  claimed: z.boolean(),
+  as_seen: z.string().min(1),
+  source_url: z.string().url(),
+  checked: isoDate,
+  note: z.string().optional(),
+  other_headsets: z.array(z.string()).optional(),
+});
+export type EntityCompatibility = z.infer<typeof entityCompatibilitySchema>;
+
 export const entitySchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use a lowercase slug'),
   type: z.enum(ENTITY_TYPES),
@@ -132,6 +143,8 @@ export const entitySchema = z.object({
   portrait_note: z.literal('portrait_missing').optional(),
   /** Verified award nominations only (published, fact-checked articles); status is always 'nominated'. */
   nominations: z.array(entityNominationSchema).optional(),
+  /** Per-vendor compatibility claims, keyed like "quest3"; absence means no claim recorded. */
+  compatibility: z.record(z.string(), entityCompatibilitySchema).optional(),
   facts: z.array(entityFactSchema).default([]),
   updated: isoDate,
 });

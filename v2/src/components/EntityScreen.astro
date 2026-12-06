@@ -78,7 +78,8 @@ const saveReturn = Astro.url.pathname;
         <section style="margin-top:28px" aria-labelledby="entity-nominations">
           <h2 id="entity-nominations">Verified award nominations</h2>
           <p class="meta">
-            Published award-tag subset. Where the profile article lists a larger slate, only the verified subset is shown.
+            Only nominations confirmed by our published award coverage are shown. Where the profile article lists more,
+            that larger slate is not reproduced here.
           </p>
           <div class="tag-row" style="margin-top:8px">
             {(page.entity.nominations ?? []).map((nomination) => (
