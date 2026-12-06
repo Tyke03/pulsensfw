@@ -268,8 +268,8 @@ export type SearchOptions = { suggest?: boolean };
 
 /** Rank points (R1/R3). Prefix sits below a tag hit and above a body hit. */
 const PREFIX_POINTS = 25;
-/** Contiguous whole-query phrase in body text (multi-token queries only). */
-const PHRASE_POINTS = 75;
+/** Contiguous whole-query phrase in body text (multi-token queries only; capped below title). */
+const PHRASE_POINTS = 60;
 
 function expandSearchToken(token: string): string[] {
   const out = new Set<string>([token]);

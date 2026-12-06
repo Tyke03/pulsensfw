@@ -61,7 +61,7 @@ const pool = catalog([
     name: 'Monster Girl Quest (Complete)',
     summary: 'Sprawling 3-part monster-girl adventure saga with massive sequel RPGs.',
     tags: ['games', 'visual-novel', 'rpg'],
-    score: 8.6,
+    score: 8,
     cons: ['Part 1-3 pacing drags'],
   }),
   entity({ slug: 'kiiroo-keon-2', type: 'product', name: 'Kiiroo Keon 2', score: 8.2, tags: ['stroker'] }),
