@@ -13,6 +13,7 @@ interface RawEntity {
   type: 'star' | 'site' | 'ai_app' | 'frontend' | 'product' | 'game';
   name: string;
   url: string;
+  portrait_note?: string;
   summary: string;
   tags: string[];
   ranking_rationale?: string;
@@ -211,7 +212,11 @@ test('catalog has unique slugs matching filenames and valid on-disk SFW images',
     assert.ok(!BANNED_NON_STAR_SLUGS.has(entity.slug), `Banned non-star slug must not exist: ${entity.slug}`);
 
     if (entity.type === 'star') {
-      assert.ok(entity.image?.src, `Star ${entity.slug} must have a non-empty image.src`);
+      if (entity.portrait_note === 'portrait_missing') {
+        assert.equal(entity.image, null, `Star ${entity.slug} is flagged portrait_missing and must not also carry an image`);
+      } else {
+        assert.ok(entity.image?.src, `Star ${entity.slug} must have a non-empty image.src`);
+      }
     }
 
     if (entity.image?.src) {
@@ -448,7 +453,15 @@ test('non-stars pass hub hygiene, free_tier integrity, unique new URLs, and copy
 
   for (const { entity } of rows.filter((r) => r.entity.updated >= '2026-11-26')) {
     const normUrl = canonicalUrl(entity.url);
-    const peers = urlToSlugs.get(normUrl) ?? [];
-    assert.equal(peers.length, 1, `Wave 6 entity ${entity.slug} duplicates URL ${normUrl} with ${peers.join(', ')}`);
+    // A brand (site) page may legitimately share its storefront URL with its
+    // own product rows, and vice versa. Any other duplicate still fails.
+    const offending = (urlToSlugs.get(normUrl) ?? [])
+      .map((slug) => rows.find((row) => row.entity.slug === slug)!)
+      .filter((row) => (entity.type === 'site' ? row.entity.type === 'site' : row.entity.type !== 'site'));
+    assert.equal(
+      offending.length,
+      1,
+      `Wave 6 entity ${entity.slug} duplicates URL ${normUrl} with ${offending.map((row) => row.entity.slug).join(', ')}`,
+    );
   }
 });

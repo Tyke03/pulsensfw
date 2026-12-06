@@ -1,0 +1,549 @@
+{
+  "generated": "2026-12-06",
+  "source": "Shared/pulsensfw/catalog-packages/2026-12-06-nominations-r4.json",
+  "note": "Only entries from the verified nominations array. nominations_held is deliberately absent (unsupported by published articles).",
+  "awards": [
+    {
+      "slug": "avn-awards-2027",
+      "award": "AVN Awards",
+      "year": 2027,
+      "source_articles": [
+        "2027-xma-avn-awards-newcomer-nominees",
+        "avn-2027-best-web-retail-store-field",
+        "emma-rose-five-xma-noms-dual-trans-poty-ballots",
+        "lucy-mochi-newcomer-thirteen-nominations",
+        "vanniall-studio-vanniall-2027-awards-profile"
+      ],
+      "categories": [
+        {
+          "name": "Best Web Retail Store",
+          "nominees": [
+            {
+              "slug": "adult-empire",
+              "name": "Adult Empire"
+            },
+            {
+              "slug": "bettys-toy-box",
+              "name": "Betty's Toy Box"
+            },
+            {
+              "slug": "im-besharam",
+              "name": "ImBesharam"
+            },
+            {
+              "slug": "kinky-sabine",
+              "name": "KinkySabine"
+            },
+            {
+              "slug": "lushense",
+              "name": "Lushense"
+            },
+            {
+              "slug": "online-intimates",
+              "name": "Online Intimates"
+            },
+            {
+              "slug": "pinkcherry",
+              "name": "PinkCherry"
+            },
+            {
+              "slug": "spectrum-boutique",
+              "name": "Spectrum Boutique"
+            },
+            {
+              "slug": "spicerack-market",
+              "name": "Spicerack"
+            },
+            {
+              "slug": "the-sex-shed",
+              "name": "The Sex Shed"
+            }
+          ]
+        },
+        {
+          "name": "Best New Starlet",
+          "nominees": [
+            {
+              "slug": "aleksa-mink",
+              "name": "Aleksa Mink"
+            },
+            {
+              "slug": "ava-amira",
+              "name": "Ava Amira"
+            },
+            {
+              "slug": "dolly-paige",
+              "name": "Dolly Paige"
+            },
+            {
+              "slug": "isa-bella",
+              "name": "Isa Bella"
+            },
+            {
+              "slug": "isabella-jules",
+              "name": "Isabella Jules"
+            },
+            {
+              "slug": "lucy-mochi",
+              "name": "Lucy Mochi"
+            },
+            {
+              "slug": "luna-colombiana",
+              "name": "Luna Colombiana"
+            },
+            {
+              "slug": "maddie-wren",
+              "name": "Maddie Wren"
+            },
+            {
+              "slug": "mia-river",
+              "name": "Mia River"
+            },
+            {
+              "slug": "mira-luv",
+              "name": "Mira Luv"
+            },
+            {
+              "slug": "scarlett-rosewood",
+              "name": "Scarlett Rosewood"
+            },
+            {
+              "slug": "scarlette-moon",
+              "name": "Scarlette Moon"
+            },
+            {
+              "slug": "summer-kline",
+              "name": "Summer Kline"
+            },
+            {
+              "slug": "tess-thompson",
+              "name": "Tess Thompson"
+            },
+            {
+              "slug": "zoey-uso",
+              "name": "Zoey Uso"
+            }
+          ]
+        },
+        {
+          "name": "Female Performer of the Year",
+          "nominees": [
+            {
+              "slug": "angela-white",
+              "name": "Angela White"
+            },
+            {
+              "slug": "anna-claire-clouds",
+              "name": "Anna Claire Clouds"
+            },
+            {
+              "slug": "blake-blossom",
+              "name": "Blake Blossom"
+            },
+            {
+              "slug": "charlotte-sins",
+              "name": "Charlotte Sins"
+            },
+            {
+              "slug": "cheerleader-kait",
+              "name": "Cheerleader Kait"
+            },
+            {
+              "slug": "cherry-kiss",
+              "name": "Cherry Kiss"
+            },
+            {
+              "slug": "elly-clutch",
+              "name": "Elly Clutch"
+            },
+            {
+              "slug": "emma-rosie",
+              "name": "Emma Rosie"
+            },
+            {
+              "slug": "gal-ritchie",
+              "name": "Gal Ritchie"
+            },
+            {
+              "slug": "hazel-heart",
+              "name": "Hazel Heart"
+            },
+            {
+              "slug": "jennifer-white",
+              "name": "Jennifer White"
+            },
+            {
+              "slug": "lilly-bell",
+              "name": "Lilly Bell"
+            },
+            {
+              "slug": "nicole-kitt",
+              "name": "Nicole Kitt"
+            },
+            {
+              "slug": "octavia-red",
+              "name": "Octavia Red"
+            },
+            {
+              "slug": "rissa-may",
+              "name": "Rissa May"
+            }
+          ]
+        },
+        {
+          "name": "Trans Performer of the Year",
+          "nominees": [
+            {
+              "slug": "blake-lovely",
+              "name": "Blake Lovely"
+            },
+            {
+              "slug": "emma-rose",
+              "name": "Emma Rose"
+            }
+          ]
+        },
+        {
+          "name": "Best Trans Acting Performance",
+          "nominees": [
+            {
+              "slug": "emma-rose",
+              "name": "Emma Rose"
+            },
+            {
+              "slug": "vanniall",
+              "name": "Vanniall"
+            }
+          ]
+        },
+        {
+          "name": "Best Trans Movie, Series or Line",
+          "nominees": [
+            {
+              "slug": "emma-rose",
+              "name": "Emma Rose"
+            },
+            {
+              "slug": "studio-vanniall",
+              "name": "Studio Vanniall"
+            }
+          ]
+        },
+        {
+          "name": "Best Trans One-on-One Sex Scene",
+          "nominees": [
+            {
+              "slug": "emma-rose",
+              "name": "Emma Rose"
+            }
+          ]
+        },
+        {
+          "name": "Best VR Trans Sex Scene",
+          "nominees": [
+            {
+              "slug": "emma-rose",
+              "name": "Emma Rose"
+            }
+          ]
+        },
+        {
+          "name": "Best New Production Brand/Banner",
+          "nominees": [
+            {
+              "slug": "studio-vanniall",
+              "name": "Studio Vanniall"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "xma-awards-2027",
+      "award": "XMA Awards",
+      "year": 2027,
+      "source_articles": [
+        "2027-xma-avn-awards-newcomer-nominees",
+        "emma-rose-five-xma-noms-dual-trans-poty-ballots",
+        "lucy-mochi-newcomer-thirteen-nominations",
+        "vanniall-studio-vanniall-2027-awards-profile"
+      ],
+      "categories": [
+        {
+          "name": "Best New Performer",
+          "nominees": [
+            {
+              "slug": "aleksa-mink",
+              "name": "Aleksa Mink"
+            },
+            {
+              "slug": "alexa-chains",
+              "name": "Alexa Chains"
+            },
+            {
+              "slug": "ava-amira",
+              "name": "Ava Amira"
+            },
+            {
+              "slug": "cyber-doll",
+              "name": "Cyber Doll"
+            },
+            {
+              "slug": "dolly-paige",
+              "name": "Dolly Paige"
+            },
+            {
+              "slug": "isa-bella",
+              "name": "Isa Bella"
+            },
+            {
+              "slug": "jewel-diamant",
+              "name": "Jewel Diamant"
+            },
+            {
+              "slug": "lucy-mochi",
+              "name": "Lucy Mochi"
+            },
+            {
+              "slug": "maddie-wren",
+              "name": "Maddie Wren"
+            },
+            {
+              "slug": "ophelia-fae",
+              "name": "Ophelia Fae"
+            },
+            {
+              "slug": "raissa-bellini",
+              "name": "Raissa Bellini"
+            },
+            {
+              "slug": "scarlette-moon",
+              "name": "Scarlette Moon"
+            },
+            {
+              "slug": "summer-kline",
+              "name": "Summer Kline"
+            },
+            {
+              "slug": "tiffani-time",
+              "name": "Tiffani Time"
+            },
+            {
+              "slug": "zoey-uso",
+              "name": "Zoey Uso"
+            }
+          ]
+        },
+        {
+          "name": "Trans Performer of the Year",
+          "nominees": [
+            {
+              "slug": "aubrey-kate",
+              "name": "Aubrey Kate"
+            },
+            {
+              "slug": "blake-lovely",
+              "name": "Blake Lovely"
+            },
+            {
+              "slug": "emma-rose",
+              "name": "Emma Rose"
+            }
+          ]
+        },
+        {
+          "name": "Trans Premium Social Star of the Year",
+          "nominees": [
+            {
+              "slug": "emma-rose",
+              "name": "Emma Rose"
+            }
+          ]
+        },
+        {
+          "name": "Fav Trans Star",
+          "nominees": [
+            {
+              "slug": "emma-rose",
+              "name": "Emma Rose"
+            },
+            {
+              "slug": "vanniall",
+              "name": "Vanniall"
+            }
+          ]
+        },
+        {
+          "name": "Best Sex Scene - Trans",
+          "nominees": [
+            {
+              "slug": "emma-rose",
+              "name": "Emma Rose"
+            },
+            {
+              "slug": "ravyn-alexa",
+              "name": "Ravyn Alexa"
+            },
+            {
+              "slug": "studio-vanniall",
+              "name": "Studio Vanniall"
+            },
+            {
+              "slug": "vanniall",
+              "name": "Vanniall"
+            }
+          ]
+        },
+        {
+          "name": "Trans Clip Artist of the Year",
+          "nominees": [
+            {
+              "slug": "jaq-quicksilver",
+              "name": "Jaq Quicksilver"
+            }
+          ]
+        },
+        {
+          "name": "Best Creator Collab",
+          "nominees": [
+            {
+              "slug": "jaq-quicksilver",
+              "name": "Jaq Quicksilver"
+            },
+            {
+              "slug": "vanniall",
+              "name": "Vanniall"
+            }
+          ]
+        },
+        {
+          "name": "Female Premium Social Star of the Year",
+          "nominees": [
+            {
+              "slug": "lucy-mochi",
+              "name": "Lucy Mochi"
+            }
+          ]
+        },
+        {
+          "name": "Best New Studio Imprint",
+          "nominees": [
+            {
+              "slug": "studio-vanniall",
+              "name": "Studio Vanniall"
+            }
+          ]
+        },
+        {
+          "name": "Best New Site",
+          "nominees": [
+            {
+              "slug": "studio-vanniall",
+              "name": "Studio Vanniall"
+            }
+          ]
+        },
+        {
+          "name": "Best Trans Movie",
+          "nominees": [
+            {
+              "slug": "studio-vanniall",
+              "name": "Studio Vanniall"
+            }
+          ]
+        },
+        {
+          "name": "Trans Streamer of the Year",
+          "nominees": [
+            {
+              "slug": "vanniall",
+              "name": "Vanniall"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cammy-awards-2026",
+      "award": "Cammy Awards",
+      "year": 2026,
+      "source_articles": [
+        "cammy-awards-2026-voting-closed-ten-nominees"
+      ],
+      "categories": [
+        {
+          "name": "Best Boobs",
+          "nominees": [
+            {
+              "slug": "andie-anderson",
+              "name": "Andie Anderson"
+            },
+            {
+              "slug": "karen-fisher",
+              "name": "Karen Fisher"
+            },
+            {
+              "slug": "krystal-sparks",
+              "name": "Krystal Sparks"
+            },
+            {
+              "slug": "texas-patti",
+              "name": "Texas Patti"
+            }
+          ]
+        },
+        {
+          "name": "MILF Performer of the Year",
+          "nominees": [
+            {
+              "slug": "andie-anderson",
+              "name": "Andie Anderson"
+            },
+            {
+              "slug": "karen-fisher",
+              "name": "Karen Fisher"
+            },
+            {
+              "slug": "krystal-sparks",
+              "name": "Krystal Sparks"
+            },
+            {
+              "slug": "lelu-love",
+              "name": "Lelu Love"
+            },
+            {
+              "slug": "maria-may",
+              "name": "Maria May"
+            },
+            {
+              "slug": "suki-sin",
+              "name": "Suki Sin"
+            }
+          ]
+        },
+        {
+          "name": "BJ Performer of the Year",
+          "nominees": [
+            {
+              "slug": "melony-melons",
+              "name": "Melony Melons"
+            },
+            {
+              "slug": "ray-ray",
+              "name": "Ray Ray"
+            }
+          ]
+        },
+        {
+          "name": "Best Body",
+          "nominees": [
+            {
+              "slug": "stephanie-love",
+              "name": "Stephanie Love"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

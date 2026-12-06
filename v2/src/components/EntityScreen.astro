@@ -8,6 +8,7 @@ import NotFound from './states/NotFound.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BRAND_ART } from '../lib/brand/slots';
 import { getContentRepository } from '../lib/content/local-repository';
+import { awardHref } from '../lib/content/awards';
 import { presentEntityPage } from '../lib/content/present';
 import { entityHit, relatedEntities, sameKindRelated } from '../lib/content/related';
 import { routeTypes, ENTITY_KIND } from '../lib/content/entities';
@@ -72,6 +73,21 @@ const saveReturn = Astro.url.pathname;
         <StarProfile entity={page.entity} media={page.media} topic={page.topic} uid={`entity-${page.entity.type}-${page.slug}`} showName={false} showSummary={false} />
       ) : (
         <EntityDataPanel entity={page.entity} media={page.media} topic={page.topic} uid={`entity-${page.entity.type}-${page.slug}`} showName={false} showSummary={false} />
+      )}
+      {(page.entity.nominations ?? []).length > 0 && (
+        <section style="margin-top:28px" aria-labelledby="entity-nominations">
+          <h2 id="entity-nominations">Verified award nominations</h2>
+          <p class="meta">
+            Published award-tag subset. Where the profile article lists a larger slate, only the verified subset is shown.
+          </p>
+          <div class="tag-row" style="margin-top:8px">
+            {(page.entity.nominations ?? []).map((nomination) => (
+              <a class="c-chip" href={awardHref(nomination.award, nomination.year)}>
+                {nomination.award} {nomination.year} · {nomination.category}
+              </a>
+            ))}
+          </div>
+        </section>
       )}
       {related.length > 0 && (
         <section style="margin-top:28px">

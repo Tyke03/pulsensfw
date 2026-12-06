@@ -1,0 +1,57 @@
+{
+  "slug": "kiiroo",
+  "type": "site",
+  "name": "Kiiroo",
+  "url": "https://www.kiiroo.com/",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [],
+  "summary": "Interactive sex toy brand (Kiiroo B.V., site footer 2026) behind the Keon strokers, Onyx, Pearl, PowerBlow/PowerShot and the FeelConnect app; official store now leads with second-gen Keon 2 while Keon 1 stays on sale.",
+  "tags": [
+    "brand",
+    "toys",
+    "interactive",
+    "strokers"
+  ],
+  "pricing": {
+    "model": "Retail brand (official store)",
+    "free_tier": null,
+    "from_price": null,
+    "currency": null,
+    "plans": [],
+    "notes": null
+  },
+  "platforms": [
+    "Web"
+  ],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": null,
+  "portrait_note": "portrait_missing",
+  "nominations": [],
+  "facts": [
+    {
+      "key": "Keon 2 status",
+      "value": "Keon 2 is now shipping; early bird price ends Dec 8 (date-level; countdown digits JS-rendered)",
+      "source_url": "https://www.kiiroo.com/products/keon-2",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Keon 1 price",
+      "value": "Keon 1 still sold: From $149.25 / regular $199.00 in the official Keon-2 comparison module; no official statement that Keon 1 is discontinued",
+      "source_url": "https://www.kiiroo.com/products/keon-2",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Affiliate program",
+      "value": "Affiliate program runs on Feeliate (brand's own network): 15% commission headline, 10-25% band, $200+ AOV, 30-day cookie",
+      "source_url": "https://www.feeliate.com/kiiroo",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-30"
+}

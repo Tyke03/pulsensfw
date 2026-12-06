@@ -1,0 +1,57 @@
+{
+  "slug": "xreal-aura",
+  "type": "game",
+  "name": "XREAL Aura",
+  "url": "https://www.xreal.com/aura",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [],
+  "summary": "XREAL's Android XR glasses: optical see-through Micro-OLED display with no camera passthrough, a separate compute puck and Gemini built in, sold on a limited-time launch offer that runs through the end of 2026.",
+  "tags": [
+    "vr",
+    "hardware",
+    "android xr",
+    "glasses"
+  ],
+  "pricing": {
+    "model": "Hardware (limited-time launch offer)",
+    "free_tier": null,
+    "from_price": "$1,099",
+    "currency": "USD",
+    "plans": [],
+    "notes": "Launch offer pricing as-seen 2026-12-04; the offer runs through the end of 2026."
+  },
+  "platforms": [
+    "Android XR"
+  ],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": null,
+  "portrait_note": "portrait_missing",
+  "nominations": [],
+  "facts": [
+    {
+      "key": "Display",
+      "value": "Micro-OLED, 1920 x 1200 pixels per eye, up to 1050 nits peak brightness, up to 120Hz refresh rate (XREAL's own spec block)",
+      "source_url": "https://www.xreal.com/aura",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Optical see-through",
+      "value": "\"See the world directly through the lenses, without camera passthrough\"; electrochromic dimming adjusts lens transparency",
+      "source_url": "https://www.xreal.com/aura",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Launch offer",
+      "value": "Through the end of 2026: 12GB + 256GB $1,099 (list $1,279); 16GB + 512GB $1,299 (list $1,499)",
+      "source_url": "https://www.xreal.com/aura",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-12-04"
+}

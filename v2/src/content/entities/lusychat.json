@@ -1,0 +1,56 @@
+{
+  "slug": "lusychat",
+  "type": "ai_app",
+  "name": "LusyChat",
+  "url": "https://lusychat.ai/",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [],
+  "summary": "AI roleplay chat platform; its December 1 membership page shows 60/74/70% OFF badges against struck yearly anchors while the charged yearly amounts match the October regular prices on the same plans.",
+  "tags": [
+    "ai roleplay",
+    "chat",
+    "subscription"
+  ],
+  "pricing": {
+    "model": "Subscription (membership tiers)",
+    "free_tier": null,
+    "from_price": "$7.99/mo",
+    "currency": "USD",
+    "plans": [],
+    "notes": "Yearly membership as-seen 2026-12-01: Premium $7.99/mo billed $95.88/yr; Deluxe $24.75/mo billed $297.00/yr; Ultra $41.50/mo billed $498.00/yr."
+  },
+  "platforms": [
+    "Web"
+  ],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": null,
+  "portrait_note": "portrait_missing",
+  "nominations": [],
+  "facts": [
+    {
+      "key": "Membership pricing (as-seen)",
+      "value": "Membership page (Annually tab default, browser read 2026-12-01): Premium $7.99/mo billed $95.88/yr shown 60% OFF against struck $239.70/yr; Deluxe $24.75/mo billed $297.00/yr shown 74% OFF against struck $1,160.16/yr; Ultra $41.50/mo billed $498.00/yr shown 70% OFF against struck $1,660.00/yr",
+      "source_url": "https://lusychat.ai/membership",
+      "checked": "2026-12-01",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Operator",
+      "value": "Operated by Tensoris Technology Limited, a Malta-incorporated company with registration number C112969 (registered address Villa Malitah, Triq il-Mediterran, San Giljan STJ 1870, Malta) - per the site's own Terms page",
+      "source_url": "https://lusychat.ai/terms",
+      "checked": "2026-12-01",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Promotion expiry",
+      "value": "No countdown and no printed end date in the served membership page; the only 2026-12 timestamp in the HTML is a data stamp",
+      "source_url": "https://lusychat.ai/membership",
+      "checked": "2026-12-01",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-12-01"
+}
