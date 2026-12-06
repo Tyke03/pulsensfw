@@ -979,7 +979,10 @@ html.is-discreet .logo-sub { display: none; }
   margin-top: 16px;
   background:
     linear-gradient(90deg, rgba(16, 12, 20, 0.94) 0%, rgba(16, 12, 20, 0.72) 52%, rgba(16, 12, 20, 0.42) 100%),
-    url('/media/brand/hero-bg.png') center / cover no-repeat;
+    image-set(
+      url('/media/brand/hero-bg-1280.avif') type('image/avif'),
+      url('/media/brand/hero-bg.png') type('image/png')
+    ) center / cover no-repeat;
   border-block: 1px solid var(--line);
 }
 .hero-band .hero { padding-block: 24px 32px; }
