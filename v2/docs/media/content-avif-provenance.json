@@ -308,30 +308,14 @@
       }
     },
     {
-      "source": "/media/entities/stars/kazumi.png",
-      "source_sha256": "becd12e03adf31b8d874b427910a159663547004b66877135712b173f2e55b56",
-      "source_width": 800,
-      "source_height": 1000,
-      "output": "/media/entities/stars/kazumi-640.avif",
-      "width": 640,
-      "height": 800,
-      "bytes": 8380,
-      "encoder": {
-        "format": "avif",
-        "quality": 55,
-        "effort": 4,
-        "chromaSubsampling": "4:2:0"
-      }
-    },
-    {
-      "source": "/media/entities/stars/kazumi.png",
-      "source_sha256": "becd12e03adf31b8d874b427910a159663547004b66877135712b173f2e55b56",
-      "source_width": 800,
-      "source_height": 1000,
-      "output": "/media/entities/stars/kazumi-800.avif",
-      "width": 800,
-      "height": 1000,
-      "bytes": 8791,
+      "source": "/media/entities/stars/kazumi.jpg",
+      "source_sha256": "21321fd7a6f5b8044b6a5c43538caac9be7200bf99ca3b44a4b11a6fe5fdfc23",
+      "source_width": 400,
+      "source_height": 506,
+      "output": "/media/entities/stars/kazumi-400.avif",
+      "width": 400,
+      "height": 506,
+      "bytes": 18441,
       "encoder": {
         "format": "avif",
         "quality": 55,
