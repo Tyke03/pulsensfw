@@ -19,6 +19,16 @@ export function pickPlaceholder(key: string, seed: number): string {
 }
 
 /**
+ * Category art (cover/hero PNG or its AVIF) is a shared fallback, not a story's
+ * own picture. Share cards and any "has its own art" check must ignore it.
+ */
+const CATEGORY_ART = /^\/media\/categories\/[a-z]+\/(?:cover|hero)\.(?:png|avif)$/;
+
+export function isCategoryCover(src: string | undefined): boolean {
+  return typeof src === 'string' && CATEGORY_ART.test(src);
+}
+
+/**
  * SFW responses must not include explicit image URLs or the server key that maps to them.
  */
 export function presentImage(image: RawImage, topic: TopicId, key: string, reader: Pick<ReaderMode, 'nsfw' | 'seed'>): MediaView {

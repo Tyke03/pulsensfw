@@ -20,6 +20,8 @@ interface Props {
   reader?: ReaderMode;
   noindex?: boolean;
   ogType?: 'website' | 'article';
+  /** Absolute or root-relative share image. Ignored in discreet mode. */
+  ogImage?: string;
 }
 const {
   title,
@@ -27,6 +29,7 @@ const {
   section,
   noindex = false,
   ogType = 'website',
+  ogImage,
 } = Astro.props;
 const secure = Astro.url.protocol === 'https:';
 const reader = Astro.props.reader ?? readReader(Astro.cookies, secure);
@@ -55,6 +58,8 @@ const ageFailed = Astro.url.searchParams.get('notice') === 'age-failed';
 // route skips the overlay; NSFW stays cookie-off for the unverified reader
 // and every other route keeps the gate.
 const gateExempt = Astro.url.pathname === '/content-removal';
+const defaultShareImage = new URL('/og-default.png', Astro.site ?? Astro.url.origin).href;
+const shareImage = !reader.discreet && ogImage ? new URL(ogImage, Astro.site ?? Astro.url.origin).href : defaultShareImage;
 ---
 <!doctype html>
 <html lang="en" data-age={reader.ageVerified ? '1' : '0'} data-nsfw={reader.nsfw ? '1' : '0'} data-discreet={reader.discreet ? '1' : '0'} data-blur={reader.blur ? '1' : '0'} class:list={{ 'is-blur': reader.blur, 'is-discreet': reader.discreet }}>
@@ -72,9 +77,9 @@ const gateExempt = Astro.url.pathname === '/content-removal';
     <meta property="og:title" content={reader.discreet ? 'Notes' : title} />
     <meta property="og:description" content={reader.discreet ? 'Notes' : description} />
     <meta property="og:url" content={canonical.href} />
-    <meta property="og:image" content={new URL('/og-default.png', Astro.site ?? Astro.url.origin).href} />
+    <meta property="og:image" content={shareImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={new URL('/og-default.png', Astro.site ?? Astro.url.origin).href} />
+    <meta name="twitter:image" content={shareImage} />
     <link id="favicon" rel="icon" href={reader.discreet ? '/favicon-discreet.svg' : '/favicon-32.png'} type={reader.discreet ? 'image/svg+xml' : 'image/png'} />
     {!reader.discreet && <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />}
     {!reader.discreet && <link rel="apple-touch-icon" href="/apple-touch-icon.png" />}
