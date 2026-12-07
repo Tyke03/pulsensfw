@@ -42,7 +42,7 @@ const HUBS: Array<{
   zeroChip: number;
 }> = [
   { topic: 'sites', type: 'site', total: 889, chips: { stores: 54, forums: 92 }, zeroChip: 0 },
-  { topic: 'stars', type: 'star', total: 2067, chips: { veterans: 1720 }, zeroChip: 259 },
+  { topic: 'stars', type: 'star', total: 2068, chips: { veterans: 1720 }, zeroChip: 259 },
   { topic: 'ai', type: 'ai_app', total: 143, chips: { cloud: 30 }, zeroChip: 1 },
   { topic: 'toys', type: 'product', total: 102, chips: { strokers: 21, insertables: 10, vibrators: 22 }, zeroChip: 0 },
 ];

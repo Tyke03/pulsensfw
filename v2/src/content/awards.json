@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-06",
-  "source": "Shared/pulsensfw/catalog-packages/2026-12-06-nominations-r4.json",
+  "generated": "2026-12-07",
+  "source": "Shared/pulsensfw/catalog-packages/2026-12-07-nominations-r5.json",
   "note": "Only entries from the verified nominations array. nominations_held is deliberately absent (unsupported by published articles).",
   "awards": [
     {
@@ -255,6 +255,24 @@
               "name": "Studio Vanniall"
             }
           ]
+        },
+        {
+          "name": "Best All-Girl Group Sex Scene",
+          "nominees": [
+            {
+              "slug": "isabella-jules",
+              "name": "Isabella Jules"
+            }
+          ]
+        },
+        {
+          "name": "Best VR Group Sex Scene",
+          "nominees": [
+            {
+              "slug": "isabella-jules",
+              "name": "Isabella Jules"
+            }
+          ]
         }
       ]
     },
@@ -458,6 +476,15 @@
             {
               "slug": "vanniall",
               "name": "Vanniall"
+            }
+          ]
+        },
+        {
+          "name": "Best Sex Scene - Virtual Reality (Orgy/Group)",
+          "nominees": [
+            {
+              "slug": "isabella-jules",
+              "name": "Isabella Jules"
             }
           ]
         }

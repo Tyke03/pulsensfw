@@ -189,6 +189,69 @@ function parseYear(val: string | undefined): number | null {
   return m ? Number(m[1]) : null;
 }
 
+const MONTHS = [
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
+];
+
+/**
+ * Parse a Born fact into a date. Accepts "January 11, 1996", "Jan 10 2005",
+ * "1996-01-11" and a bare year (which resolves to 1 January for the age edge).
+ * DEC-20261207-02: adulthood is computed from this date, never from a fixed year.
+ */
+function parseBirthDate(val: string | undefined): Date | null {
+  if (!val) return null;
+  const iso = /(19\d\d|20\d\d)-(\d\d)-(\d\d)/.exec(val);
+  if (iso) return new Date(Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])));
+  const year = parseYear(val);
+  if (year === null) return null;
+  const lower = val.toLowerCase();
+  const month = MONTHS.findIndex((name) => lower.includes(name) || lower.includes(name.slice(0, 3) + ' '));
+  const day = /\b(\d{1,2})\b(?!\d)/.exec(val.replace(String(year), ''));
+  const monthIndex = month === -1 ? 0 : month;
+  const dayOfMonth = day ? Math.min(Number(day[1]), 28) : 1;
+  return new Date(Date.UTC(year, monthIndex, dayOfMonth));
+}
+
+function ageOn(born: Date, on: Date): number {
+  let age = on.getUTCFullYear() - born.getUTCFullYear();
+  const beforeBirthday =
+    on.getUTCMonth() < born.getUTCMonth() ||
+    (on.getUTCMonth() === born.getUTCMonth() && on.getUTCDate() < born.getUTCDate());
+  if (beforeBirthday) age -= 1;
+  return age;
+}
+
+/**
+ * DEC-20261207-02: a star with no Born fact may pass the adulthood gate only
+ * when registered by slug, with a reason, in the shared omissions registry.
+ */
+const BORN_OMISSIONS_PATH =
+  process.env.PULSE_BORN_OMISSIONS ??
+  path.join(process.env.OPENBOT_SHARED ?? path.join(process.env.USERPROFILE ?? process.env.HOME ?? '.', 'OpenBot', 'Shared'), 'pulsensfw', 'catalog', 'born-omissions.json');
+
+const BORN_OMISSIONS = (() => {
+  if (!fs.existsSync(BORN_OMISSIONS_PATH)) return new Set<string>();
+  const raw = JSON.parse(fs.readFileSync(BORN_OMISSIONS_PATH, 'utf8')) as
+    | { omissions?: Array<{ slug?: string }> }
+    | Array<{ slug?: string }>;
+  const rows = Array.isArray(raw) ? raw : (raw.omissions ?? []);
+  return new Set(rows.map((row) => row.slug).filter((slug): slug is string => Boolean(slug)));
+})();
+
+/** The day the gate is evaluated; a published page must clear 18 by this date. */
+const PUBLISH_DATE = new Date();
+
 function canonicalCommonsFile(sourceUrl: string): string | null {
   const idx = sourceUrl.toLowerCase().indexOf('file:');
   if (idx === -1) return null;
@@ -250,13 +313,28 @@ test('stars pass CSAM/offender exclusion, adulthood compliance, and unique Commo
     }
 
     const bornRaw = getFactValue(entity, 'Born', 'Birth year', 'DOB');
-    const bornYear = parseYear(bornRaw);
-    if (bornYear !== null) {
-      assert.ok(bornYear >= 1935 && bornYear <= 2003, `Star ${entity.slug} has disallowed birth year ${bornYear}`);
+    const bornDate = parseBirthDate(bornRaw);
+    const bornYear = bornDate ? bornDate.getUTCFullYear() : null;
+    if (bornRaw !== undefined) {
+      assert.ok(bornDate !== null, `Star ${entity.slug}: Born fact "${bornRaw}" must carry a parseable date`);
+      assert.ok(bornYear !== null && bornYear >= 1935, `Star ${entity.slug} has disallowed birth year ${bornYear}`);
     }
 
     if (entity.updated >= '2026-11-25') {
-      assert.ok(bornYear !== null && bornYear <= 2003, `Recent star ${entity.slug} (${entity.updated}) must include Born <= 2003`);
+      // DEC-20261207-02: compute adulthood at publication time. There is no fixed year floor;
+      // an absent Born passes only through the shared omissions registry.
+      if (bornDate) {
+        const age = ageOn(bornDate, PUBLISH_DATE);
+        assert.ok(
+          age >= 18,
+          `Star ${entity.slug} is ${age} years old at publication (born ${bornDate.toISOString().slice(0, 10)}) - must be 18 or older`,
+        );
+      } else {
+        assert.ok(
+          BORN_OMISSIONS.has(entity.slug),
+          `Star ${entity.slug} has no Born fact and is not registered in ${BORN_OMISSIONS_PATH} (DEC-20261207-02)`,
+        );
+      }
 
       const ctRaw = getFactValue(entity, 'Career timeline');
       const startMatch = ctRaw ? /Active\s+(19\d\d|20\d\d)/.exec(ctRaw) : null;

@@ -3,7 +3,7 @@ import awardsJson from '../../content/awards.json';
 /**
  * Awards hub data (in-repo copy of the verified nomination set).
  *
- * Source: Shared/pulsensfw/catalog-packages/2026-12-06-nominations-r4.json.
+ * Source: Shared/pulsensfw/catalog-packages/2026-12-07-nominations-r5.json.
  * Only `nominations[]` entries are present; `nominations_held[]` is
  * deliberately absent because those tags have no published-article support.
  * `src/lib/content/awards.test.ts` guards the shape and the drift between
