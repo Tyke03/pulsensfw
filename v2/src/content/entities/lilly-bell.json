@@ -24,7 +24,13 @@
   "score": null,
   "pros": [],
   "cons": [],
-  "image": null,
+  "image": {
+    "src": "/media/entities/stars/lilly-bell.jpg",
+    "alt": "Lilly Bell editorial portrait (Girlsway promo still)",
+    "source_url": "https://www.xbiz.com/news/300429/lilly-bell-leads-latest-from-girlsway",
+    "license": "unverified-tracked",
+    "nsfw": false
+  },
   "facts": [
     {
       "key": "AKA",

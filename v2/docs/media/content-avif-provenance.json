@@ -1,6 +1,6 @@
 {
   "decision": "DEC-20261206-04",
-  "generated": "2026-12-06T13:20:12.084Z",
+  "generated": "2026-12-07T02:49:02.533Z",
   "note": "AVIF renditions of the measured above-fold content media. Originals stay on disk and as the <img> fallback; entity JSON license fields unchanged.",
   "entries": [
     {
@@ -245,13 +245,13 @@
     },
     {
       "source": "/media/entities/stars/lola-fae.jpg",
-      "source_sha256": "20afb4a1f55cadca70daacaf160c2c457eb779cf44da613a51c7b3e440420239",
-      "source_width": 760,
-      "source_height": 507,
+      "source_sha256": "1a418b8d4915f4bcbf1746f18f024f98286c2ef7e6d3237ccca8d53e6fb3f9af",
+      "source_width": 800,
+      "source_height": 1000,
       "output": "/media/entities/stars/lola-fae-640.avif",
       "width": 640,
-      "height": 427,
-      "bytes": 16442,
+      "height": 800,
+      "bytes": 27632,
       "encoder": {
         "format": "avif",
         "quality": 55,
@@ -261,13 +261,13 @@
     },
     {
       "source": "/media/entities/stars/lola-fae.jpg",
-      "source_sha256": "20afb4a1f55cadca70daacaf160c2c457eb779cf44da613a51c7b3e440420239",
-      "source_width": 760,
-      "source_height": 507,
-      "output": "/media/entities/stars/lola-fae-760.avif",
-      "width": 760,
-      "height": 507,
-      "bytes": 24489,
+      "source_sha256": "1a418b8d4915f4bcbf1746f18f024f98286c2ef7e6d3237ccca8d53e6fb3f9af",
+      "source_width": 800,
+      "source_height": 1000,
+      "output": "/media/entities/stars/lola-fae-800.avif",
+      "width": 800,
+      "height": 1000,
+      "bytes": 41405,
       "encoder": {
         "format": "avif",
         "quality": 55,
