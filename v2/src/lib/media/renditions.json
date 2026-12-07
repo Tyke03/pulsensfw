@@ -288,5 +288,35 @@
         "bytes": 32373
       }
     ]
+  },
+  "/media/articles/guides/character-card-v2-spec.webp": {
+    "width": 1200,
+    "height": 675,
+    "bytes": 14916,
+    "variants": []
+  },
+  "/media/articles/guides/how-to-read-ai-companion-pricing.webp": {
+    "width": 1200,
+    "height": 675,
+    "bytes": 14146,
+    "variants": []
+  },
+  "/media/articles/guides/koboldcpp-backend-guide.webp": {
+    "width": 1200,
+    "height": 675,
+    "bytes": 14810,
+    "variants": []
+  },
+  "/media/articles/guides/local-llm-guide.webp": {
+    "width": 1200,
+    "height": 675,
+    "bytes": 15508,
+    "variants": []
+  },
+  "/media/articles/guides/lorebook-depth-notes.webp": {
+    "width": 1200,
+    "height": 675,
+    "bytes": 13450,
+    "variants": []
   }
 }

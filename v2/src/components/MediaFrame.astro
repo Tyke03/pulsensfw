@@ -19,13 +19,17 @@ const hasFileSrc = (media.state === 'file' || media.state === 'explicit' || medi
 const loading = priority ? 'eager' : 'lazy';
 const fetchpriority = priority ? 'high' : undefined;
 const renderSizes = sizes ?? (priority ? '(max-width: 1000px) 100vw, 1000px' : '(max-width: 700px) 100vw, 400px');
-type Rendition = { variants: Array<{ src: string; width: number; height: number }> };
+type Rendition = { variants: Array<{ src: string; width: number; height: number }>; width?: number; height?: number };
 const rendition = media.state === 'file'
   ? (renditions as Record<string, Rendition>)[media.src]
   : undefined;
 const srcset = rendition && rendition.variants.length > 0
   ? rendition.variants.map((variant) => `${variant.src} ${variant.width}w`).join(', ')
   : null;
+// The map may declare the original's intrinsic size for files with no AVIF set
+// (per-article covers); fall back to the old hint only when it says nothing.
+const intrinsicWidth = rendition?.width ?? 1200;
+const intrinsicHeight = rendition?.height ?? 750;
 ---
 <div class:list={['media', isPortrait && 'media--portrait']}>
   {media.state === 'plate' && <CoverPlate plate={media.plate} topic={media.topic} alt={media.alt} uid={uid} />}
@@ -33,21 +37,21 @@ const srcset = rendition && rendition.variants.length > 0
     srcset ? (
       <picture>
         <source type="image/avif" srcset={srcset} sizes={renderSizes} />
-        <img src={media.src} alt={media.alt} width="1200" height="750" loading={loading} fetchpriority={fetchpriority} decoding="async" />
+        <img src={media.src} alt={media.alt} width={intrinsicWidth} height={intrinsicHeight} loading={loading} fetchpriority={fetchpriority} decoding="async" />
       </picture>
     ) : media.avifSrc ? (
       <picture>
         <source type="image/avif" srcset={media.avifSrc} />
-        <img src={media.src} alt={media.alt} width="1200" height="750" loading={loading} fetchpriority={fetchpriority} decoding="async" />
+        <img src={media.src} alt={media.alt} width={intrinsicWidth} height={intrinsicHeight} loading={loading} fetchpriority={fetchpriority} decoding="async" />
       </picture>
     ) : (
-      <img src={media.src} alt={media.alt} width="1200" height="750" loading={loading} fetchpriority={fetchpriority} decoding="async" />
+      <img src={media.src} alt={media.alt} width={intrinsicWidth} height={intrinsicHeight} loading={loading} fetchpriority={fetchpriority} decoding="async" />
     )
   )}
-  {media.state === 'explicit' && hasFileSrc && <img src={media.src} alt={media.alt} width="1200" height="750" loading={loading} fetchpriority={fetchpriority} decoding="async" />}
+  {media.state === 'explicit' && hasFileSrc && <img src={media.src} alt={media.alt} width={intrinsicWidth} height={intrinsicHeight} loading={loading} fetchpriority={fetchpriority} decoding="async" />}
   {media.state === 'withheld' && (
     <>
-      {hasFileSrc && <img src={media.src} alt="" width="1200" height="750" loading={loading} fetchpriority={fetchpriority} decoding="async" />}
+      {hasFileSrc && <img src={media.src} alt="" width={intrinsicWidth} height={intrinsicHeight} loading={loading} fetchpriority={fetchpriority} decoding="async" />}
       <div class="withheld">
         <div class="withheld-full">
           <p>Available in NSFW mode</p>

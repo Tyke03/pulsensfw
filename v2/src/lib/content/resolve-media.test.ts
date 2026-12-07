@@ -142,6 +142,19 @@ test('a missing picture falls back to the category cover', async () => {
   if (view.state === 'file') assert.equal(view.src, '/media/categories/vr/cover.png');
 });
 
+test('share cards use a story cover and reject the shared category art', async () => {
+  const { isCategoryCover } = await import('./resolve-media');
+  const own = presentArticle(article({ cover: { alt: 'own art', url: '/media/articles/guides/own.webp', explicit: false, license: 'own-art' } }), sfw);
+  assert.equal(own.media.state, 'file');
+  assert.equal(isCategoryCover(own.media.state === 'file' ? own.media.src : undefined), false);
+  const fallback = presentArticle(article(), sfw);
+  assert.equal(fallback.media.state, 'plate');
+  const categoryArt = presentArticle(article({ cover: { alt: 'category art', url: '/media/categories/guides/cover.png', explicit: false, license: 'own-art' } }), sfw);
+  assert.equal(isCategoryCover(categoryArt.media.state === 'file' ? categoryArt.media.src : undefined), true);
+  assert.equal(isCategoryCover('/media/placeholders/pulse-a.svg'), false);
+  assert.equal(isCategoryCover(undefined), false);
+});
+
 test('subtopic filters match semantic aliases (/ai?topic=chat) and /vr includes VR sites', () => {
   assert.equal(matchesSubtopicFilter(['nsfw', 'character chat', 'roleplay'], 'chat'), true);
   assert.equal(matchesSubtopicFilter(['nsfw', 'image generation'], 'image'), true);

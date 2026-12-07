@@ -13,6 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { relatedArticles } from '../../lib/content/assemble';
 import { getContentRepository } from '../../lib/content/local-repository';
 import { presentArticle } from '../../lib/content/present';
+import { isCategoryCover } from '../../lib/content/resolve-media';
 import { buildTemplateEntities } from '../../lib/content/templates';
 import { readReader } from '../../lib/reader/cookies';
 import { SITE, TOPIC_LABEL } from '../../lib/site';
@@ -32,8 +33,9 @@ const page = raw ? presentArticle(raw, reader, catalog) : null;
 const templateEntities = page ? buildTemplateEntities(page, catalog, reader) : [];
 const related = raw ? relatedArticles(articles, raw.slug, raw.topic, reader) : [];
 const title = page ? `${page.title} · ${SITE.name}` : `Page not found · ${SITE.name}`;
+const shareImage = page && page.media.state === 'file' && !isCategoryCover(page.media.src) ? page.media.src : undefined;
 ---
-<BaseLayout title={title} description={page?.dek ?? SITE.description} reader={reader} section={page?.topic} noindex={!page} ogType={page ? 'article' : 'website'}>
+<BaseLayout title={title} description={page?.dek ?? SITE.description} reader={reader} section={page?.topic} noindex={!page} ogType={page ? 'article' : 'website'} ogImage={shareImage}>
   {page && (Content ?? publishedBlocks) ? (
     <article class="page" style="padding-bottom:48px">
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: TOPIC_LABEL[page.topic], href: `/${page.topic}` }, { label: page.title }]} />
