@@ -40,6 +40,11 @@
         "id": "awards",
         "label": "Award Winners",
         "description": "Performers with verified AVN, XBIZ, XMA, or XRCO wins."
+      },
+      {
+        "id": "veterans",
+        "label": "Veterans",
+        "description": "Long careers, former performers and Hall of Fame inductees. This filter overlaps Hall of Fame; it is not a subset of it."
       }
     ]
   },
@@ -99,6 +104,11 @@
         "id": "forums",
         "label": "Forums & Aggregators",
         "description": "Creator indexes, adult databases, and community hubs."
+      },
+      {
+        "id": "stores",
+        "label": "Stores & brands",
+        "description": "Retail stores and manufacturer storefronts for shopping a product line."
       }
     ]
   },
@@ -128,6 +138,11 @@
         "id": "local",
         "label": "Local & Offline",
         "description": "Run weights on your own hardware with zero cloud logging."
+      },
+      {
+        "id": "cloud",
+        "label": "Cloud & API",
+        "description": "Rented GPU and API access, for a visitor with no hardware of their own."
       }
     ]
   },
@@ -162,6 +177,21 @@
         "id": "vr",
         "label": "VR & Scripts",
         "description": "Linear strokers and synchronized funscript playback."
+      },
+      {
+        "id": "strokers",
+        "label": "Strokers & masturbators",
+        "description": "Sleeves, strokers and masturbators, powered or manual."
+      },
+      {
+        "id": "insertables",
+        "label": "Insertables",
+        "description": "Plugs, prostate massagers and dildos - anything worn or used internally."
+      },
+      {
+        "id": "vibrators",
+        "label": "Vibes & bullets",
+        "description": "Bullets, rabbits and non-wand vibrators. Wands have their own chip."
       }
     ]
   },
@@ -199,7 +229,7 @@
     "label": "Guides",
     "short": "Guides",
     "href": "/guides",
-    "blurb": "How to set it up, how to watch it, and how to tell a recommendation from an ad.",
+    "blurb": "How to set it up, and how to tell a recommendation from an ad.",
     "subtopics": [
       {
         "id": "setup",
@@ -223,7 +253,7 @@
     "label": "Top Lists",
     "short": "Lists",
     "href": "/lists",
-    "blurb": "Ranked lists of stars, sites, toys, and scenes. Every row has its own picture.",
+    "blurb": "A ranked shortlist, scored row by row.",
     "subtopics": [
       {
         "id": "stars",
