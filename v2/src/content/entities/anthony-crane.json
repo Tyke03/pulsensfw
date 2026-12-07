@@ -45,6 +45,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 1992–2004",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Anthony%20Crane",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1992 / End 2004; 204 titles"
+    },
+    {
       "key": "Wikipedia bio",
       "value": "Documented biography entry for Anthony Crane",
       "source_url": "https://en.wikipedia.org/wiki/Anthony_Crane",

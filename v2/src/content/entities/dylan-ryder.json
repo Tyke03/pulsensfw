@@ -45,6 +45,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 2005–2014",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Dylan%20Ryder",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2005 / End 2014; 367 titles"
+    },
+    {
       "key": "Wikipedia bio",
       "value": "Documented biography entry for Dylan Ryder",
       "source_url": "https://en.wikipedia.org/wiki/Dylan_Ryder",

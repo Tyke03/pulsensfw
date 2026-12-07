@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q63661862",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2010–2015",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Jake%20Austin",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2010 / End 2015; 31 titles"
     },
     {
       "key": "Born",

@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q1387658",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2006–2016",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Francesco%20D'Macho",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2006 / End 2016; 50 titles"
     },
     {
       "key": "Born",

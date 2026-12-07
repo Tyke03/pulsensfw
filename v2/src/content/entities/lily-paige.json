@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q53858630",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 2006–2014",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Lily%20Paige",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2006 / End 2014; 55 titles"
     }
   ],
   "updated": "2026-11-26"

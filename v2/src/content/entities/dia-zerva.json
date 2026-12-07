@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q20671474",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2008–2014",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Dia%20Zerva",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2008 / End 2014; 214 titles"
     },
     {
       "key": "Born",

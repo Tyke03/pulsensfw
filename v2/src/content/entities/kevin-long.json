@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q3195744",
-      "checked": "2026-11-28",
-      "evidence_type": "press"
+      "value": "Active 1996–2017",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Kevin%20Long",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1996 / End 2017; 554 titles"
     }
   ],
   "updated": "2026-11-28"

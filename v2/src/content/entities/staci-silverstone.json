@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q52225983",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2012–2015",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Staci%20Silverstone",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2012 / End 2015; 145 titles"
     },
     {
       "key": "Born",

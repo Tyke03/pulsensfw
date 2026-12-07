@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–retired",
-      "source_url": "http://www.wikidata.org/entity/Q23948803",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Retired 2018",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Sakura%20Kirishima",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2014 / End 2018; retired status comes from the existing record, IAFD gives a range; ja.wikipedia debut line agrees (https://ja.wikipedia.org/wiki/%E9%9C%A7%E5%B3%B6%E3%81%95%E3%81%8F%E3%82%89); 5 titles"
     },
     {
       "key": "Born",

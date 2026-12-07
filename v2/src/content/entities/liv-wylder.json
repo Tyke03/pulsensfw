@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q20656590",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 2003–2011",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Liv%20Wylder",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2003 / End 2011; 173 titles"
     }
   ],
   "updated": "2026-11-26"

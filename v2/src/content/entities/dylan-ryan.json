@@ -45,6 +45,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 2005–2020",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Dylan%20Ryan",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2005 / End 2020; 245 titles"
+    },
+    {
       "key": "Wikipedia bio",
       "value": "Documented biography entry for Dylan Ryan",
       "source_url": "https://en.wikipedia.org/wiki/Dylan_Ryan",

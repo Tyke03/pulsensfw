@@ -44,6 +44,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 2010–2022",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Lizz%20Tayler",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2010 / End 2022; 277 titles"
+    },
+    {
       "key": "Born",
       "value": "1990",
       "source_url": "http://www.wikidata.org/entity/Q3257333",

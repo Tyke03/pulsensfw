@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q53736049",
-      "checked": "2026-11-27",
-      "evidence_type": "press"
+      "value": "Active 2006–2013",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Kimber%20Lace",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2006 / End 2013; 71 titles"
     }
   ],
   "updated": "2026-11-27"

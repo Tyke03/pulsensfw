@@ -54,10 +54,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "https://en.wikipedia.org/wiki/Nic_Cramer",
-      "checked": "2026-11-27",
-      "evidence_type": "press"
+      "value": "Active 1992–2005",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Nic%20Cramer",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1992 / End 2005; 14 titles"
     }
   ],
   "updated": "2026-11-27"

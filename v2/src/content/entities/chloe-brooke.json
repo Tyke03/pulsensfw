@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q52556684",
-      "checked": "2026-11-23",
-      "evidence_type": "press"
+      "value": "Active 2013–2017",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Chloe%20Brooke",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2013 / End 2017; 46 titles"
     },
     {
       "key": "Born",

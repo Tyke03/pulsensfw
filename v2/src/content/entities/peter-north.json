@@ -46,6 +46,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 1983–2017",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Peter%20North",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1983 / End 2017; 2214 titles"
+    },
+    {
       "key": "Career note",
       "value": "He has 2,189 credits as an actor and 78 as a director.",
       "source_url": "https://en.wikipedia.org/wiki/Peter_North_(actor)",

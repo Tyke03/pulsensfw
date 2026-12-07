@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q56469284",
-      "checked": "2026-11-23",
-      "evidence_type": "press"
+      "value": "Active 2016–present",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Emma%20Hix",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2016, End open (blank or 2026); 958 titles"
     },
     {
       "key": "Born",

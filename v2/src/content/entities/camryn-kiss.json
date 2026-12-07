@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q20647356",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2007–2014",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Camryn%20Kiss",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2007 / End 2014; 104 titles"
     },
     {
       "key": "Born",

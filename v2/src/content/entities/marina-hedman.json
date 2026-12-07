@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "https://en.wikipedia.org/wiki/Marina_Hedman",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 1976–1991",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Marina%20Hedman",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1976 / End 1991; 86 titles"
     },
     {
       "key": "Born",

@@ -46,6 +46,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 2005–present",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Liza%20del%20Sierra",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2005, End open (blank or 2026); 399 titles"
+    },
+    {
       "key": "Wikipedia bio",
       "value": "Documented biography entry for Liza del Sierra",
       "source_url": "https://en.wikipedia.org/wiki/Liza_del_Sierra",

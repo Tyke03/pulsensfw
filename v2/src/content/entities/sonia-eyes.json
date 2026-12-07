@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q130212546",
-      "checked": "2026-11-27",
-      "evidence_type": "press"
+      "value": "Active 1997–2007",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Sonia%20Eyes",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1997 / End 2007; 16 titles"
     }
   ],
   "updated": "2026-11-27"

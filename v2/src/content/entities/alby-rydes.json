@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q52248536",
-      "checked": "2026-11-23",
-      "evidence_type": "press"
+      "value": "Active 2013–2025",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Alby%20Rydes",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2013 / End 2025; 110 titles"
     },
     {
       "key": "Born",

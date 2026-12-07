@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q19799080",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 2001–2012",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Paris%20Waters",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2001 / End 2012; 33 titles"
     }
   ],
   "updated": "2026-11-26"

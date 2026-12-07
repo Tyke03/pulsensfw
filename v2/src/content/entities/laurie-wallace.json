@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q20671463",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 2002–2010",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Laurie%20Wallace",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2002 / End 2010; 74 titles"
     }
   ],
   "updated": "2026-11-26"

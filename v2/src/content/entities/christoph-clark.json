@@ -46,6 +46,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 1983–2018",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Christoph%20Clark",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1983 / End 2018; 748 titles"
+    },
+    {
       "key": "Wikipedia bio",
       "value": "Documented biography entry for Christoph Clark",
       "source_url": "https://en.wikipedia.org/wiki/Christoph_Clark",

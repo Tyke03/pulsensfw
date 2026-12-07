@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q3257849",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 2001–2003",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Logan%20LaBrent",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2001 / End 2003; 52 titles"
     }
   ],
   "updated": "2026-11-26"

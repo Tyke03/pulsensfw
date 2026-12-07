@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q20437741",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 1999–2010",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Angela%20Tiger",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1999 / End 2010; 37 titles"
     },
     {
       "key": "Born",

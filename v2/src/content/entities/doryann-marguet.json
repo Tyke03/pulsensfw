@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q33125407",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2013–2024",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Doryann%20Marguet",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2013 / End 2024; 555 titles"
     },
     {
       "key": "Born",

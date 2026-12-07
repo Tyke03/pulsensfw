@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q53799849",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 1995–2001",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Lori%20Michaels",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1995 / End 2001; 37 titles"
     }
   ],
   "updated": "2026-11-26"

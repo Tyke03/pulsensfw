@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q20671450",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 1990–2005",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Kym%20Wilde",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1990 / End 2005; 353 titles"
     }
   ],
   "updated": "2026-11-26"

@@ -46,6 +46,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 2000–2015",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Aurora%20Snow",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2000 / End 2015; 914 titles"
+    },
+    {
       "key": "Wikipedia bio",
       "value": "Documented biography entry for Aurora Snow",
       "source_url": "https://en.wikipedia.org/wiki/Aurora_Snow",

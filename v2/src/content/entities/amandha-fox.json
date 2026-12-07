@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–retired",
-      "source_url": "http://www.wikidata.org/entity/Q66425512",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Retired 2025",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Amandha%20Fox",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2011 / End 2025; retired status comes from the existing record, IAFD gives a range; 61 titles"
     },
     {
       "key": "Born",

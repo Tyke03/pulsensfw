@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q99846050",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 2012–2018",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Kasey%20Storm",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2012 / End 2018; 76 titles"
     }
   ],
   "updated": "2026-11-26"

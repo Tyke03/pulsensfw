@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q24032095",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2015–2017",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Shauna%20Skye",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2015 / End 2017; 25 titles"
     },
     {
       "key": "Born",

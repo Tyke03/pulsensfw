@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q63104803",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2004–2012",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Adam%20Faust",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2004 / End 2012; 60 titles"
     },
     {
       "key": "Born",

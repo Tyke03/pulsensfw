@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q25633919",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 1999–2000",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Jane%20Lixx",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1999 / End 2000; 34 titles"
     },
     {
       "key": "Born",

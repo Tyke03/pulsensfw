@@ -54,10 +54,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q7859717",
-      "checked": "2026-11-28",
-      "evidence_type": "press"
+      "value": "Active 1996–2020",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Tyce%20Bune",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1996 / End 2020; 1335 titles"
     }
   ],
   "updated": "2026-11-28"

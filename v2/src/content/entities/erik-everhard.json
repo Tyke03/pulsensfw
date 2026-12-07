@@ -46,6 +46,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 1998–present",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Erik%20Everhard",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1998, End open (blank or 2026); 4450 titles"
+    },
+    {
       "key": "Wikipedia bio",
       "value": "Documented biography entry for Erik Everhard",
       "source_url": "https://en.wikipedia.org/wiki/Erik_Everhard",

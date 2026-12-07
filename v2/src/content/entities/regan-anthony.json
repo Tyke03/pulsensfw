@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q52152629",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 2004–2009",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Regan%20Anthony",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2004 / End 2009; 91 titles"
     }
   ],
   "updated": "2026-11-26"

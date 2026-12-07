@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q15980275",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 2003–2006",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Mini%20Pipes",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2003 / End 2006; 14 titles"
     }
   ],
   "updated": "2026-11-26"

@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q15055343",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2004–2011",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Blu%20Kennedy",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2004 / End 2011; 68 titles"
     },
     {
       "key": "Born",

@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q20670502",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2009–2013",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Kimora%20Klein",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2009 / End 2013; 14 titles"
     },
     {
       "key": "Born",

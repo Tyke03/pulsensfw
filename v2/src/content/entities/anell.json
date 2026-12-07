@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–retired",
-      "source_url": "http://www.wikidata.org/entity/Q52152268",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Retired 2013",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Anell",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2003 / End 2013; retired status comes from the existing record, IAFD gives a range; 66 titles"
     },
     {
       "key": "Born",

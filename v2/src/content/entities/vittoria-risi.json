@@ -45,6 +45,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 2008–2017",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Vittoria%20Risi",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2008 / End 2017; 71 titles"
+    },
+    {
       "key": "Born",
       "value": "1978",
       "source_url": "http://www.wikidata.org/entity/Q4015229",

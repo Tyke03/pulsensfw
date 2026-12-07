@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q3129659",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2005–2017",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Helena%20Karel",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2005 / End 2017; 12 titles"
     },
     {
       "key": "Born",

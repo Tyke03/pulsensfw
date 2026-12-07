@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q18215279",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 1997–2004",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Alexus%20Winston",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1997 / End 2004; 11 titles"
     },
     {
       "key": "Born",

@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q56473866",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2013–present",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Georgie%20Lyall",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2013, End open (blank or 2026); 185 titles"
     },
     {
       "key": "Born",

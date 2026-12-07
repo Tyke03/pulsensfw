@@ -46,6 +46,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 1996–present",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Ian%20Scott",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1996, End open (blank or 2026); 4020 titles"
+    },
+    {
       "key": "Career note",
       "value": "He is also known by the aliases Yannick and Yanick Shaft.",
       "source_url": "https://en.wikipedia.org/wiki/Ian_Scott_(actor)",
