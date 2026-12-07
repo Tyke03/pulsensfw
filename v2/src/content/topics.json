@@ -229,7 +229,7 @@
     "label": "Guides",
     "short": "Guides",
     "href": "/guides",
-    "blurb": "How to set it up, how to watch it, and how to tell a recommendation from an ad.",
+    "blurb": "How to set it up, and how to tell a recommendation from an ad.",
     "subtopics": [
       {
         "id": "setup",
@@ -253,7 +253,7 @@
     "label": "Top Lists",
     "short": "Lists",
     "href": "/lists",
-    "blurb": "Ranked lists of stars, sites, toys, and scenes. Every row has its own picture.",
+    "blurb": "A ranked shortlist, scored row by row.",
     "subtopics": [
       {
         "id": "stars",

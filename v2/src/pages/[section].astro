@@ -13,9 +13,7 @@ import { getContentRepository } from '../lib/content/local-repository';
 import {
   entitiesForTopic,
   featuredSites,
-  hasRealPortrait,
   iconStars,
-  isVeteranStar,
   matchesSubtopicFilter,
   presentArticle,
   risingStars,
@@ -120,9 +118,6 @@ if (topic?.id === 'stars' && sortMode === 'featured' && !filter && !letterParam 
 }
 
 // Distinct data widgets per category
-const starPortraitCount = topic?.id === 'stars' ? allEntities.filter(hasRealPortrait).length : 0;
-const starVetCount = topic?.id === 'stars' ? allEntities.filter(isVeteranStar).length : 0;
-const starRisingCount = topic?.id === 'stars' ? entitiesForTopic(catalog, 'stars', 'rising', reader).length : 0;
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const letterCounts = new Map<string, number>();
 if (topic?.id === 'stars') {
@@ -136,19 +131,33 @@ if (topic?.id === 'stars') {
 const aiTop5 = topic?.id === 'ai' && showCarousels
   ? allEntities.filter((c) => c.score !== null).slice(0, 5)
   : [];
+if (topic?.id === 'ai' && showCarousels && aiTop5.length > 0 && aiTop5.length < 5) {
+  throw new Error(`/ai leaderboard needs 5 scored apps, found ${aiTop5.length}.`);
+}
+const aiScoredCount = topic?.id === 'ai' ? allEntities.filter((c) => c.score !== null).length : 0;
+if (topic?.id === 'ai' && showCarousels && aiTop5.length > 0) {
+  const topSlugs = new Set(aiTop5.map((c) => c.slug));
+  entities = entities.filter((c) => !topSlugs.has(c.slug));
+}
 
 const TOY_PICKS: Array<{ slug: string; badge: string; reason: string }> = [
-  { slug: 'osr2-plus', badge: 'Top Rated · VR', reason: 'Open-source multi-axis desktop stroker delivering 9.3 precision .funscript sync.' },
-  { slug: 'the-handy', badge: 'Best Turnkey VR', reason: 'High-speed Wi-Fi linear stroker with open .funscript and DeoVR/SLR sync.' },
-  { slug: 'womanizer-premium-2', badge: 'Best Whisper-Quiet', reason: 'Contactless air-pulse stimulation with Smart Silence body-proximity shutoff.' },
-  { slug: 'lovense-lush-3', badge: 'Best App & Cams', reason: 'Industry-standard remote bullet with magnetic charging and universal cam support.' },
+  { slug: 'osr2-plus', badge: 'Best for VR', reason: 'Open-source multi-axis desktop stroker delivering 9.3 precision .funscript sync.' },
+  { slug: 'the-handy', badge: 'Best for VR scripts', reason: 'High-speed Wi-Fi linear stroker with open .funscript and DeoVR/SLR sync.' },
+  { slug: 'womanizer-premium-2', badge: 'Best for quiet', reason: 'Contactless air-pulse stimulation with Smart Silence body-proximity shutoff.' },
+  { slug: 'lovense-lush-3', badge: 'Best app control', reason: 'Industry-standard remote bullet with magnetic charging and universal cam support.' },
 ];
 const toyPicks = topic?.id === 'toys' && showCarousels
-  ? TOY_PICKS.flatMap((pick) => {
+  ? TOY_PICKS.map((pick) => {
       const card = allEntities.find((c) => c.slug === pick.slug);
-      return card ? [{ ...pick, card }] : [];
+      if (!card) throw new Error(`/toys use-case pick "${pick.slug}" does not resolve to an entity.`);
+      return { ...pick, card };
     })
   : [];
+
+if (topic?.id === 'toys' && showCarousels && toyPicks.length > 0) {
+  const topSlugs = new Set(toyPicks.map((pick) => pick.card.slug));
+  entities = entities.filter((c) => !topSlugs.has(c.slug));
+}
 
 const vrPlayers = topic?.id === 'vr' && !filter ? entities.filter((c) => c.type === 'game' && c.tags.some((t) => ['headsets', 'player'].includes(t.toLowerCase()))) : [];
 const vrAdultGames = topic?.id === 'vr' && !filter ? entities.filter((c) => c.type === 'game' && !c.tags.some((t) => ['headsets', 'player'].includes(t.toLowerCase()))) : [];
@@ -189,47 +198,24 @@ const entityLabel = topic?.id === 'stars'
 ---
 <BaseLayout title={topic ? `${topic.label} · ${SITE.name}` : `Page not found · ${SITE.name}`} description={topic?.blurb ?? SITE.description} reader={reader} section={known ? (section as TopicId) : undefined} noindex={!known || (cards.length === 0 && entities.length === 0)}>
   {topic ? (
-    <div class="page" style="padding-bottom:40px">
+    <div class:list={['page', `hub--${topic.id}`]} style="padding-bottom:40px">
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: topic.label }]} />
       <header class="hub-head">
         <p class="kicker">{topic.short}</p>
-        <h1>{topic.label}</h1>
+        <div class="hub-title-row">
+          <h1>{topic.label}</h1>
+          {topic.id === 'stars' && (
+            <a class="c-chip hub-az-jump" href={`${hubHref({ sort: 'az', page: 1 })}#entity-hub`}>Browse all A–Z</a>
+          )}
+        </div>
         <p class="dek" style="max-width:56ch">{topic.blurb}</p>
-        {isEntityHub && (
+        {isEntityHub && topic.id !== 'stars' && (
           <dl class="hub-stats" aria-label={`${topic.label} directory summary`}>
-            <div><dt>Indexed</dt><dd>{allEntities.length}</dd></div>
-            {topic.id === 'stars' && (
-              <>
-                <div><dt>CC Portraits</dt><dd>{starPortraitCount}</dd></div>
-                <div><dt>New &amp; Rising</dt><dd>{starRisingCount}</dd></div>
-                <div><dt>Icons &amp; Vets</dt><dd>{starVetCount}</dd></div>
-              </>
-            )}
-            {topic.id === 'sites' && (
-              <>
-                <div><dt>Categories</dt><dd>{visibleSubtopics.length}</dd></div>
-                <div><dt>VR Ready</dt><dd>{allEntities.filter((e) => e.tags.some((t) => t.toLowerCase() === 'vr')).length}</dd></div>
-                <div><dt>Free &amp; Freemium</dt><dd>{allEntities.filter((e) => {
-                  const ft = (e.pricing.free_tier ?? '').trim();
-                  if (!ft) return false;
-                  const tags = e.tags.map((t) => t.toLowerCase());
-                  if (tags.includes('free') || tags.includes('tube')) return true;
-                  if (/(teaser|trailer|trial|preview|lobby|account browsing|behind|signup|sign-up|\bbrowse\b|\bbrowsing\b|explorer|profiles|first episodes|opening|demo|storefront|paywall|sample)/i.test(ft)) return false;
-                  if (/^(free (unlimited|reading|stream|public|gallery|search|community|random|posting|archive|open|to read)|completely free|100% free|full .*free|unlimited .*free|large free)/i.test(ft)) return true;
-                  return true;
-                }).length}</dd></div>
-              </>
-            )}
+            {topic.id !== 'ai' && <div><dt>Indexed</dt><dd>{allEntities.length}</dd></div>}
             {topic.id === 'ai' && (
               <>
-                <div><dt>Scored</dt><dd>{allEntities.filter((e) => e.score !== null).length}</dd></div>
-                <div><dt>Local / Private</dt><dd>{allEntities.filter((e) => matchesSubtopicFilter(e.tags, 'local') || matchesSubtopicFilter(e.tags, 'privacy')).length}</dd></div>
-              </>
-            )}
-            {topic.id === 'toys' && (
-              <>
-                <div><dt>App &amp; Sync</dt><dd>{allEntities.filter((e) => matchesSubtopicFilter(e.tags, 'app')).length}</dd></div>
-                <div><dt>VR Compatible</dt><dd>{allEntities.filter((e) => matchesSubtopicFilter(e.tags, 'vr')).length}</dd></div>
+                <div><dt>Indexed</dt><dd>{allEntities.length} apps</dd></div>
+                <div><dt>Scored</dt><dd>{aiScoredCount} of {allEntities.length}</dd></div>
               </>
             )}
             {topic.id === 'vr' && (
@@ -240,20 +226,34 @@ const entityLabel = topic?.id === 'stars'
             )}
           </dl>
         )}
+        {topic.id === 'stars' && (
+          <p class="meta hub-count">
+            {allEntities.length.toLocaleString('en-US')} profiles · updated Dec 6, 2026
+          </p>
+        )}
       </header>
       <div class="hub-hero">
         <CategoryArt avif={categoryHeroAvif(topic.id)} png={categoryHero(topic.id)} width={categoryArtDims(topic.id).hero[0]} height={categoryArtDims(topic.id).hero[1]} priority />
       </div>
-      <div class="filters">
-        <a class="c-chip" href={hubHref({ topic: null, page: 1 })} aria-current={!filter ? 'page' : undefined}>
-          All ({allFilterCount})
-        </a>
-        {visibleSubtopics.map((sub) => (
-          <a class="c-chip" href={hubHref({ topic: sub.id, page: 1 })} aria-current={filter === sub.id ? 'page' : undefined}>
-            {sub.label} ({subtopicCounts.get(sub.id) ?? 0})
-          </a>
-        ))}
-      </div>
+      {visibleSubtopics.length === 0 ? (
+        <p class="meta hub-count">
+          {cards.length} {topic.short.toLowerCase().replace(/s$/, '')}{cards.length === 1 ? '' : 's'} · updated Dec 6, 2026
+        </p>
+      ) : (
+        <>
+          <div class="filters">
+            <a class="c-chip" href={hubHref({ topic: null, page: 1 })} aria-current={!filter ? 'page' : undefined}>
+              All{!['sites', 'ai', 'toys'].includes(topic.id) && ` (${allFilterCount})`}
+            </a>
+            {visibleSubtopics.map((sub) => (
+              <a class="c-chip" href={hubHref({ topic: sub.id, page: 1 })} aria-current={filter === sub.id ? 'page' : undefined}>
+                {sub.label}{!['sites', 'ai', 'toys'].includes(topic.id) && ` (${subtopicCounts.get(sub.id) ?? 0})`}
+              </a>
+            ))}
+          </div>
+          <p class="chip-note meta">A title can carry more than one tag, so filter counts overlap and do not add up to the total.</p>
+        </>
+      )}
 
       {/* /stars distinct shelves: New & Rising, Trending Active, Hall of Fame */}
       {rising.length > 0 && (
@@ -270,7 +270,7 @@ const entityLabel = topic?.id === 'stars'
             </div>
           </div>
           <div class="scroller profile-scroller" id="hub-rail-rising" data-carousel tabindex="0">
-            {rising.map((card) => <EntityCard card={card} uid={`hub-rise-${card.id}`} />)}
+            {rising.map((card) => <EntityCard card={card} uid={`hub-rise-${card.id}`} showKicker={false} />)}
           </div>
         </section>
       )}
@@ -287,7 +287,7 @@ const entityLabel = topic?.id === 'stars'
             </div>
           </div>
           <div class="scroller profile-scroller" id="hub-rail-trend" data-carousel tabindex="0">
-            {trending.map((card) => <EntityCard card={card} uid={`hub-trend-${card.id}`} />)}
+            {trending.map((card) => <EntityCard card={card} uid={`hub-trend-${card.id}`} showKicker={false} />)}
           </div>
         </section>
       )}
@@ -304,43 +304,12 @@ const entityLabel = topic?.id === 'stars'
             </div>
           </div>
           <div class="scroller profile-scroller" id="hub-rail-icons" data-carousel tabindex="0">
-            {icons.map((card) => <EntityCard card={card} uid={`hub-icon-${card.id}`} />)}
+            {icons.map((card) => <EntityCard card={card} uid={`hub-icon-${card.id}`} showKicker={false} />)}
           </div>
         </section>
       )}
 
-      {/* /sites distinct layout: ThePornDude-style Category Matrix Cards */}
-      {spotlights.length > 0 && (
-        <section class="hub-row" aria-labelledby="site-categories-hub">
-          <div class="rail-head">
-            <div>
-              <p class="kicker">Browse by vertical</p>
-              <h2 id="site-categories-hub">Site categories ({spotlights.length})</h2>
-            </div>
-          </div>
-          <div class="site-cat-grid">
-            {spotlights.map((shelf) => (
-              <div class="site-cat-card">
-                <div class="site-cat-head">
-                  <h3><a href={shelf.href}>{shelf.title}</a></h3>
-                  <span class="meta">{shelf.count} sites</span>
-                </div>
-                <ol class="site-cat-list">
-                  {shelf.items.map((item) => (
-                    <li>
-                      <a href={item.href}>
-                        <span class="site-cat-name">{item.title}</span>
-                        {item.score !== null && <span class="site-cat-score">{item.score.toFixed(1)}</span>}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-                <a class="site-cat-more" href={shelf.href}>View all {shelf.count} →</a>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* /sites: category tiles render below the main grid (DEC-style reorder) */}
 
       {/* /ai distinct layout: Top 5 Scored Leaderboard */}
       {aiTop5.length > 0 && (
@@ -348,9 +317,9 @@ const entityLabel = topic?.id === 'stars'
           <div class="rail-head">
             <div>
               <p class="kicker">Benchmark rankings</p>
-              <h2 id="ai-leaderboard-title">Top 5 AI platforms right now</h2>
+              <h2 id="ai-leaderboard-title">Top {aiTop5.length} AI platforms right now</h2>
             </div>
-            <a class="see-all" href={`/compare?ids=${aiTop5.slice(0, 4).map((item) => item.slug).join(',')}`}>Compare top 4 tools</a>
+            <a class="see-all" href={`/compare?ids=${aiTop5.map((item) => item.slug).join(',')}`}>Compare these {aiTop5.length}</a>
           </div>
           <ol class="ai-leaderboard">
             {aiTop5.map((item, idx) => (
@@ -396,33 +365,42 @@ const entityLabel = topic?.id === 'stars'
       {topic.id === 'vr' && !filter && (vrAdultGames.length > 0 || vrPlayers.length > 0 || vrStudios.length > 0) ? (
         <>
           <div class="hub-row hub-toolbar">
-            <h2>Browse VR &amp; Games ({entities.length})</h2>
+            <p class="kicker">Browse VR &amp; Games ({entities.length})</p>
             <div class="sort-pills" role="group" aria-label="Sort VR directory">
               <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'page' : undefined}>Top Rated</a>
               <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'page' : undefined}>A–Z</a>
             </div>
           </div>
+          <nav class="vr-jump" aria-label="Jump to a VR section">
+            <a href="#vr-games-hub">Games ({vrAdultGames.length})</a>
+            <a href="#vr-players-hub">Players &amp; setup ({vrPlayers.length})</a>
+            <a href="#vr-studios-hub">Studios ({vrStudios.length})</a>
+          </nav>
           {vrAdultGames.length > 0 && (
             <section class="hub-row" aria-labelledby="vr-games-hub">
-              <h2 id="vr-games-hub">Interactive adult games ({vrAdultGames.length})</h2>
+              <h3 id="vr-games-hub">Interactive adult games ({vrAdultGames.length})</h3>
               <div class="profile-grid profile-grid--brand">
-                {vrAdultGames.map((card) => <EntityCard card={card} uid={`hub-game-${card.id}`} />)}
+                {vrAdultGames.map((card) => <EntityCard card={card} uid={`hub-game-${card.id}`} kickerOverride="Game" dropTags={['games', 'game']} />)}
               </div>
             </section>
           )}
           {vrPlayers.length > 0 && (
             <section class="hub-row" aria-labelledby="vr-players-hub">
-              <h2 id="vr-players-hub">VR video players &amp; headset setup ({vrPlayers.length})</h2>
+              <h3 id="vr-players-hub">VR video players &amp; headset setup ({vrPlayers.length})</h3>
               <div class="profile-grid profile-grid--brand">
-                {vrPlayers.map((card) => <EntityCard card={card} uid={`hub-player-${card.id}`} />)}
+                {vrPlayers.map((card) => <EntityCard card={card} uid={`hub-player-${card.id}`} kickerOverride="Player" dropTags={['games', 'game', 'vr']} />)}
               </div>
             </section>
           )}
           {vrStudios.length > 0 && (
             <section class="hub-row" aria-labelledby="vr-studios-hub">
-              <h2 id="vr-studios-hub">VR porn studios &amp; aggregators ({vrStudios.length})</h2>
+              <h3 id="vr-studios-hub">VR porn studios &amp; aggregators ({vrStudios.length})</h3>
               <div class="profile-grid profile-grid--brand">
-                {vrStudios.map((card) => <EntityCard card={card} uid={`hub-vrstudio-${card.id}`} />)}
+                {vrStudios.map((card) => <EntityCard card={card} uid={`hub-vrstudio-${card.id}`} kickerOverride="Studio" dropTags={['sites', 'site', 'vr']} />)}
+                <a class="grid-more-tile" href={hubHref({ sort: 'az', page: 1 })}>
+                  <span>See all {vrStudios.length} studios</span>
+                  <span aria-hidden="true">→</span>
+                </a>
               </div>
             </section>
           )}
@@ -456,6 +434,9 @@ const entityLabel = topic?.id === 'stars'
               </div>
             )}
           </div>
+          {topic.id === 'sites' && (
+            <p class="grid-note meta">Pulse score out of 10, weighted for what you actually get. Pink 8.5+, cyan 7.5–8.4.</p>
+          )}
           {topic.id === 'stars' && (
             <nav class="alpha-bar" aria-label="Jump by first letter">
               <a class="alpha-key" href={hubHref({ letter: null, page: 1 })} aria-current={!letterParam ? 'page' : undefined}>All</a>
@@ -471,7 +452,7 @@ const entityLabel = topic?.id === 'stars'
           )}
           {pagedEntities.length > 0 ? (
             <div class:list={['profile-grid', topic.id !== 'stars' && 'profile-grid--brand']}>
-              {pagedEntities.map((card) => <EntityCard card={card} uid={`hub-ent-${card.id}`} />)}
+              {pagedEntities.map((card) => <EntityCard card={card} uid={`hub-ent-${card.id}`} showKicker={topic.id !== 'sites'} />)}
             </div>
           ) : (
             <EmptyState title="No matches for that filter" body="Try clearing the letter or category filter to browse the full directory.">
@@ -505,17 +486,43 @@ const entityLabel = topic?.id === 'stars'
         </section>
       )}
 
+      {spotlights.length > 0 && (
+        <section class="hub-row" aria-labelledby="site-categories-hub">
+          <div class="rail-head">
+            <div>
+              <p class="kicker">Browse by vertical</p>
+              <h2 id="site-categories-hub">Site categories ({spotlights.length})</h2>
+            </div>
+            <a class="see-all" href="/sites">All sites</a>
+          </div>
+          <div class="site-cat-strip">
+            {spotlights.map((shelf) => (
+              <a class="site-cat-tile" href={shelf.href}>
+                <strong>{shelf.title}</strong>
+                <span>{shelf.count} sites{shelf.items[0] ? ` · Top: ${shelf.items[0].title}` : ''}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
       {cards.length === 0 && entities.length === 0 && !(topic.id === 'stars' && letterParam) ? (
         <EmptyState title="Nothing in this slice yet" body="There is no story or profile under that filter yet. Try the full hub.">
           <a class="c-btn c-btn--primary" href={topic.href}>Clear filter</a>
         </EmptyState>
       ) : cards.length > 0 && (
         <section class="hub-row" aria-labelledby="stories-hub">
-          <h2 id="stories-hub">From the desk</h2>
-          <div class="story-grid">
-            {lead && <StoryCard card={lead} layout="feature" uid={`hub-${lead.slug}`} heading="h2" />}
+          <h2 id="stories-hub">{topic.id === 'guides' || topic.id === 'lists' ? `${topic.short} (${cards.length})` : topic.id === 'news' ? `Latest (${cards.length})` : 'From the desk'}</h2>
+          <div class:list={['story-grid', cards.length === 1 && 'story-grid--single']}>
+            {lead && <StoryCard card={lead} layout="feature" uid={`hub-${lead.slug}`} heading="h2" showTopic={topic.id !== 'stars' && topic.id !== 'guides'} storyFallback />}
             <div class="rest">
-              {rest.map((card) => <StoryCard card={card} layout="text" uid={`hub-rest-${card.slug}`} />)}
+              {(topic.id === 'stars' ? rest.slice(0, 4) : topic.id === 'news' ? rest.slice(0, 5) : rest).map((card) => <StoryCard card={card} layout="text" uid={`hub-rest-${card.slug}`} showTopic={topic.id !== 'stars' && topic.id !== 'guides'} storyFallback />)}
+              {topic.id === 'stars' && rest.length > 4 && (
+                <a class="see-all" href="/desk/latest">All stories</a>
+              )}
+              {topic.id === 'news' && rest.length > 5 && (
+                <a class="see-all" href="/desk/latest">All news ({cards.length})</a>
+              )}
             </div>
           </div>
         </section>

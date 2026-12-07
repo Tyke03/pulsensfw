@@ -107,7 +107,7 @@ const { reader, topics, featured, section, returnTo } = Astro.props;
         disabled={!reader.ageVerified}
       >
         <span class="nsfw-knob" aria-hidden="true"></span>
-        <span class="nsfw-label">NSFW</span>
+        <span class="nsfw-label">{reader.nsfw ? 'NSFW on' : 'NSFW off'}</span>
       </button>
     </div>
   </div>
