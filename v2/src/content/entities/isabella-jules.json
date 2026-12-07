@@ -64,7 +64,7 @@
       "source_url": "https://www.xbiz.com/news/288843/isabella-jules-announced-as-latest-nookies-rookie",
       "checked": "2026-12-07",
       "evidence_type": "first_party",
-      "notes": "Birth date and age deliberately absent: three records disagree (our catalog row, her branded site, IMDb) and none is first-party, so no year and no age is printed; the omission is registered by slug in v2/src/content/born-omissions.json under DEC-20261207-02. Career dating rests on two wire stories, both first-party: the April 2025 Rookie announcement is XBIZ 288843, and the \"started last year\" line in this fact is XBIZ 297908, 28 April 2026: \"We knew Isabella was special when she started last year\"."
+      "notes": "Birth date and age deliberately absent: three records disagree (our catalog row, her branded site, IMDb) and none is first-party, so no year and no age is printed; the omission is registered by slug in v2/src/content/born-omissions.json under DEC-20261207-02. Career dating rests on two XBIZ trade-press stories: the April 2025 Rookie announcement is XBIZ 288843, and the \"started last year\" line in this fact is XBIZ 297908, 28 April 2026: \"We knew Isabella was special when she started last year\"."
     },
     {
       "key": "X (Twitter)",
