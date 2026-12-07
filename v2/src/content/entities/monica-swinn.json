@@ -57,7 +57,7 @@
       "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Monica%20Swinn",
       "checked": "2026-11-27",
       "evidence_type": "aggregator",
-      "notes": "IAFD credits 1973-1977 (19 titles). en.wikipedia infobox states \"Years active 1980–present\"; the credit record is used because this value is a credits span. Identity clean: IAFD record is Monica Swinn (AKA Monika Swinn, Monica Swin); en.wikipedia has Monika Swuine, born 19 September 1948, Charleroi, Belgium; our Born fact is 1948, so the span conflict is a source disagreement, not a different person."
+      "notes": "IAFD credits 1973-1977 (19 titles). en.wikipedia infobox states \"Years active 1980–present\", which conflicts with the credit record; the credit record is used because this value is a credits span, not because the two agree. Identity clean: IAFD record is Monica Swinn (AKA Monika Swinn, Monica Swin); en.wikipedia has Monika Swuine, born 19 September 1948, Charleroi, Belgium; our Born fact is 1948, so the span conflict is a source disagreement, not a different person."
     }
   ],
   "updated": "2026-11-27"
