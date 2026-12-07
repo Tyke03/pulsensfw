@@ -44,13 +44,6 @@
       "evidence_type": "aggregator"
     },
     {
-      "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q20656320",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
-    },
-    {
       "key": "Born",
       "value": "1989",
       "source_url": "http://www.wikidata.org/entity/Q20656320",
