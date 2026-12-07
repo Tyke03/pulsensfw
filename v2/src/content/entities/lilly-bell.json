@@ -24,8 +24,13 @@
   "score": null,
   "pros": [],
   "cons": [],
-  "image": null,
-  "portrait_note": "portrait_missing",
+  "image": {
+    "src": "/media/entities/stars/lilly-bell.jpg",
+    "alt": "Lilly Bell editorial portrait (Girlsway promo still)",
+    "source_url": "https://www.xbiz.com/news/300429/lilly-bell-leads-latest-from-girlsway",
+    "license": "unverified-tracked",
+    "nsfw": false
+  },
   "facts": [
     {
       "key": "AKA",
@@ -218,5 +223,5 @@
       "notes": "Destination verified 200; IAFD lists it under the production title 'Fucking Machines 107481' (AKA) - note the AKA in any link label. fuckingmachines.com is 403 to scripts (QC preflight owed)."
     }
   ],
-  "updated": "2026-12-06"
+  "updated": "2026-12-07"
 }
