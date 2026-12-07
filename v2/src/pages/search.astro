@@ -8,19 +8,43 @@ import { searchCatalog } from '../lib/content/present';
 import { logSearchEvent } from '../lib/search/events';
 import { compareGroups, entityHit, recentOfKind, relatedForSearch } from '../lib/content/related';
 import { readReader } from '../lib/reader/cookies';
-import { SEARCH_FILTERS, SITE } from '../lib/site';
-import { SEARCH_TYPES, type EntityKind, type SearchHit, type SearchType } from '../lib/content/types';
+import { SITE } from '../lib/site';
+import { type EntityKind, type SearchHit, type SearchType } from '../lib/content/types';
 
 const reader = readReader(Astro.cookies, Astro.url.protocol === 'https:');
 const q = Astro.url.searchParams.get('q')?.trim() ?? '';
 const requested = Astro.url.searchParams.get('type') ?? 'all';
-const type: SearchType = (SEARCH_TYPES as readonly string[]).includes(requested) ? requested as SearchType : 'all';
+const SEARCH_CHIPS = [
+  { id: 'star', label: 'Stars' },
+  { id: 'site', label: 'Sites' },
+  { id: 'ai', label: 'AI' },
+  { id: 'product', label: 'Toys' },
+  { id: 'game', label: 'VR' },
+  { id: 'guides', label: 'Guides' },
+  { id: 'lists', label: 'Lists' },
+  { id: 'news', label: 'News' },
+] as const;
+type ChipId = (typeof SEARCH_CHIPS)[number]['id'] | 'all';
+const isChip = (value: string): value is ChipId => value === 'all' || SEARCH_CHIPS.some((chip) => chip.id === value);
+const activeChip: ChipId = isChip(requested) ? requested : 'all';
+const chipType = (chip: ChipId): SearchType => (chip === 'all' ? 'all' : ['guides', 'lists', 'news'].includes(chip) ? 'article' : chip as SearchType);
+const inChip = (hit: SearchHit, chip: ChipId): boolean => {
+  if (chip === 'all') return true;
+  if (chip === 'guides' || chip === 'lists' || chip === 'news') return hit.type === 'article' && hit.topic === chip;
+  return hit.type === chip;
+};
+
 const repo = getContentRepository();
 const articles = await repo.listArticles();
 const catalog = await repo.listCatalog();
-const hits = !q && type === 'all'
-  ? []
-  : searchCatalog(articles, catalog, q, type, reader);
+const pool = q
+  ? searchCatalog(articles, catalog, q, 'all', reader, { limit: 100000 })
+  : activeChip === 'all'
+    ? []
+    : searchCatalog(articles, catalog, '', chipType(activeChip), reader);
+const counts = new Map<ChipId, number>([['all', pool.length]]);
+for (const chip of SEARCH_CHIPS) counts.set(chip.id, pool.filter((hit) => inChip(hit, chip.id)).length);
+const hits = q ? pool.filter((hit) => inChip(hit, activeChip)).slice(0, 36) : pool;
 // DEC-20261206-01: one surface='results' row per served results page, keyed by
 // search_id so a click (including inside the in-page swap) can attach to it.
 const searchId = q ? await logSearchEvent(q, hits.length, 'results') : null;
@@ -35,55 +59,53 @@ const PLURAL: Record<EntityKind, string> = {
   product: 'toys',
   game: 'games',
 };
-const populatedKinds = new Set<string>(catalog.entities.map((entity) => {
-  if (entity.type === 'ai_app' || entity.type === 'frontend') return 'ai';
-  return entity.type;
-}));
-const hasVr = catalog.entities.some((entity) => entity.type === 'game' || (entity.type === 'site' && entity.tags.some((t) => t.toLowerCase() === 'vr')));
-if (hasVr) populatedKinds.add('game');
-const activeFilters = SEARCH_FILTERS.filter((filter) =>
-  filter.id === 'all' || filter.id === 'article' || filter.id === type || populatedKinds.has(filter.id),
-);
 const seeds = (['star', 'site', 'ai', 'product', 'game'] as EntityKind[])
   .map((kind) => ({ kind, ids: recentOfKind(catalog, kind).slice(0, 4).map((entity) => entity.slug) }))
   .filter((seed) => seed.ids.length >= 2);
 ---
 <BaseLayout title={title} description="Search stars, sites, AI, toys, games, and stories." reader={reader} noindex>
-  <div class="page" style="padding:20px 0 48px">
+  <div class="page search-page" style="padding:20px 0 48px">
     <p class="kicker">Search</p>
     <h1>{q ? `Results for “${q}”` : 'Search the desk'}</h1>
+    {q && <p class="meta search-count">{hits.length} {hits.length === 1 ? 'match' : 'matches'} for “{q}”</p>}
     <form class="home-search" action="/search" method="get" data-astro-reload id="search-form" data-search-swap data-search-region="#search-panel" style="margin-top:16px">
       <label class="sr-only" for="q">Search</label>
       <input class="c-input" id="q" name="q" type="search" value={q} placeholder="Stars, sites, toys, VR, games…" />
-      <input type="hidden" name="type" value={type} />
+      <input type="hidden" name="type" value={activeChip} />
       <button class="c-btn c-btn--primary" type="submit">Search</button>
     </form>
     <div id="search-panel" aria-live="polite">
       <div class="search-types">
-        {activeFilters.map((filter) => (
+        <a
+          class="c-chip"
+          href={`/search${q ? `?q=${encodeURIComponent(q)}` : ''}`}
+          data-search-type="all"
+          aria-current={activeChip === 'all' ? 'page' : undefined}
+        >All{q && ` (${counts.get('all') ?? 0})`}</a>
+        {SEARCH_CHIPS.map((chip) => (
           <a
             class="c-chip"
-            href={`/search?type=${filter.id}${q ? `&q=${encodeURIComponent(q)}` : ''}`}
-            data-search-type={filter.id}
-            aria-current={type === filter.id ? 'page' : undefined}
-          >{filter.label}</a>
+            href={`/search?type=${chip.id}${q ? `&q=${encodeURIComponent(q)}` : ''}`}
+            data-search-type={chip.id}
+            aria-current={activeChip === chip.id ? 'page' : undefined}
+          >{chip.label}{q && ` (${counts.get(chip.id) ?? 0})`}</a>
         ))}
       </div>
-      {!q && type === 'all' && (
+      {!q && activeChip === 'all' && (
         <Fragment>
           <EmptyState title="Ask for a name" body="Search covers stars, sites, toys, games, AI apps, and stories. Pick a type to browse that slice." />
           {seeds.length > 0 && (
             <div class="search-types">
               {seeds.map((seed) => (
-                <a class="c-chip" href={`/compare?ids=${seed.ids.join(',')}`}>{`Compare recent ${PLURAL[seed.kind]}`}</a>
+                <a class="c-btn c-btn--secondary c-btn--small" href={`/compare?ids=${seed.ids.join(',')}`}>{`Compare the ${seed.ids.length} newest ${PLURAL[seed.kind]}`}</a>
               ))}
             </div>
           )}
         </Fragment>
       )}
-      {(q || type !== 'all') && hits.length === 0 && <EmptyState title="No matches" body={`Nothing in the catalog matches${q ? ` “${q}”` : ''}. Try a shorter word.`} />}
+      {(q || activeChip !== 'all') && hits.length === 0 && <EmptyState title="No matches" body={`Nothing in the catalog matches${q ? ` “${q}”` : ''}. Try a shorter word.`} />}
       {hits.length > 0 && (
-        <div class="results" data-search-id={searchId ?? ''}>
+        <div class:list={['results', hits.length === 4 && 'results--four']} data-search-id={searchId ?? ''}>
           {hits.map((hit, index) => <HitCard hit={hit} uid={`hit-${index}-${hit.href}`} rank={index + 1} />)}
         </div>
       )}
