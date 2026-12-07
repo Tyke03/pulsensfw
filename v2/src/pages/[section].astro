@@ -131,6 +131,9 @@ if (topic?.id === 'stars') {
 const aiTop5 = topic?.id === 'ai' && showCarousels
   ? allEntities.filter((c) => c.score !== null).slice(0, 5)
   : [];
+if (topic?.id === 'ai' && showCarousels && aiTop5.length > 0 && aiTop5.length < 5) {
+  throw new Error(`/ai leaderboard needs 5 scored apps, found ${aiTop5.length}.`);
+}
 const aiScoredCount = topic?.id === 'ai' ? allEntities.filter((c) => c.score !== null).length : 0;
 if (topic?.id === 'ai' && showCarousels && aiTop5.length > 0) {
   const topSlugs = new Set(aiTop5.map((c) => c.slug));
@@ -144,9 +147,10 @@ const TOY_PICKS: Array<{ slug: string; badge: string; reason: string }> = [
   { slug: 'lovense-lush-3', badge: 'Best app control', reason: 'Industry-standard remote bullet with magnetic charging and universal cam support.' },
 ];
 const toyPicks = topic?.id === 'toys' && showCarousels
-  ? TOY_PICKS.flatMap((pick) => {
+  ? TOY_PICKS.map((pick) => {
       const card = allEntities.find((c) => c.slug === pick.slug);
-      return card ? [{ ...pick, card }] : [];
+      if (!card) throw new Error(`/toys use-case pick "${pick.slug}" does not resolve to an entity.`);
+      return { ...pick, card };
     })
   : [];
 
@@ -313,9 +317,9 @@ const entityLabel = topic?.id === 'stars'
           <div class="rail-head">
             <div>
               <p class="kicker">Benchmark rankings</p>
-              <h2 id="ai-leaderboard-title">Top 5 AI platforms right now</h2>
+              <h2 id="ai-leaderboard-title">Top {aiTop5.length} AI platforms right now</h2>
             </div>
-            <a class="see-all" href={`/compare?ids=${aiTop5.map((item) => item.slug).join(',')}`}>Compare these 5</a>
+            <a class="see-all" href={`/compare?ids=${aiTop5.map((item) => item.slug).join(',')}`}>Compare these {aiTop5.length}</a>
           </div>
           <ol class="ai-leaderboard">
             {aiTop5.map((item, idx) => (
