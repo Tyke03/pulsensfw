@@ -33,7 +33,7 @@ const PAST_DEALS = [
   },
 ];
 ---
-<BaseLayout title={`Deals · ${SITE.name}`} description="Deals from the desk. Affiliate links are marked." reader={reader} noindex={deals.length === 0}>
+<BaseLayout title={`Deals · ${SITE.name}`} description="Deals from the desk, and the offers that have already run." reader={reader} noindex={deals.length === 0}>
   <div class="page deals-page">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Deals' }]} />
     <header class="hub-head">

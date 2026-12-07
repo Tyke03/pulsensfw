@@ -233,6 +233,10 @@ export type SearchHit = {
   topic: TopicId;
   kicker: string;
   media: MediaView;
+  /** Entity-only facts for a result card; articles never carry a product score. */
+  score?: number | null;
+  platforms?: string[];
+  fromPrice?: string | null;
 };
 
 export type ReaderMode = {

@@ -22,6 +22,7 @@ import {
 } from '../lib/content/present';
 import { readReader } from '../lib/reader/cookies';
 import { SITE, TOPIC_LABEL } from '../lib/site';
+import { VR_KIND_LABEL, vrKind, type VrKind } from '../lib/content/vr-kind';
 import { TOPICS, type EntityCard as EntityCardModel, type TopicId } from '../lib/content/types';
 
 const section = Astro.params.section ?? '';
@@ -163,6 +164,29 @@ const vrPlayers = topic?.id === 'vr' && !filter ? entities.filter((c) => c.type 
 const vrAdultGames = topic?.id === 'vr' && !filter ? entities.filter((c) => c.type === 'game' && !c.tags.some((t) => ['headsets', 'player'].includes(t.toLowerCase()))) : [];
 const vrStudios = topic?.id === 'vr' && !filter ? entities.filter((c) => c.type === 'site') : [];
 
+// /vr: one derived taxonomy drives chips, sections and card kickers.
+const VR_GROUPS = [
+  { id: 'studio', title: 'VR porn studios & aggregators', short: 'Studios', kinds: ['studio'] as VrKind[], drop: ['sites', 'site', 'vr'] },
+  { id: 'game', title: 'Interactive adult games', short: 'Games', kinds: ['game'] as VrKind[], drop: ['games', 'game'] },
+  { id: 'setup', title: 'VR video players & headset setup', short: 'Players & setup', kinds: ['player', 'headset'] as VrKind[], drop: ['games', 'game', 'vr'] },
+] as const;
+const VR_PAGE_SIZE = 30;
+const vrKindParam = Astro.url.searchParams.get('vkind');
+const vrGroupId = VR_GROUPS.some((group) => group.id === vrKindParam) ? vrKindParam : null;
+const vrPageParam = Math.max(1, Number.parseInt(Astro.url.searchParams.get('vpage') ?? '1', 10) || 1);
+const vrCounts = new Map(VR_GROUPS.map((group) => [group.id, entities.filter((card) => group.kinds.includes(vrKind(card))).length]));
+const vrSections = topic?.id === 'vr' && !filter
+  ? VR_GROUPS
+      .filter((group) => !vrGroupId || group.id === vrGroupId)
+      .map((group) => {
+        const items = entities.filter((card) => group.kinds.includes(vrKind(card)));
+        const pages = Math.max(1, Math.ceil(items.length / VR_PAGE_SIZE));
+        const page = Math.min(vrPageParam, pages);
+        return { ...group, total: items.length, pages, page, items: items.slice((page - 1) * VR_PAGE_SIZE, page * VR_PAGE_SIZE) };
+      })
+      .filter((section) => section.total > 0)
+  : [];
+
 // Pagination for large directories (skip splitting on /vr All view which uses two grouped grids)
 const usePagination = topic?.id !== 'vr' || Boolean(filter);
 const totalPages = usePagination ? Math.max(1, Math.ceil(entities.length / PAGE_SIZE)) : 1;
@@ -272,7 +296,19 @@ const entityLabel = topic?.id === 'stars'
       <div class="hub-hero">
         <CategoryArt avif={categoryHeroAvif(topic.id)} png={categoryHero(topic.id)} width={categoryArtDims(topic.id).hero[0]} height={categoryArtDims(topic.id).hero[1]} priority />
       </div>
-      {topic.id === 'news' ? (
+      {topic.id === 'vr' && !filter ? (
+        <>
+          <div class="filters">
+            <a class="c-chip" href={topic.href} aria-current={!vrGroupId ? 'page' : undefined}>All ({entities.length})</a>
+            {VR_GROUPS.map((group) => (
+              <a class="c-chip" href={`${topic.href}?vkind=${group.id}`} aria-current={vrGroupId === group.id ? 'page' : undefined}>
+                {group.short} ({vrCounts.get(group.id) ?? 0})
+              </a>
+            ))}
+          </div>
+          <p class="chip-note meta">Each title sits in one section, so these counts add up to the total.</p>
+        </>
+      ) : topic.id === 'news' ? (
         <>
           <div class="filters">
             <a class="c-chip" href={hubHref({ topic: null, page: 1 })} aria-current={!filter ? 'page' : undefined}>
@@ -412,49 +448,52 @@ const entityLabel = topic?.id === 'stars'
         </section>
       )}
 
-      {/* /vr distinct layout: Adult Games vs VR Video Players vs VR Porn Studios */}
-      {topic.id === 'vr' && !filter && (vrAdultGames.length > 0 || vrPlayers.length > 0 || vrStudios.length > 0) ? (
+      {/* /vr distinct layout: one derived taxonomy drives sections, kickers and pagination */}
+      {topic.id === 'vr' && !filter && vrSections.length > 0 ? (
         <>
           <div class="hub-row hub-toolbar">
             <p class="kicker">Browse VR &amp; Games ({entities.length})</p>
             <div class="sort-pills" role="group" aria-label="Sort VR directory">
-              <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'page' : undefined}>Top Rated</a>
-              <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'page' : undefined}>A–Z</a>
+              <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'true' : undefined}>Top Rated</a>
+              <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'true' : undefined}>A–Z</a>
             </div>
           </div>
           <nav class="vr-jump" aria-label="Jump to a VR section">
-            <a href="#vr-games-hub">Games ({vrAdultGames.length})</a>
-            <a href="#vr-players-hub">Players &amp; setup ({vrPlayers.length})</a>
-            <a href="#vr-studios-hub">Studios ({vrStudios.length})</a>
+            {vrSections.map((section) => (
+              <a href={`#vr-${section.id}-hub`}>{section.short} ({section.total})</a>
+            ))}
           </nav>
-          {vrAdultGames.length > 0 && (
-            <section class="hub-row" aria-labelledby="vr-games-hub">
-              <h3 id="vr-games-hub">Interactive adult games ({vrAdultGames.length})</h3>
+          {vrSections.map((section) => (
+            <section class="hub-row" aria-labelledby={`vr-${section.id}-hub`}>
+              <h3 id={`vr-${section.id}-hub`}>{section.title} ({section.total})</h3>
               <div class="profile-grid profile-grid--brand">
-                {vrAdultGames.map((card) => <EntityCard card={card} uid={`hub-game-${card.id}`} kickerOverride="Game" dropTags={['games', 'game']} />)}
+                {section.items.map((card) => (
+                  <EntityCard card={card} uid={`hub-${section.id}-${card.id}`} kickerOverride={VR_KIND_LABEL[vrKind(card)]} dropTags={section.drop as unknown as string[]} />
+                ))}
+                {section.id === 'studio' && section.pages === section.page && (
+                  <a class="grid-more-tile" href={`${topic.href}?vkind=studio`}>
+                    <span>See all {section.total} studios</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                )}
               </div>
+              {section.pages > 1 && (
+                <nav class="pager" aria-label={`${section.short} pages`}>
+                  {section.page > 1 ? (
+                    <a class="c-btn c-btn--secondary c-btn--small" href={`${topic.href}?${vrGroupId ? `vkind=${vrGroupId}&` : ''}vpage=${section.page - 1}#vr-${section.id}-hub`}>Previous</a>
+                  ) : (
+                    <span class="c-btn c-btn--secondary c-btn--small" aria-disabled="true">Previous</span>
+                  )}
+                  <span class="meta">Page {section.page} of {section.pages}</span>
+                  {section.page < section.pages ? (
+                    <a class="c-btn c-btn--secondary c-btn--small" href={`${topic.href}?${vrGroupId ? `vkind=${vrGroupId}&` : ''}vpage=${section.page + 1}#vr-${section.id}-hub`}>Next</a>
+                  ) : (
+                    <span class="c-btn c-btn--secondary c-btn--small" aria-disabled="true">Next</span>
+                  )}
+                </nav>
+              )}
             </section>
-          )}
-          {vrPlayers.length > 0 && (
-            <section class="hub-row" aria-labelledby="vr-players-hub">
-              <h3 id="vr-players-hub">VR video players &amp; headset setup ({vrPlayers.length})</h3>
-              <div class="profile-grid profile-grid--brand">
-                {vrPlayers.map((card) => <EntityCard card={card} uid={`hub-player-${card.id}`} kickerOverride="Player" dropTags={['games', 'game', 'vr']} />)}
-              </div>
-            </section>
-          )}
-          {vrStudios.length > 0 && (
-            <section class="hub-row" aria-labelledby="vr-studios-hub">
-              <h3 id="vr-studios-hub">VR porn studios &amp; aggregators ({vrStudios.length})</h3>
-              <div class="profile-grid profile-grid--brand">
-                {vrStudios.map((card) => <EntityCard card={card} uid={`hub-vrstudio-${card.id}`} kickerOverride="Studio" dropTags={['sites', 'site', 'vr']} />)}
-                <a class="grid-more-tile" href={hubHref({ sort: 'az', page: 1 })}>
-                  <span>See all {vrStudios.length} studios</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </section>
-          )}
+          ))}
         </>
       ) : (entities.length > 0 || (topic.id === 'stars' && (filter || letterParam))) && (
         <section class="hub-row" aria-labelledby="entity-hub">
@@ -467,19 +506,19 @@ const entityLabel = topic?.id === 'stars'
               <div class="sort-pills" role="group" aria-label="Sort directory">
                 {topic.id === 'stars' ? (
                   <>
-                    <a class="c-chip" href={hubHref({ sort: 'featured', page: 1 })} aria-current={sortMode === 'featured' ? 'page' : undefined}>Featured</a>
-                    <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'page' : undefined}>A–Z</a>
+                    <a class="c-chip" href={hubHref({ sort: 'featured', page: 1 })} aria-current={sortMode === 'featured' ? 'true' : undefined}>Featured</a>
+                    <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'true' : undefined}>A–Z</a>
                   </>
                 ) : topic.id === 'sites' && !filter ? (
                   <>
-                    <a class="c-chip" href={hubHref({ sort: 'featured', page: 1 })} aria-current={sortMode === 'featured' ? 'page' : undefined}>Featured</a>
-                    <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'page' : undefined}>Top Rated</a>
-                    <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'page' : undefined}>A–Z</a>
+                    <a class="c-chip" href={hubHref({ sort: 'featured', page: 1 })} aria-current={sortMode === 'featured' ? 'true' : undefined}>Featured</a>
+                    <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'true' : undefined}>Top Rated</a>
+                    <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'true' : undefined}>A–Z</a>
                   </>
                 ) : (
                   <>
-                    <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'page' : undefined}>Top Rated</a>
-                    <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'page' : undefined}>A–Z</a>
+                    <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'true' : undefined}>Top Rated</a>
+                    <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'true' : undefined}>A–Z</a>
                   </>
                 )}
               </div>

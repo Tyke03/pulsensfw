@@ -264,7 +264,7 @@ function tokenPrefixMatches(text: string, variant: string): boolean {
  * tokens of 3+ characters. Only the header feed (/api/search with suggest=1)
  * sets it; /search and the agent read API stay exact-word.
  */
-export type SearchOptions = { suggest?: boolean };
+export type SearchOptions = { suggest?: boolean; limit?: number };
 
 /** Rank points (R1/R3). Prefix sits below a tag hit and above a body hit. */
 const PREFIX_POINTS = 25;
@@ -339,12 +339,17 @@ export function searchCatalog(
       fullText,
       rating: card.score ?? 0,
       hasPhoto: hasRealPortrait(card),
-      hit: hit(card, card.kind),
+      hit: {
+        ...hit(card, card.kind),
+        score: card.score,
+        platforms: card.platforms,
+        fromPrice: source?.pricing?.from_price ?? null,
+      },
     };
   });
 
   const pool = [...entityItems, ...articleItems].filter((item) => (type === 'all' ? true : item.hit.type === type));
-  if (!needle) return pool.slice(0, 24).map((item) => item.hit);
+  if (!needle) return pool.slice(0, options.limit ?? 24).map((item) => item.hit);
 
   const scored = pool
     .map((item) => {
@@ -441,7 +446,7 @@ export function searchCatalog(
 
   return finalSet
     .sort((a, b) => b.matchedTokens - a.matchedTokens || b.rankScore - a.rankScore || a.item.hit.title.localeCompare(b.item.hit.title))
-    .slice(0, 36)
+    .slice(0, options.limit ?? 36)
     .map((entry) => entry.item.hit);
 }
 
