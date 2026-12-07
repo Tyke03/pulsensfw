@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q4772674",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 1995–present",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Anthony%20Hardwood",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1995, End open (blank or 2026); 1441 titles"
     },
     {
       "key": "Born",

@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q1720876",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2007–2024",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Kacey%20Jordan",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2007 / End 2024; 312 titles"
     },
     {
       "key": "Born",

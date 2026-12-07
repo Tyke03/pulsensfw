@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q130256703",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2023–2025",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Taylor%20Gunner",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2023 / End 2025; 24 titles"
     },
     {
       "key": "Born",

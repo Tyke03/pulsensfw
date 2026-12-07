@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q53859077",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2003–2010",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Heather%20Pink",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2003 / End 2010; 80 titles"
     },
     {
       "key": "Born",

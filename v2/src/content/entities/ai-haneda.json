@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q1061277",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2012–2014",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Ai%20Haneda",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2012 / End 2014; 23 titles"
     },
     {
       "key": "Born",

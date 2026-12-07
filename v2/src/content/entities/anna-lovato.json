@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q25634059",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2010–2019",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Anna%20Lovato",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2010 / End 2019; 43 titles"
     },
     {
       "key": "Born",

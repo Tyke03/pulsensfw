@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q129003308",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 1998–2021",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=John%20E.%20Depth",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1998 / End 2021; 972 titles"
     },
     {
       "key": "Born",

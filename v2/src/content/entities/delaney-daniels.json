@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q52394309",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 1998–2005",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Delaney%20Daniels",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1998 / End 2005; 34 titles"
     },
     {
       "key": "Born",

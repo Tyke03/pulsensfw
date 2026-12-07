@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q3610573",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2008–2023",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Alessio%20Romero",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2008 / End 2023; 239 titles"
     },
     {
       "key": "Born",

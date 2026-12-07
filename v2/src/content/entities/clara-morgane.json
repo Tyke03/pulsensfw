@@ -45,6 +45,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 2000–2004",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Clara%20Morgane",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2000 / End 2004; 15 titles"
+    },
+    {
       "key": "Wikipedia bio",
       "value": "Documented biography entry for Clara Morgane",
       "source_url": "https://en.wikipedia.org/wiki/Clara_Morgane",

@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "https://en.wikipedia.org/wiki/Kyla_Cole",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2001–2009",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Kyla%20Cole",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2001 / End 2009; 12 titles"
     },
     {
       "key": "Born",

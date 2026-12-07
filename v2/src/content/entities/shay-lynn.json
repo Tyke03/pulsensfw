@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q53773784",
-      "checked": "2026-11-27",
-      "evidence_type": "press"
+      "value": "Active 2007–2015",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Shay%20Lynn",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2007 / End 2015; 48 titles"
     }
   ],
   "updated": "2026-11-27"

@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–retired",
-      "source_url": "http://www.wikidata.org/entity/Q19607557",
-      "checked": "2026-11-23",
-      "evidence_type": "press"
+      "value": "Retired 2023",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Angel%20Lima",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2013 / End 2023; retired status comes from the existing record, IAFD gives a range; 118 titles"
     },
     {
       "key": "Born",

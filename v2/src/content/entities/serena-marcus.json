@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q25633875",
-      "checked": "2026-11-27",
-      "evidence_type": "press"
+      "value": "Active 2001–2018",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Serena%20Marcus",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2001 / End 2018; 146 titles"
     }
   ],
   "updated": "2026-11-27"

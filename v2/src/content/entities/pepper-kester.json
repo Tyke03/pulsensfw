@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q52222401",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2011–2021",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Pepper%20Kester",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2011 / End 2021; 109 titles"
     },
     {
       "key": "Born",

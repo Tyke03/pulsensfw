@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "https://en.wikipedia.org/wiki/Guy_DiSilva",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 1993–2019",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Guy%20DiSilva",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1993 / End 2019; 1753 titles"
     },
     {
       "key": "Born",

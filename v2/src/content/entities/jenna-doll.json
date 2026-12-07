@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q52430377",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2007–2017",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Jenna%20Doll",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2007 / End 2017; 48 titles"
     },
     {
       "key": "Born",

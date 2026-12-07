@@ -45,6 +45,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 1995–2007",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Dolly%20Golden",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1995 / End 2007; 244 titles"
+    },
+    {
       "key": "Wikipedia bio",
       "value": "Documented biography entry for Dolly Golden",
       "source_url": "https://en.wikipedia.org/wiki/Dolly_Golden",

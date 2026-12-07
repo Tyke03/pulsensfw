@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–retired",
-      "source_url": "http://www.wikidata.org/entity/Q4972187",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Retired 2009",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Adina%20Jewel",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1999 / End 2009; retired status comes from the existing record, IAFD gives a range; 299 titles"
     },
     {
       "key": "Born",

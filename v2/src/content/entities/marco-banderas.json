@@ -45,6 +45,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 2003–2025",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Marco%20Banderas",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2003 / End 2025; 3346 titles"
+    },
+    {
       "key": "Wikipedia bio",
       "value": "Documented biography entry for Marco Banderas",
       "source_url": "https://en.wikipedia.org/wiki/Marco_Banderas",

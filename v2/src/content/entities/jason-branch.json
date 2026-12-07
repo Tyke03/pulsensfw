@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q3807388",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 1997–2005",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Jason%20Branch",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1997 / End 2005; 86 titles"
     },
     {
       "key": "Born",

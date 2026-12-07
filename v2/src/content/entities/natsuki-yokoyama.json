@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q24870878",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2013–2021",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Natsuki%20Yokoyama",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2013 / End 2021; 12 titles"
     },
     {
       "key": "Born",

@@ -46,6 +46,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 1977–2006",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Paul%20Barresi",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1977 / End 2006; 120 titles"
+    },
+    {
       "key": "Origin",
       "value": "Lynn, Massachusetts, U.S.",
       "source_url": "https://en.wikipedia.org/wiki/Paul_Barresi",

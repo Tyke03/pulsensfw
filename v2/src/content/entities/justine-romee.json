@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q16647694",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 1998–2007",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Justine%20Romee",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1998 / End 2007; 276 titles"
     }
   ],
   "updated": "2026-11-26"

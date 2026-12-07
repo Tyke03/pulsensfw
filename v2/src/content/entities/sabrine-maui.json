@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–retired",
-      "source_url": "http://www.wikidata.org/entity/Q2422717",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Retired 2011",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Sabrine%20Maui",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2000 / End 2011; retired status comes from the existing record, IAFD gives a range; 269 titles"
     }
   ],
   "updated": "2026-11-26"

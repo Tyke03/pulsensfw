@@ -44,6 +44,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 2013–present",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Keisha%20Grey",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2013, End open (blank or 2026); 838 titles"
+    },
+    {
       "key": "Born",
       "value": "1994",
       "source_url": "http://www.wikidata.org/entity/Q20631141",

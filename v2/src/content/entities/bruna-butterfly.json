@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q28466344",
-      "checked": "2026-11-23",
-      "evidence_type": "press"
+      "value": "Active 2010–2021",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Bruna%20Butterfly",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2010 / End 2021; 101 titles"
     },
     {
       "key": "Born",

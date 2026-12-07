@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "https://en.wikipedia.org/wiki/Dean_Phoenix",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 1998–2019",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Dean%20Phoenix",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1998 / End 2019; 85 titles"
     },
     {
       "key": "Born",

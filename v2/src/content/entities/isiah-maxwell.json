@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q41740762",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2012–present",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Isiah%20Maxwell",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2012, End open (blank or 2026); 3916 titles"
     },
     {
       "key": "Born",

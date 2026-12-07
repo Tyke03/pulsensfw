@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–retired",
-      "source_url": "http://www.wikidata.org/entity/Q15056622",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Retired 2018",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Alexis%20Silver",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2004 / End 2018; retired status comes from the existing record, IAFD gives a range; 415 titles"
     },
     {
       "key": "Born",

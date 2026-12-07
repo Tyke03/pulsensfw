@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q58447765",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2014–2024",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Viktor%20Belmont",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2014 / End 2024; 26 titles"
     },
     {
       "key": "Born",

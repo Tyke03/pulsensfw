@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–retired",
-      "source_url": "http://www.wikidata.org/entity/Q20670488",
-      "checked": "2026-11-23",
-      "evidence_type": "press"
+      "value": "Retired 2020",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Allie%20James",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2011 / End 2020; retired status comes from the existing record, IAFD gives a range; 224 titles"
     },
     {
       "key": "Born",

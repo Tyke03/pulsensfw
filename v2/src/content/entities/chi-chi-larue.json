@@ -47,10 +47,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "https://en.wikipedia.org/wiki/Chi_Chi_LaRue",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 1989–2021",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Chi%20Chi%20LaRue",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1989 / End 2021; 75 titles"
     },
     {
       "key": "Born",

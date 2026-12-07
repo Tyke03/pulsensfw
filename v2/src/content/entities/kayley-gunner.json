@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q111025612",
-      "checked": "2026-11-23",
-      "evidence_type": "press"
+      "value": "Active 2020–present",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Kayley%20Gunner",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2020, End open (blank or 2026); 436 titles"
     },
     {
       "key": "Born",

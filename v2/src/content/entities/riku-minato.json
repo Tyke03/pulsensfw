@@ -52,10 +52,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q17213630",
-      "checked": "2026-11-28",
-      "evidence_type": "press"
+      "value": "Active 2013–2015",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Riku%20Minato",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2013 / End 2015; 15 titles"
     }
   ],
   "updated": "2026-11-28"

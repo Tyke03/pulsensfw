@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–retired",
-      "source_url": "http://www.wikidata.org/entity/Q20605278",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Retired 2016",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Aarielle%20Alexis",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2007 / End 2016; retired status comes from the existing record, IAFD gives a range; 84 titles"
     },
     {
       "key": "Born",

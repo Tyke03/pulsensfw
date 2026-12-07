@@ -45,6 +45,14 @@
       "evidence_type": "press"
     },
     {
+      "key": "Career timeline",
+      "value": "Active 2006–present",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Misty%20Stone",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2006, End open (blank or 2026); 729 titles"
+    },
+    {
       "key": "Wikipedia bio",
       "value": "Documented biography entry for Misty Stone",
       "source_url": "https://en.wikipedia.org/wiki/Misty_Stone",

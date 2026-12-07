@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q20670425",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 2009–2025",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Lucky%20Starr",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2009 / End 2025; 204 titles"
     }
   ],
   "updated": "2026-11-26"

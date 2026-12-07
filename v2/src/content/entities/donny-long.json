@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q29530387",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2005–2014",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Donny%20Long",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2005 / End 2014; 572 titles"
     },
     {
       "key": "Born",

@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q53781152",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 2004–2013",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Marlena",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2004 / End 2013; 169 titles"
     }
   ],
   "updated": "2026-11-26"

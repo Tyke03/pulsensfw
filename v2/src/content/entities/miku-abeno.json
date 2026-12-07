@@ -52,10 +52,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q16263738",
-      "checked": "2026-11-27",
-      "evidence_type": "press"
+      "value": "Active 2013–2016",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Miku%20Abeno",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2013 / End 2016; ja.wikipedia debut line agrees (https://ja.wikipedia.org/wiki/%E9%98%BF%E9%83%A8%E4%B9%83%E3%81%BF%E3%81%8F); 5 titles"
     }
   ],
   "updated": "2026-11-27"

@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q42316705",
-      "checked": "2026-11-24",
-      "evidence_type": "press"
+      "value": "Active 2010–present",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Blondie%20Fesser",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2010, End open (blank or 2026); 188 titles"
     },
     {
       "key": "Born",

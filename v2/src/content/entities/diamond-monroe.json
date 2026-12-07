@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q24032261",
-      "checked": "2026-11-28",
-      "evidence_type": "press"
+      "value": "Active 2014–2018",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Diamond%20Monroe",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2014 / End 2018; 30 titles"
     }
   ],
   "updated": "2026-11-28"

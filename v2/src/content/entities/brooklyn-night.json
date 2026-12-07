@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q53858168",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2005–2010",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Brooklyn%20Night",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2005 / End 2010; 111 titles"
     },
     {
       "key": "Born",

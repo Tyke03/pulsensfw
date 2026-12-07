@@ -47,10 +47,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q3559861",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2004–2013",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Holly%20Sweet",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2004 / End 2013; 41 titles"
     },
     {
       "key": "Born",

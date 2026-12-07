@@ -45,10 +45,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q24032250",
-      "checked": "2026-11-23",
-      "evidence_type": "press"
+      "value": "Active 2015–2020",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Kimberly%20Chi",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2015 / End 2020; 99 titles"
     },
     {
       "key": "Born",

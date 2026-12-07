@@ -54,10 +54,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q3853956",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 1995–2006",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Meghan%20Chavalier",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1995 / End 2006; 134 titles"
     }
   ],
   "updated": "2026-11-26"

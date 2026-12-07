@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q20647454",
-      "checked": "2026-11-27",
-      "evidence_type": "press"
+      "value": "Active 2004–2010",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Sophia%20Sandobar",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2004 / End 2010; 89 titles"
     }
   ],
   "updated": "2026-11-27"

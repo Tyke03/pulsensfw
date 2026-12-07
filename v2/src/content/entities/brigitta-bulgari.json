@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q433481",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2003–2015",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Brigitta%20Bulgari",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2003 / End 2015; 71 titles"
     },
     {
       "key": "Born",

@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q27537217",
-      "checked": "2026-11-25",
-      "evidence_type": "press"
+      "value": "Active 2010–present",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Dirk%20Caber",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2010, End open (blank or 2026); 202 titles"
     },
     {
       "key": "Born",

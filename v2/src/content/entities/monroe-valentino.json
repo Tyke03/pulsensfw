@@ -53,10 +53,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active ?–present",
-      "source_url": "http://www.wikidata.org/entity/Q20656630",
-      "checked": "2026-11-26",
-      "evidence_type": "press"
+      "value": "Active 2007–2017",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Monroe%20Valentino",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 2007 / End 2017; 40 titles"
     }
   ],
   "updated": "2026-11-26"
