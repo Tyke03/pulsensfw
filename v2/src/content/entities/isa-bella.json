@@ -1,0 +1,59 @@
+{
+  "slug": "isa-bella",
+  "type": "star",
+  "name": "Isa Bella",
+  "url": "https://x.com/the_isa_bella",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [
+    "referral"
+  ],
+  "summary": "Isa Bella is a performer whose credited adult work begins in 2025; the IAFD credit record lists 95 titles through 2026.",
+  "tags": [
+    "performer"
+  ],
+  "ranking_rationale": "Directory entry built from the IAFD credit record with a birth-date identity check; no licensed portrait yet, so the page is flagged for image discovery.",
+  "pricing": {
+    "model": "Varies by platform",
+    "free_tier": null,
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "No single public price. Check the performer’s current platform pages."
+  },
+  "platforms": [
+    "X"
+  ],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": null,
+  "portrait_note": "portrait_missing",
+  "facts": [
+    {
+      "key": "Career timeline",
+      "value": "Credits 2025–2026",
+      "source_url": "https://www.iafd.com/person.rme/id=a36ae2a3-78fc-47c6-b72f-c5d06f1bce6c/gender=f",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD: \"Years Active 2025-2026 (Started around 30 years old)\"; 95 performer credits."
+    },
+    {
+      "key": "Born",
+      "value": "October 5, 1995",
+      "source_url": "https://www.iafd.com/person.rme/id=a36ae2a3-78fc-47c6-b72f-c5d06f1bce6c/gender=f",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "Birth date matches the catalog row (1995-10-05); name plus birth date is the second-record identity check for this page."
+    },
+    {
+      "key": "Also known as",
+      "value": "Isa",
+      "source_url": "https://www.iafd.com/person.rme/id=a36ae2a3-78fc-47c6-b72f-c5d06f1bce6c/gender=f",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "Alias listed on the IAFD record."
+    }
+  ],
+  "updated": "2026-12-06"
+}

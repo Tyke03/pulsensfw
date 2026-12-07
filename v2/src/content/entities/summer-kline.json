@@ -1,0 +1,51 @@
+{
+  "slug": "summer-kline",
+  "type": "star",
+  "name": "Summer Kline",
+  "url": "https://x.com/SummerKlinee",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [
+    "referral"
+  ],
+  "summary": "Summer Kline is a performer whose credited adult work begins in 2025; the IAFD credit record lists 58 titles through 2026.",
+  "tags": [
+    "performer"
+  ],
+  "ranking_rationale": "Directory entry built from the IAFD credit record with a birth-date identity check; no licensed portrait yet, so the page is flagged for image discovery.",
+  "pricing": {
+    "model": "Varies by platform",
+    "free_tier": null,
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "No single public price. Check the performer’s current platform pages."
+  },
+  "platforms": [
+    "X"
+  ],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": null,
+  "portrait_note": "portrait_missing",
+  "facts": [
+    {
+      "key": "Career timeline",
+      "value": "Credits 2025–2026",
+      "source_url": "https://www.iafd.com/person.rme/id=082035e9-5d65-481b-b018-b223a3fc9293/gender=f",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD: \"Years Active 2025-2026 (Started around 23 years old)\"; 58 performer credits."
+    },
+    {
+      "key": "Born",
+      "value": "June 11, 2002",
+      "source_url": "https://www.iafd.com/person.rme/id=082035e9-5d65-481b-b018-b223a3fc9293/gender=f",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "Birth date matches the catalog row (2002-06-11); name plus birth date is the second-record identity check for this page."
+    }
+  ],
+  "updated": "2026-12-06"
+}
