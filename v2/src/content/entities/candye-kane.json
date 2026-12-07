@@ -46,10 +46,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Active 1986–2016",
-      "source_url": "https://en.wikipedia.org/wiki/Candye_Kane",
+      "value": "Credits 1983–1998",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Candye%20Kane",
       "checked": "2026-11-24",
-      "evidence_type": "press"
+      "evidence_type": "aggregator",
+      "notes": "IAFD credits 1983-1998 (36 titles). en.wikipedia infobox: \"Years active 1986–2016\" - that span covers her whole public career as singer, songwriter, feminist and adult actress, so it is not an activity claim about adult performing and is not used for this credits value. wiki: https://en.wikipedia.org/wiki/Candye_Kane - credit record: https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Candye%20Kane"
     },
     {
       "key": "Born",
