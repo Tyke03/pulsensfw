@@ -37,6 +37,9 @@ type AwardsFile = {
 
 export const AWARDS = (awardsJson as AwardsFile).awards;
 
+/** The date the hub data was regenerated; rendered on every awards page so the copy cannot go stale. */
+export const AWARDS_GENERATED = (awardsJson as AwardsFile).generated;
+
 export function awardSlug(award: string, year: number): string {
   return `${award.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${year}`;
 }

@@ -2,7 +2,7 @@
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import NotFound from '../../components/states/NotFound.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { awardNomineeCount, AWARDS, findAward } from '../../lib/content/awards';
+import { awardNomineeCount, AWARDS, AWARDS_GENERATED, findAward } from '../../lib/content/awards';
 import { entityHref } from '../../lib/content/entities';
 import type { Entity } from '../../lib/content/entity-schema';
 import { getContentRepository } from '../../lib/content/local-repository';
@@ -39,7 +39,7 @@ const winnersNote = award && award.award === 'Cammy Awards'
         Verified nominees by category, drawn from the desk's published award coverage. {winnersNote}
       </p>
       <p class="meta">
-        {award.categories.length} categories · {nomineeCount} nominee entries · verified 2026-12-06.
+        {award.categories.length} categories · {nomineeCount} nominee entries · verified {AWARDS_GENERATED}.
         Where a profile article lists more, only nominations confirmed by our published award coverage are shown.
       </p>
 
