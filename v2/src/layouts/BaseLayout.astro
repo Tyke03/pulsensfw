@@ -9,6 +9,7 @@ import TabBar from '../components/TabBar.astro';
 import { getContentRepository } from '../lib/content/local-repository';
 import { entitiesForTopic, presentArticle } from '../lib/content/present';
 import { readReader } from '../lib/reader/cookies';
+import { returnPath } from '../lib/http/return-path';
 import { SITE, noticeCopy } from '../lib/site';
 import type { ReaderMode } from '../lib/content/types';
 
@@ -29,7 +30,7 @@ const {
 } = Astro.props;
 const secure = Astro.url.protocol === 'https:';
 const reader = Astro.props.reader ?? readReader(Astro.cookies, secure);
-const returnTo = Astro.url.pathname;
+const returnTo = returnPath(Astro.url);
 const repo = getContentRepository();
 const allTopics = await repo.listTopics();
 const articles = await repo.listArticles();
