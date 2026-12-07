@@ -540,6 +540,7 @@ const SUBTOPIC_ALIASES: Record<string, readonly string[]> = {
   comics: ['comics', 'comic', 'rule34', 'furry', 'western', '3d'],
   erotica: ['erotica', 'stories', 'audio', 'fiction'],
   forums: ['forums', 'forum', 'aggregator', 'directory', 'database'],
+  stores: ['retail', 'brand', 'storefront', 'store'],
   rising: ['rising', 'newcomer', 'breakout'],
   vr: ['vr', 'vr performer', 'scripts'],
   solo: ['solo', 'creator', 'onlyfans'],
@@ -547,6 +548,11 @@ const SUBTOPIC_ALIASES: Record<string, readonly string[]> = {
   icons: ['hall of fame'],
   creators: ['creator', 'onlyfans'],
   awards: ['awards'],
+  veterans: ['veteran', 'former performer', 'hall of fame'],
+  cloud: ['cloud', 'api'],
+  strokers: ['stroker', 'strokers', 'masturbator'],
+  insertables: ['plug', 'prostate', 'dildo'],
+  vibrators: ['vibrator', 'vibrators', 'bullet', 'rabbit', 'rabbits'],
   wands: ['wands', 'wand', 'cordless'],
   quiet: ['quiet', 'air-pulse', 'sonic', 'whisper'],
   app: ['app', 'smart-app', 'haptics', 'bluetooth', 'scripts'],
@@ -683,6 +689,7 @@ const SITE_SPOTLIGHT_DEFS: Array<{ id: string; title: string }> = [
   { id: 'niche', title: 'Fetish & Niche' },
   { id: 'vr', title: 'VR Studios' },
   { id: 'forums', title: 'Forums & Aggregators' },
+  { id: 'stores', title: 'Stores & brands' },
 ];
 
 export function siteSpotlights(catalog: Catalog, reader: ReaderMode): SiteSpotlight[] {
