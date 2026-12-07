@@ -1,0 +1,23 @@
+{
+  "decision": "DEC-20261207-02",
+  "signature": "sha256:d790144d316cf7c3d44bf02aab941cb64167a3b5a4de2fec126c241ba437a706",
+  "decided": "2026-12-07",
+  "owner": "PNSFW Pulse",
+  "record": "Shared/pulsensfw/decisions/DEC-20261207-02-born-verification.md",
+  "registry": "This file is the authoritative registry. Shared/pulsensfw/catalog/born-omissions.json points here and holds no second copy.",
+  "rule": "A star entity with no Born fact may pass the compliance gate only when its slug appears here, with the reason and the records consulted. Neither the entity nor any article may then assert an age or an implied birth year.",
+  "omissions": [
+    {
+      "slug": "isabella-jules",
+      "reason": "No first-party birth record exists. Three records disagree: catalog row 6 holds 2004-09-10, her branded site and IMDb both give 10 January 2005. Under the standing fact rule, two disagreeing records and no authority means no year is printed, and the page therefore asserts no age.",
+      "records_consulted": [
+        "catalog row 6 (performer, pool): born 2004-09-10, aggregator-sourced",
+        "isabella-jules.com branded site: 10 January 2005 (ownership of the site itself unverified)",
+        "IMDb nm17163622: 10 January 2005",
+        "awards.avn.com/nominees/2027 and xbiz 302086: nomination lists, no birth data"
+      ],
+      "decided": "2026-12-07",
+      "decision": "DEC-20261207-02"
+    }
+  ]
+}

@@ -206,8 +206,11 @@ const MONTHS = [
 
 /**
  * Parse a Born fact into a date. Accepts "January 11, 1996", "Jan 10 2005",
- * "1996-01-11" and a bare year (which resolves to 1 January for the age edge).
- * DEC-20261207-02: adulthood is computed from this date, never from a fixed year.
+ * "1996-01-11", "December 2008" and a bare year.
+ *
+ * DEC-20261207-02: an incomplete date resolves to the LAST day it could be
+ * (end of month, or end of year), never earlier, so uncertainty can only age
+ * the person, never flatter them.
  */
 function parseBirthDate(val: string | undefined): Date | null {
   if (!val) return null;
@@ -218,9 +221,36 @@ function parseBirthDate(val: string | undefined): Date | null {
   const lower = val.toLowerCase();
   const month = MONTHS.findIndex((name) => lower.includes(name) || lower.includes(name.slice(0, 3) + ' '));
   const day = /\b(\d{1,2})\b(?!\d)/.exec(val.replace(String(year), ''));
-  const monthIndex = month === -1 ? 0 : month;
-  const dayOfMonth = day ? Math.min(Number(day[1]), 28) : 1;
-  return new Date(Date.UTC(year, monthIndex, dayOfMonth));
+  if (month === -1) return lastDayOfYear(year);
+  if (!day) return lastDayOfMonth(year, month);
+  return new Date(Date.UTC(year, month, Number(day[1])));
+}
+
+function lastDayOfMonth(year: number, monthIndex: number): Date {
+  return new Date(Date.UTC(year, monthIndex + 1, 0));
+}
+
+function lastDayOfYear(year: number): Date {
+  return new Date(Date.UTC(year, 11, 31));
+}
+
+function careerStartYear(value: string | undefined): number | null {
+  if (!value) return null;
+  // The 4d4e523 relabel turned ranged facts from "Active YYYY-YYYY" into
+  // "Credits YYYY-YYYY". Both are career-start claims, so both must be examined;
+  // matching only "Active" left this line of defence dead for the relabelled rows.
+  const m = /(?:Active|Credits)\s+(19\d\d|20\d\d)/.exec(value);
+  return m ? Number(m[1]) : null;
+}
+
+/** The under-18 guard applied to a career-start fact, shared by the tree test and its unit test. */
+function assertAdulthoodAtCareerStart(slug: string, bornYear: number, careerFact: string | undefined): void {
+  const start = careerStartYear(careerFact);
+  if (start === null) return;
+  assert.ok(
+    start - bornYear >= 18,
+    `Star ${slug} career start ${start} minus birth year ${bornYear} < 18`,
+  );
 }
 
 function ageOn(born: Date, on: Date): number {
@@ -234,14 +264,21 @@ function ageOn(born: Date, on: Date): number {
 
 /**
  * DEC-20261207-02: a star with no Born fact may pass the adulthood gate only
- * when registered by slug, with a reason, in the shared omissions registry.
+ * when registered by slug, with a reason, in the born-omissions registry. The
+ * registry lives in the repo beside the content it governs, so the suite does
+ * not depend on a file outside version control. Shared/pulsensfw/catalog/
+ * born-omissions.json points here and holds no second copy.
  */
 const BORN_OMISSIONS_PATH =
-  process.env.PULSE_BORN_OMISSIONS ??
-  path.join(process.env.OPENBOT_SHARED ?? path.join(process.env.USERPROFILE ?? process.env.HOME ?? '.', 'OpenBot', 'Shared'), 'pulsensfw', 'catalog', 'born-omissions.json');
+  process.env.PULSE_BORN_OMISSIONS ?? path.join(V2_ROOT, 'src', 'content', 'born-omissions.json');
+
+if (!fs.existsSync(BORN_OMISSIONS_PATH)) {
+  throw new Error(
+    `born-omissions registry is missing at ${BORN_OMISSIONS_PATH} - the Born gate cannot admit an entity without it (DEC-20261207-02)`,
+  );
+}
 
 const BORN_OMISSIONS = (() => {
-  if (!fs.existsSync(BORN_OMISSIONS_PATH)) return new Set<string>();
   const raw = JSON.parse(fs.readFileSync(BORN_OMISSIONS_PATH, 'utf8')) as
     | { omissions?: Array<{ slug?: string }> }
     | Array<{ slug?: string }>;
@@ -322,7 +359,12 @@ test('stars pass CSAM/offender exclusion, adulthood compliance, and unique Commo
 
     if (entity.updated >= '2026-11-25') {
       // DEC-20261207-02: compute adulthood at publication time. There is no fixed year floor;
-      // an absent Born passes only through the shared omissions registry.
+      // an absent Born passes only through the born-omissions registry.
+      //
+      // This window IS the definition of "publication" for this gate: it covers new and
+      // updated entities only. The 41 pre-existing stars with no Born fact are a logged
+      // roadmap audit (audit_log 1405), not an exemption and not tonight's retro-sweep.
+      // Do not widen this assertion to the whole tree.
       if (bornDate) {
         const age = ageOn(bornDate, PUBLISH_DATE);
         assert.ok(
@@ -337,14 +379,7 @@ test('stars pass CSAM/offender exclusion, adulthood compliance, and unique Commo
       }
 
       const ctRaw = getFactValue(entity, 'Career timeline');
-      const startMatch = ctRaw ? /Active\s+(19\d\d|20\d\d)/.exec(ctRaw) : null;
-      if (startMatch && bornYear !== null) {
-        const startYear = Number(startMatch[1]);
-        assert.ok(
-          startYear - bornYear >= 18,
-          `Star ${entity.slug} career start ${startYear} minus birth year ${bornYear} < 18`,
-        );
-      }
+      if (bornYear !== null) assertAdulthoodAtCareerStart(entity.slug, bornYear, ctRaw);
 
       const sumBorn = /\((?:born|b\.)\s*(19\d\d|20\d\d)/i.exec(entity.summary);
       if (sumBorn && bornYear !== null) {
@@ -542,4 +577,46 @@ test('non-stars pass hub hygiene, free_tier integrity, unique new URLs, and copy
       `Wave 6 entity ${entity.slug} duplicates URL ${normUrl} with ${offending.map((row) => row.entity.slug).join(', ')}`,
     );
   }
+});
+
+test('DEC-20261207-02: an incomplete birth date resolves to the last possible day', () => {
+  const newYearEve2008 = new Date(Date.UTC(2026, 11, 30));
+  const newYearDay2027 = new Date(Date.UTC(2027, 0, 1));
+
+  const fullDate = parseBirthDate('December 31, 2008');
+  assert.ok(fullDate, 'a full date must parse');
+  assert.equal(fullDate.toISOString().slice(0, 10), '2008-12-31', 'the day must not be clamped');
+  assert.ok(ageOn(fullDate, newYearEve2008) < 18, 'born 31 Dec 2008 is 17 on 30 Dec 2026');
+  assert.ok(ageOn(fullDate, newYearDay2027) >= 18, 'and 18 on 1 Jan 2027');
+
+  const bareYear = parseBirthDate('2008');
+  assert.ok(bareYear, 'a bare year must parse');
+  assert.equal(bareYear.toISOString().slice(0, 10), '2008-12-31', 'a bare year resolves to 31 December, never 1 January');
+  assert.ok(ageOn(bareYear, new Date(Date.UTC(2026, 11, 30))) < 18, 'bare 2008 is 17 on 30 Dec 2026');
+  assert.ok(ageOn(bareYear, new Date(Date.UTC(2026, 11, 31))) >= 18, 'and turns 18 on 31 Dec 2026, the birthday');
+  assert.ok(ageOn(bareYear, newYearDay2027) >= 18, 'and 18 on 1 Jan 2027');
+
+  const monthOnly = parseBirthDate('December 2008');
+  assert.ok(monthOnly, 'a month and year must parse');
+  assert.equal(monthOnly.toISOString().slice(0, 10), '2008-12-31', 'a month-only date resolves to its last day');
+
+  const exact = parseBirthDate('January 11, 1996');
+  assert.ok(exact, 'a named date must parse');
+  assert.equal(exact.toISOString().slice(0, 10), '1996-01-11', 'a complete date stays exact');
+});
+
+test('DEC-20261207-02: a Credits range is examined exactly like an Active range', () => {
+  assert.equal(careerStartYear('Credits 2009-2019'), 2009, 'the Credits label must yield its start year');
+  assert.equal(careerStartYear('Active 1985-2006'), 1985, 'the Active label still yields its start year');
+  assert.equal(careerStartYear('Active 2014-present'), 2014);
+  assert.equal(careerStartYear('Retired 2008'), null, 'a retired year is not a start year');
+
+  // The under-18 guard as the tree test applies it, shown for both labels:
+  const born = 2000;
+
+
+  assert.throws(() => assertAdulthoodAtCareerStart('credits-row', born, 'Credits 2010-2019'), /career start 2010/, 'a Credits range must be caught when it undercuts 18, which the old Active-only regex missed');
+  assert.throws(() => assertAdulthoodAtCareerStart('active-row', born, 'Active 2010-2019'), /career start 2010/, 'the Active form stays caught');
+  assert.doesNotThrow(() => assertAdulthoodAtCareerStart('clear-row', 1990, 'Credits 2009-2019'), 'a start that clears 18 passes');
+  assert.doesNotThrow(() => assertAdulthoodAtCareerStart('no-fact', born, undefined), 'no career fact means nothing to cross-check');
 });
