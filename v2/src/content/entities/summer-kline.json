@@ -45,6 +45,14 @@
       "checked": "2026-12-06",
       "evidence_type": "aggregator",
       "notes": "Birth date matches the catalog row (2002-06-11); name plus birth date is the second-record identity check for this page."
+    },
+    {
+      "key": "Also known as",
+      "value": "Summer Cline",
+      "source_url": "https://www.iafd.com/person.rme/id=082035e9-5d65-481b-b018-b223a3fc9293/gender=f",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD files her as Summer Cline, with Summer Kline among her AKA; Babepedia's entry is babe/Summer_Cline (\"formerly known as Summer Cline\"). The AVN 2027 nominee list spells it Summer Kline, which this slug follows."
     }
   ],
   "updated": "2026-12-06"
