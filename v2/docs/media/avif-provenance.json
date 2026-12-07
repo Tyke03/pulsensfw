@@ -1,6 +1,6 @@
 {
   "decision": "DEC-20261206-03",
-  "generated": "2026-12-06T12:19:22.000Z",
+  "generated": "2026-12-07T03:28:32.899Z",
   "note": "AVIF derivatives of the brand-kit category art. Source PNGs stay on disk and remain the fallback <img> src; brand-kit license label and credit are unchanged.",
   "entries": [
     {
@@ -258,12 +258,12 @@
     {
       "output": "public/media/categories/news/cover.avif",
       "source": "public/media/categories/news/cover.png",
-      "source_sha256": "5d42abf49f5c7b43aa78708ba991ef0e23dcf7f4be2ac70cb778b7bd9d8e08cb",
+      "source_sha256": "fd67a4908f96dcaf5e8ad1460147d90d8200332f82a229a6be5813558be85323",
       "source_width": 1280,
       "source_height": 720,
       "width": 960,
       "height": 540,
-      "bytes": 18763,
+      "bytes": 10331,
       "encoder": {
         "format": "avif",
         "quality": 50,
@@ -276,12 +276,12 @@
     {
       "output": "public/media/categories/news/hero.avif",
       "source": "public/media/categories/news/hero.png",
-      "source_sha256": "7d56a60b48aa71417fd802ac80689b0eb47aec4f8be9396eeebf38c7b8f25ba8",
+      "source_sha256": "fd67a4908f96dcaf5e8ad1460147d90d8200332f82a229a6be5813558be85323",
       "source_width": 1280,
       "source_height": 720,
       "width": 1280,
       "height": 720,
-      "bytes": 55903,
+      "bytes": 14918,
       "encoder": {
         "format": "avif",
         "quality": 50,
