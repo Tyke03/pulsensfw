@@ -1,0 +1,69 @@
+{
+  "slug": "the-handy-2",
+  "type": "product",
+  "name": "The Handy 2",
+  "url": "https://www.thehandy.com/store/the-handy-2/",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [],
+  "summary": "Ohdoki's second-generation automatic stroker, sold as Standard and Pro versions with a 125 mm stroke and top speeds of 400 and 450 mm/s.",
+  "tags": [
+    "toys",
+    "interactive",
+    "stroker",
+    "ohdoki"
+  ],
+  "pricing": {
+    "model": "One-time hardware (Standard and Pro)",
+    "free_tier": null,
+    "from_price": "$299",
+    "currency": "USD",
+    "plans": [
+      {
+        "name": "Standard",
+        "price": "$299",
+        "billing": "one-time",
+        "notes": ""
+      },
+      {
+        "name": "Pro",
+        "price": "$499",
+        "billing": "one-time",
+        "notes": "Overclock up to 800 mm/s."
+      }
+    ],
+    "notes": "Prices as listed 2026-12-01; not re-priced since. A 25% \"Biggest Sale\" banner seen by the researcher that day was absent at the curator re-check, so no sale claim is printed."
+  },
+  "platforms": [
+    "Web (Bluetooth + Wi-Fi)"
+  ],
+  "score": null,
+  "image": null,
+  "facts": [
+    {
+      "key": "Price",
+      "value": "Standard $299; Pro $499 (2026-12-01 listing)",
+      "source_url": "https://www.thehandy.com/store/the-handy-2/",
+      "checked": "2026-12-01",
+      "evidence_type": "first_party",
+      "notes": "Researcher read; the Curator has not re-priced since."
+    },
+    {
+      "key": "Specs",
+      "value": "125 mm stroke; 32-400 mm/s (Standard), 32-450 mm/s (Pro, overclock to 800); 2000 mAh (~1 h) and 3200 mAh (~5 h) batteries; 805/810 g; not waterproof; 1-year warranty",
+      "source_url": "https://www.thehandy.com/store/the-handy-2/",
+      "checked": "2026-12-01",
+      "evidence_type": "first_party",
+      "notes": "Official store page."
+    },
+    {
+      "key": "Sale",
+      "value": "No sale claim printed: the 25% banner seen 2026-12-01 was gone at re-check the same day",
+      "source_url": "https://www.thehandy.com/store/the-handy-2/",
+      "checked": "2026-12-02",
+      "evidence_type": "first_party",
+      "notes": "Gen-1 Handy showed sold out as-seen; never written as discontinued."
+    }
+  ],
+  "updated": "2026-12-06"
+}
