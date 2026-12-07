@@ -58,50 +58,53 @@ const jsonLd = {
 ---
 <BaseLayout title={`${SITE.name} — ${SITE.tagline}`} description={SITE.description} reader={reader}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <section class="home-search-band" aria-labelledby="home-search-title">
-    <div class="page">
-      <p class="kicker">{SITE.tagline}</p>
-      <h2 id="home-search-title">Find it before the tab binge.</h2>
-      <p class="dek">Stars, sites, AI, toys, VR, and the stories on this desk. One index, one search, fewer tabs.</p>
-      <form class="home-search" action="/search" method="get" data-astro-reload data-search-live>
-        <label class="sr-only" for="home-q">Search</label>
-        <input class="c-input" id="home-q" name="q" type="search" placeholder="Angela White, CrushOn, Pornhub, VR…" />
-        <button class="c-btn c-btn--primary" type="submit">Search</button>
-      </form>
-      <div class="search-types">
-        {activeSearchFilters.map((filter) => (
-          <a class="c-chip" href={`/search?type=${filter.id}`}>{filter.label}</a>
-        ))}
+  <section class="home-fold" aria-labelledby="home-search-title">
+    <div class="page home-fold-grid">
+      <div class="home-statement">
+        <p class="kicker">{SITE.tagline}</p>
+        <h1 id="home-search-title">Find it before the tab binge.</h1>
+        <p class="dek">Stars, sites, AI, toys, VR, and the stories on this desk. One index, one search, fewer tabs.</p>
+      </div>
+      <div class="home-fold-main">
+        <form class="home-search" action="/search" method="get" data-astro-reload data-search-live>
+          <label class="sr-only" for="home-q">Search</label>
+          <input class="c-input" id="home-q" name="q" type="search" placeholder="Angela White, CrushOn, Pornhub, VR…" />
+          <button class="c-btn c-btn--primary" type="submit">Search</button>
+        </form>
+        <div class="search-types">
+          {activeSearchFilters.map((filter) => (
+            <a class="c-chip" href={`/search?type=${filter.id}`}>{filter.label}</a>
+          ))}
+        </div>
+        <div class="hero-band">
+          <div class="hero">
+            <article class="hero-lead">
+              {lead.media.state === 'withheld' ? (
+                <MediaFrame media={lead.media} topic={lead.topic} uid={`lead-${lead.slug}`} priority />
+              ) : (
+                <a class="hero-media" href={lead.href} aria-label={lead.title}>
+                  <MediaFrame media={lead.media} topic={lead.topic} uid={`lead-${lead.slug}`} priority />
+                </a>
+              )}
+              <div class="hero-copy">
+                <p class="kicker">{lead.kicker} · {TOPIC_LABEL[lead.topic]}</p>
+                <h2><a href={lead.href}>{lead.title}</a></h2>
+                <p class="dek">{lead.dek}</p>
+                <p class="card-meta">
+                  {lead.badges.map((badge) => <span class:list={['c-badge', `c-badge--${badge}`]}>{badge}</span>)}
+                  {lead.score !== null && <ScoreBadge score={lead.score} />}
+                  <span class="meta">{lead.author} · {lead.publishedLabel} · {lead.readingMinutes} min</span>
+                </p>
+              </div>
+            </article>
+            <div class="hero-stack">
+              {home.stack.map((card) => <StoryCard card={card} layout="stack" uid={`stack-${card.slug}`} heading="h2" />)}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-
-  <div class="hero-band">
-  <div class="page hero">
-    <article class="hero-lead">
-      {lead.media.state === 'withheld' ? (
-        <MediaFrame media={lead.media} topic={lead.topic} uid={`lead-${lead.slug}`} priority />
-      ) : (
-        <a class="hero-media" href={lead.href} aria-label={lead.title}>
-          <MediaFrame media={lead.media} topic={lead.topic} uid={`lead-${lead.slug}`} priority />
-        </a>
-      )}
-      <div class="hero-copy">
-        <p class="kicker">{lead.kicker} · {TOPIC_LABEL[lead.topic]}</p>
-        <h1><a href={lead.href}>{lead.title}</a></h1>
-        <p class="dek">{lead.dek}</p>
-        <p class="card-meta">
-          {lead.badges.map((badge) => <span class:list={['c-badge', `c-badge--${badge}`]}>{badge}</span>)}
-          {lead.score !== null && <ScoreBadge score={lead.score} />}
-          <span class="meta">{lead.author} · {lead.publishedLabel} · {lead.readingMinutes} min</span>
-        </p>
-      </div>
-    </article>
-    <div class="hero-stack">
-      {home.stack.map((card) => <StoryCard card={card} layout="stack" uid={`stack-${card.slug}`} heading="h2" />)}
-    </div>
-  </div>
-  </div>
 
   <div class="page">
     <ul class="desk">
@@ -135,7 +138,7 @@ const jsonLd = {
     </div>
     <div class="scroller-bleed">
       <div class="scroller profile-scroller" id="rail-rising" data-carousel tabindex="0">
-        {home.trendingStars.map((card) => <EntityCard card={card} uid={`rise-${card.id}`} />)}
+        {home.trendingStars.map((card) => <EntityCard card={card} uid={`rise-${card.id}`} showKicker={false} />)}
       </div>
     </div>
   </section>
@@ -160,7 +163,7 @@ const jsonLd = {
       </div>
       <div class="scroller-bleed">
         <div class="scroller profile-scroller" id="rail-ai-apps" data-carousel tabindex="0">
-          {home.aiApps.map((card) => <EntityCard card={card} uid={`ai-${card.id}`} />)}
+          {home.aiApps.map((card) => <EntityCard card={card} uid={`ai-${card.id}`} showKicker={false} />)}
         </div>
       </div>
     </section>
@@ -185,7 +188,7 @@ const jsonLd = {
     </div>
     <div class="scroller-bleed">
       <div class="scroller profile-scroller" id="rail-sites" data-carousel tabindex="0">
-        {home.sites.map((card) => <EntityCard card={card} uid={`site-${card.id}`} />)}
+        {home.sites.map((card) => <EntityCard card={card} uid={`site-${card.id}`} showKicker={false} />)}
       </div>
     </div>
   </section>
@@ -210,7 +213,7 @@ const jsonLd = {
       </div>
       <div class="scroller-bleed">
         <div class="scroller profile-scroller" id="rail-toys" data-carousel tabindex="0">
-          {home.products.map((card) => <EntityCard card={card} uid={`toy-${card.id}`} />)}
+          {home.products.map((card) => <EntityCard card={card} uid={`toy-${card.id}`} showKicker={false} />)}
         </div>
       </div>
     </section>
@@ -234,7 +237,10 @@ const jsonLd = {
     </div>
   </section>
 
-  {rails.filter((rail) => home.rails[rail.id].length > 0).map((rail, index) => (
+  {rails.filter((rail) => home.rails[rail.id].length > 0).map((rail, index) => {
+    const items = home.rails[rail.id];
+    const sparse = items.length < 4;
+    return (
     <section class:list={['band', index % 2 === 0 && 'band--raised']} aria-labelledby={`${rail.id}-title`}>
       <div class="rail-head">
         <div>
@@ -243,18 +249,22 @@ const jsonLd = {
         </div>
         <PulseRule />
         <div class="rail-actions">
-          <button class="icon-btn carousel-btn" type="button" data-carousel-prev data-carousel-target={`rail-${rail.id}`} aria-label={`Scroll ${RAIL_META[rail.id].title} backward`} style="transform:scaleX(-1)">
-            <Icon name="chevron" />
-          </button>
-          <button class="icon-btn carousel-btn" type="button" data-carousel-next data-carousel-target={`rail-${rail.id}`} aria-label={`Scroll ${RAIL_META[rail.id].title} forward`}>
-            <Icon name="chevron" />
-          </button>
+          {!sparse && (
+            <>
+              <button class="icon-btn carousel-btn" type="button" data-carousel-prev data-carousel-target={`rail-${rail.id}`} aria-label={`Scroll ${RAIL_META[rail.id].title} backward`} style="transform:scaleX(-1)">
+                <Icon name="chevron" />
+              </button>
+              <button class="icon-btn carousel-btn" type="button" data-carousel-next data-carousel-target={`rail-${rail.id}`} aria-label={`Scroll ${RAIL_META[rail.id].title} forward`}>
+                <Icon name="chevron" />
+              </button>
+            </>
+          )}
           <a class="see-all" href={RAIL_META[rail.id].href}>See all</a>
         </div>
       </div>
       <div class="scroller-bleed">
-        <div class="scroller" id={`rail-${rail.id}`} data-carousel tabindex="0">
-          {home.rails[rail.id].map((card, cardIndex) => (
+        <div class:list={['scroller', sparse && 'rail-grid']} id={`rail-${rail.id}`} data-carousel tabindex="0">
+          {items.map((card, cardIndex) => (
             <StoryCard
               card={card}
               uid={`${rail.id}-${card.slug}`}
@@ -265,7 +275,8 @@ const jsonLd = {
         </div>
       </div>
     </section>
-  ))}
+    );
+  })}
 
   {home.deals.length > 0 && (
     <section class="band" aria-labelledby="deals-title">

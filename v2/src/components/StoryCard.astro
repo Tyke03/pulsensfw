@@ -10,20 +10,36 @@ interface Props {
   rank?: number;
   uid: string;
   heading?: 'h2' | 'h3';
+  /** Hide the section chip inside a single-category list. */
+  showTopic?: boolean;
+  /** Hub list fallback: category motif + story initial instead of the shared category cover. */
+  storyFallback?: boolean;
 }
-const { card, layout = 'standard', rank, uid, heading = 'h3' } = Astro.props;
+const { card, layout = 'standard', rank, uid, heading = 'h3', showTopic = true, storyFallback = false } = Astro.props;
 const showDek = layout === 'feature' || layout === 'editor' || layout === 'guide' || layout === 'stack';
+const isCategoryCover = card.media.state === 'file' && card.media.src.startsWith('/media/categories/');
+const useFallback = storyFallback && isCategoryCover;
+const initial = card.title.trim().charAt(0).toUpperCase();
+const isEditorial = card.topic === 'guides' || card.topic === 'lists' || card.topic === 'news';
+const textOnly = card.topic === 'news' && layout === 'text';
+const badges = card.badges.includes('updated') ? card.badges.filter((badge) => badge !== 'new') : card.badges;
 ---
-<article class:list={['card', `card--${layout}`, layout === 'stack' && 'stack-item']}>
-  <MediaFrame media={card.media} topic={card.topic} uid={uid} />
+<article class:list={['card', `card--${layout}`, layout === 'stack' && 'stack-item', textOnly && 'card--textonly']}>
+  {textOnly ? null : useFallback ? (
+    <div class:list={['media', 'story-fallback', `story-fallback--${card.topic}`]} aria-hidden="true">
+      <span class="story-initial">{initial}</span>
+    </div>
+  ) : (
+    <MediaFrame media={card.media} topic={card.topic} uid={uid} />
+  )}
   <a class:list={['card-body', card.media.state !== 'withheld' && 'card-stretch']} href={card.href}>
     <span class="card-meta">
-      <span class:list={['c-chip', `c-chip--${card.topic}`]}>{TOPIC_LABEL[card.topic]}</span>
-      {card.badges.map((badge) => <span class:list={['c-badge', `c-badge--${badge}`]}>{badge}</span>)}
-      {card.score !== null && layout !== 'stack' && layout !== 'text' && <ScoreBadge score={card.score} />}
+      {showTopic && <span class:list={['c-chip', `c-chip--${card.topic}`]}>{TOPIC_LABEL[card.topic]}</span>}
+      {badges.map((badge) => <span class:list={['c-badge', `c-badge--${badge}`]}>{badge}</span>)}
+      {card.score !== null && layout !== 'stack' && layout !== 'text' && !isEditorial && <ScoreBadge score={card.score} />}
     </span>
     {layout === 'rank' && <span class="rank-no">{String(rank ?? 0).padStart(2, '0')}</span>}
-    {heading === 'h2' ? <h2 class="card-title clamp-3">{card.title}</h2> : <h3 class="card-title clamp-3">{card.title}</h3>}
+    {heading === 'h2' ? <h2 class="card-title clamp-3" title={card.title}>{card.title}</h2> : <h3 class="card-title clamp-3" title={card.title}>{card.title}</h3>}
     {showDek && <p class="dek clamp-2">{card.dek}</p>}
     <p class="meta">{card.author} · {card.publishedLabel} · {card.readingMinutes} min</p>
   </a>
