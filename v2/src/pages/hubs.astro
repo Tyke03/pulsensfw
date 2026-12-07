@@ -8,26 +8,44 @@ import { SITE } from '../lib/site';
 
 const reader = readReader(Astro.cookies, Astro.url.protocol === 'https:');
 const topics = await getContentRepository().listTopics();
+const linkCount = topics.reduce((total, topic) => total + 1 + topic.subtopics.length, 0);
 ---
 <BaseLayout title={`Sections · ${SITE.name}`} description="Browse every PulseNSFW desk, hub, and subtopic." reader={reader}>
-  <div class="page" style="padding:20px 0 48px">
-    <p class="kicker">Hubs</p>
-    <h1>All sections</h1>
-    <div class="bento" style="margin-top:16px">
+  <div class="page hubs-page">
+    <header class="hub-head hubs-head">
+      <p class="kicker">Hubs</p>
+      <h1>All sections</h1>
+      <p class="dek">{topics.length} desks, {linkCount} ways in. Pick one, then jump to the category you want.</p>
+    </header>
+
+    <nav class="hub-picker" aria-label="All sections">
       {topics.map((topic) => (
-        <a class="topic-tile topic-tile--art" href={topic.href} style={`--tile: var(--${topic.id})`}>
+        <a class="hub-pick" href={`#${topic.id}`} style={`--tile: var(--${topic.id})`}>
           <CategoryArt avif={categoryCoverAvif(topic.id)} png={categoryCover(topic.id)} width={categoryArtDims(topic.id).cover[0]} height={categoryArtDims(topic.id).cover[1]} />
-          <strong>{topic.label}</strong>
-          <span>{topic.blurb}</span>
+          <span class="hub-pick-body">
+            <strong>{topic.label}</strong>
+            <span>{topic.blurb.split('. ')[0]}.</span>
+          </span>
         </a>
       ))}
-    </div>
-    <div class="story-grid" style="margin-top:28px">
+    </nav>
+
+    <div class="hub-directory">
       {topics.map((topic) => (
-        <section>
-          <h2><a href={topic.href}>{topic.label}</a></h2>
-          <ul>
-            {topic.subtopics.map((sub) => <li><a href={`${topic.href}?topic=${sub.id}`}>{sub.label}</a></li>)}
+        <section class="hub-dir-block" id={topic.id} aria-labelledby={`${topic.id}-dir-title`}>
+          <header class="hub-dir-head">
+            <a class="hub-dir-art" href={topic.href} tabindex="-1" aria-hidden="true">
+              <CategoryArt avif={categoryCoverAvif(topic.id)} png={categoryCover(topic.id)} width={categoryArtDims(topic.id).cover[0]} height={categoryArtDims(topic.id).cover[1]} />
+            </a>
+            <div>
+              <h2 id={`${topic.id}-dir-title`}>{topic.label}</h2>
+              <a class="hub-dir-open" href={topic.href}>Open {topic.short}</a>
+            </div>
+          </header>
+          <ul class="hub-dir-links">
+            {topic.subtopics.map((sub) => (
+              <li><a href={`${topic.href}?topic=${sub.id}`}>{sub.label}</a></li>
+            ))}
           </ul>
         </section>
       ))}
