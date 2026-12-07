@@ -14,15 +14,24 @@ interface Props {
   showTopic?: boolean;
   /** Hub list fallback: category motif + story initial instead of the shared category cover. */
   storyFallback?: boolean;
+  /** No image: render a text row that still looks finished. */
+  noMedia?: boolean;
+  /** Keep the NEW badge only on the first few rows of a feed. */
+  showNew?: boolean;
+  /** Top-list preview rows: rank, name and score for the first few entries. */
+  preview?: Array<{ rank: number; title: string; score: number | null }>;
+  moreLabel?: string;
 }
-const { card, layout = 'standard', rank, uid, heading = 'h3', showTopic = true, storyFallback = false } = Astro.props;
+const { card, layout = 'standard', rank, uid, heading = 'h3', showTopic = true, storyFallback = false, showNew = true, preview = [], moreLabel, noMedia = false } = Astro.props;
 const showDek = layout === 'feature' || layout === 'editor' || layout === 'guide' || layout === 'stack';
 const isCategoryCover = card.media.state === 'file' && card.media.src.startsWith('/media/categories/');
 const useFallback = storyFallback && isCategoryCover;
 const initial = card.title.trim().charAt(0).toUpperCase();
 const isEditorial = card.topic === 'guides' || card.topic === 'lists' || card.topic === 'news';
-const textOnly = card.topic === 'news' && layout === 'text';
-const badges = card.badges.includes('updated') ? card.badges.filter((badge) => badge !== 'new') : card.badges;
+const textOnly = layout === 'text' && (card.topic === 'news' || noMedia);
+const badges = card.badges.includes('updated')
+  ? card.badges.filter((badge) => badge !== 'new')
+  : showNew ? card.badges : card.badges.filter((badge) => badge !== 'new');
 ---
 <article class:list={['card', `card--${layout}`, layout === 'stack' && 'stack-item', textOnly && 'card--textonly']}>
   {textOnly ? null : useFallback ? (
@@ -41,6 +50,18 @@ const badges = card.badges.includes('updated') ? card.badges.filter((badge) => b
     {layout === 'rank' && <span class="rank-no">{String(rank ?? 0).padStart(2, '0')}</span>}
     {heading === 'h2' ? <h2 class="card-title clamp-3" title={card.title}>{card.title}</h2> : <h3 class="card-title clamp-3" title={card.title}>{card.title}</h3>}
     {showDek && <p class="dek clamp-2">{card.dek}</p>}
+    {preview.length > 0 && (
+      <ol class="card-rank-preview">
+        {preview.map((entry) => (
+          <li>
+            <span class="rank-no">{entry.rank}</span>
+            <span class="card-rank-name">{entry.title}</span>
+            {entry.score !== null && <span class="card-rank-score">{entry.score.toFixed(1)}/10</span>}
+          </li>
+        ))}
+      </ol>
+    )}
+    {preview.length > 0 && moreLabel && <p class="meta card-rank-more">{moreLabel}</p>}
     <p class="meta">{card.author} · {card.publishedLabel} · {card.readingMinutes} min</p>
   </a>
 </article>

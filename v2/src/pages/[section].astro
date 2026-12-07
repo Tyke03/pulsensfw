@@ -21,7 +21,7 @@ import {
   trendingStars,
 } from '../lib/content/present';
 import { readReader } from '../lib/reader/cookies';
-import { SITE } from '../lib/site';
+import { SITE, TOPIC_LABEL } from '../lib/site';
 import { TOPICS, type EntityCard as EntityCardModel, type TopicId } from '../lib/content/types';
 
 const section = Astro.params.section ?? '';
@@ -184,6 +184,43 @@ for (let i = 0; i < sortedPages.length; i++) {
 }
 
 const [lead, ...rest] = cards;
+
+// /news: chips derived from the labels rows already carry, and rows grouped by day.
+const newsChips: Array<{ id: string; label: string; count: number }> = (() => {
+  if (topic?.id !== 'news') return [];
+  const ids = new Set<string>(cards.map((card) => card.topic));
+  for (const sub of topic.subtopics) if ((subtopicCounts.get(sub.id) ?? 0) > 0) ids.add(sub.id);
+  return [...ids]
+    .map((id) => ({
+      id,
+      label: (TOPIC_LABEL as Record<string, string>)[id] ?? topic.subtopics.find((sub) => sub.id === id)?.label ?? id,
+      count: matched.filter((article) => matchesSubtopicFilter(article.tags, id)).length,
+    }))
+    .filter((chip) => chip.count > 0)
+    .sort((a, b) => b.count - a.count);
+})();
+
+let newsIndex = 0;const newsDays: Array<{ label: string; items: Array<{ card: (typeof rest)[number]; index: number }> }> = (() => {
+  if (topic?.id !== 'news') return [];
+  const byDay = new Map<string, Array<{ card: (typeof rest)[number]; index: number }>>();
+  for (const card of rest) {
+    const list = byDay.get(card.publishedLabel) ?? [];
+    list.push({ card, index: newsIndex++ });
+    byDay.set(card.publishedLabel, list);
+  }
+  return [...byDay].map(([label, items]) => ({ label, items }));
+})();
+
+// /lists: preview the ranked entries a list article already carries, in its own order.
+const listPreview = topic?.id === 'lists' && lead
+  ? lead.entitySlugs.slice(0, 3).map((slug, index) => {
+      const entity = catalog.entities.find((item) => item.slug === slug);
+      return { rank: index + 1, title: entity?.name ?? slug, score: entity?.score ?? null };
+    })
+  : [];
+const listMoreLabel = topic?.id === 'lists' && lead && lead.entitySlugs.length > 3
+  ? `+${lead.entitySlugs.length - 3} more`
+  : undefined;
 const entityLabel = topic?.id === 'stars'
   ? 'Profiles'
   : topic?.id === 'sites'
@@ -235,7 +272,21 @@ const entityLabel = topic?.id === 'stars'
       <div class="hub-hero">
         <CategoryArt avif={categoryHeroAvif(topic.id)} png={categoryHero(topic.id)} width={categoryArtDims(topic.id).hero[0]} height={categoryArtDims(topic.id).hero[1]} priority />
       </div>
-      {visibleSubtopics.length === 0 ? (
+      {topic.id === 'news' ? (
+        <>
+          <div class="filters">
+            <a class="c-chip" href={hubHref({ topic: null, page: 1 })} aria-current={!filter ? 'page' : undefined}>
+              All ({cards.length})
+            </a>
+            {newsChips.map((chip) => (
+              <a class="c-chip" href={hubHref({ topic: chip.id, page: 1 })} aria-current={filter === chip.id ? 'page' : undefined}>
+                {chip.label} ({chip.count})
+              </a>
+            ))}
+          </div>
+          <p class="chip-note meta">A title can carry more than one tag, so filter counts overlap and do not add up to the total.</p>
+        </>
+      ) : visibleSubtopics.length === 0 ? (
         <p class="meta hub-count">
           {cards.length} {topic.short.toLowerCase().replace(/s$/, '')}{cards.length === 1 ? '' : 's'} · updated Dec 6, 2026
         </p>
@@ -513,14 +564,21 @@ const entityLabel = topic?.id === 'stars'
       ) : cards.length > 0 && (
         <section class="hub-row" aria-labelledby="stories-hub">
           <h2 id="stories-hub">{topic.id === 'guides' || topic.id === 'lists' ? `${topic.short} (${cards.length})` : topic.id === 'news' ? `Latest (${cards.length})` : 'From the desk'}</h2>
-          <div class:list={['story-grid', cards.length === 1 && 'story-grid--single']}>
-            {lead && <StoryCard card={lead} layout="feature" uid={`hub-${lead.slug}`} heading="h2" showTopic={topic.id !== 'stars' && topic.id !== 'guides'} storyFallback />}
+          <div class:list={['story-grid', cards.length === 1 && 'story-grid--single', topic.id === 'news' && 'story-grid--feed']}>
+            {lead && <StoryCard card={lead} layout="feature" uid={`hub-${lead.slug}`} heading="h2" showTopic={!['stars', 'guides', 'lists'].includes(topic.id)} storyFallback preview={listPreview} moreLabel={listMoreLabel} />}
             <div class="rest">
-              {(topic.id === 'stars' ? rest.slice(0, 4) : topic.id === 'news' ? rest.slice(0, 5) : rest).map((card) => <StoryCard card={card} layout="text" uid={`hub-rest-${card.slug}`} showTopic={topic.id !== 'stars' && topic.id !== 'guides'} storyFallback />)}
+              {topic.id === 'news' ? newsDays.map((day) => (
+                <section class="news-day" aria-label={day.label}>
+                  <h3 class="news-day-head">{day.label}</h3>
+                  {day.items.map((entry) => (
+                    <StoryCard card={entry.card} layout="text" uid={`hub-rest-${entry.card.slug}`} showTopic={false} storyFallback showNew={entry.index < 2} noMedia />
+                  ))}
+                </section>
+              )) : (topic.id === 'stars' ? rest.slice(0, 4) : rest).map((card) => <StoryCard card={card} layout="text" uid={`hub-rest-${card.slug}`} showTopic={!['stars', 'guides', 'lists'].includes(topic.id)} storyFallback />)}
               {topic.id === 'stars' && rest.length > 4 && (
                 <a class="see-all" href="/desk/latest">All stories</a>
               )}
-              {topic.id === 'news' && rest.length > 5 && (
+              {topic.id === 'news' && cards.length > 6 && (
                 <a class="see-all" href="/desk/latest">All news ({cards.length})</a>
               )}
             </div>

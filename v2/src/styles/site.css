@@ -1908,6 +1908,105 @@ form[data-search-live] { position: relative; }
 .story-grid--single .card--feature { width: 100%; }
 .card--textonly { grid-template-columns: 1fr; }
 .hub--news .card--text .card-title { font-size: 17px; -webkit-line-clamp: 2; }
+
+.news-day { display: grid; gap: 8px; }
+.news-day + .news-day { margin-top: 10px; }
+.news-day-head {
+  position: sticky;
+  top: calc(var(--chrome-h, 64px) + 4px);
+  z-index: 2;
+  margin: 0;
+  padding: 6px 0;
+  background: color-mix(in srgb, var(--bg-0) 92%, transparent);
+  font-family: var(--font-spec);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+.story-grid--feed { align-items: start; }
+.story-grid--feed .rest { display: grid; gap: 8px; }
+
+.card-rank-preview { margin: 10px 0 4px; padding: 0; list-style: none; display: grid; gap: 6px; }
+.card-rank-preview li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; }
+.card-rank-name { color: var(--text); font-size: 15px; }
+.card-rank-score { color: var(--text-soft); font-family: var(--font-spec); font-size: 13px; }
+.card-rank-more { margin: 2px 0 0; }
+
+/* /deals: one honest empty panel and the archive of offers that ended */
+.deals-panel {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  max-width: 900px;
+  margin: 8px auto 12px;
+  padding: 24px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--bg-1);
+}
+.deals-panel-art { width: 100%; height: auto; border-radius: var(--r-sm); }
+.deals-panel-body { display: grid; gap: 16px; justify-items: start; }
+.deals-panel-line { margin: 0; color: var(--text); font-size: 17px; line-height: 1.5; max-width: 46ch; }
+.deals-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.deals-checked { margin: 0 0 28px; }
+.deals-archive-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.deals-archive-item { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-1); display: grid; gap: 6px; }
+.deals-archive-ended { margin: 0; font-family: var(--font-spec); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-soft); }
+.deals-archive-offer { margin: 0; color: var(--text); font-size: 15px; line-height: 1.45; }
+.deals-archive-link { color: var(--magenta); font-size: 14px; }
+
+/* /hubs: picker tiles, then the same sections as anchored directory blocks */
+.hubs-head h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 0.95; }
+.hub-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 40px; }
+.hub-pick {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 220px;
+  max-height: 340px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-1);
+  text-decoration: none;
+}
+.hub-pick picture { position: absolute; inset: 0; display: block; }
+.hub-pick img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.hub-pick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 12, 20, 0.05), rgba(16, 12, 20, 0.55) 52%, rgba(16, 12, 20, 0.95) 100%);
+}
+.hub-pick-body { position: relative; z-index: 1; display: grid; gap: 4px; padding: 18px; }
+.hub-pick-body strong { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.03em; color: #fff; }
+.hub-pick-body span { color: var(--text-soft); font-size: 0.9rem; line-height: 1.4; }
+.hub-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+.hub-dir-block { scroll-margin-top: calc(var(--chrome-h, 64px) + 16px); }
+.hub-dir-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.hub-dir-art { display: block; width: 84px; height: 56px; overflow: hidden; border-radius: var(--r-sm); border: 1px solid var(--line); flex: 0 0 auto; }
+.hub-dir-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hub-dir-head h2 { margin: 0; color: var(--text); font-size: 16px; letter-spacing: 0; }
+.hub-dir-open { color: var(--text-soft); font-size: 13px; }
+.hub-dir-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.hub-dir-links a { color: var(--magenta); font-size: 14px; }
+@media (max-width: 900px) {
+  .hub-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .deals-panel { grid-template-columns: 1fr; }
+  .hub-picker { grid-template-columns: 1fr; }
+  .hub-directory { grid-template-columns: 1fr; }
+}
 .primary-nav a:focus-visible,
 .header-tools a:focus-visible,
 .header-tools button:focus-visible,

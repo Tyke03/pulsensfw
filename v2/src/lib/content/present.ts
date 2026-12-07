@@ -540,7 +540,7 @@ const SUBTOPIC_ALIASES: Record<string, readonly string[]> = {
   comics: ['comics', 'comic', 'rule34', 'furry', 'western', '3d'],
   erotica: ['erotica', 'stories', 'audio', 'fiction'],
   forums: ['forums', 'forum', 'aggregator', 'directory', 'database'],
-  stores: ['retail', 'storefront', 'brand'],
+  stores: ['retail', 'brand', 'storefront', 'store'],
   rising: ['rising', 'newcomer', 'breakout'],
   veterans: ['veteran', 'former performer', 'hall of fame'],
   cloud: ['cloud', 'api'],
