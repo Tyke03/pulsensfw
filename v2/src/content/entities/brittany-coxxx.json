@@ -47,10 +47,11 @@
     },
     {
       "key": "Career timeline",
-      "value": "Credits 1999–2016",
-      "source_url": "https://en.wikipedia.org/wiki/Brittany_CoxXx",
+      "value": "Credits 1998–2011",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Brittany%20CoxXx",
       "checked": "2026-11-24",
-      "evidence_type": "press"
+      "evidence_type": "aggregator",
+      "notes": "IAFD credits 1998-2011 (122 titles). en.wikipedia infobox states \"Years active 1999–2009\"; the credit record is used because this value is a credits span. Identity via documented alias: IAFD record is Stonie, AKA Brittany Cox / Brittany Coxxx; the article covers the same performer (Adrian Cortez, 1978-2016)."
     },
     {
       "key": "Born",
