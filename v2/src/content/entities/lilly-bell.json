@@ -25,6 +25,7 @@
   "pros": [],
   "cons": [],
   "image": null,
+  "portrait_note": "portrait_missing",
   "facts": [
     {
       "key": "AKA",
@@ -217,5 +218,5 @@
       "notes": "Destination verified 200; IAFD lists it under the production title 'Fucking Machines 107481' (AKA) - note the AKA in any link label. fuckingmachines.com is 403 to scripts (QC preflight owed)."
     }
   ],
-  "updated": "2026-11-30"
+  "updated": "2026-12-06"
 }
