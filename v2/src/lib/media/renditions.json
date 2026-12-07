@@ -130,14 +130,14 @@
       {
         "src": "/media/entities/stars/lola-fae-640.avif",
         "width": 640,
-        "height": 427,
-        "bytes": 16442
+        "height": 800,
+        "bytes": 27632
       },
       {
-        "src": "/media/entities/stars/lola-fae-760.avif",
-        "width": 760,
-        "height": 507,
-        "bytes": 24489
+        "src": "/media/entities/stars/lola-fae-800.avif",
+        "width": 800,
+        "height": 1000,
+        "bytes": 41405
       }
     ]
   },
