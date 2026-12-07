@@ -99,7 +99,7 @@ const gateExempt = Astro.url.pathname === '/content-removal';
           <canvas id="pulse-canvas" aria-hidden="true"></canvas>
         </div>
       </div>
-      <main id="content">
+      <main id="content" tabindex="-1">
         <slot />
       </main>
       <Footer topics={topics} hasDeals={deals.length > 0} />

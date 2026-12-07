@@ -454,8 +454,8 @@ const entityLabel = topic?.id === 'stars'
           <div class="hub-row hub-toolbar">
             <p class="kicker">Browse VR &amp; Games ({entities.length})</p>
             <div class="sort-pills" role="group" aria-label="Sort VR directory">
-              <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'page' : undefined}>Top Rated</a>
-              <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'page' : undefined}>A–Z</a>
+              <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'true' : undefined}>Top Rated</a>
+              <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'true' : undefined}>A–Z</a>
             </div>
           </div>
           <nav class="vr-jump" aria-label="Jump to a VR section">
@@ -506,19 +506,19 @@ const entityLabel = topic?.id === 'stars'
               <div class="sort-pills" role="group" aria-label="Sort directory">
                 {topic.id === 'stars' ? (
                   <>
-                    <a class="c-chip" href={hubHref({ sort: 'featured', page: 1 })} aria-current={sortMode === 'featured' ? 'page' : undefined}>Featured</a>
-                    <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'page' : undefined}>A–Z</a>
+                    <a class="c-chip" href={hubHref({ sort: 'featured', page: 1 })} aria-current={sortMode === 'featured' ? 'true' : undefined}>Featured</a>
+                    <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'true' : undefined}>A–Z</a>
                   </>
                 ) : topic.id === 'sites' && !filter ? (
                   <>
-                    <a class="c-chip" href={hubHref({ sort: 'featured', page: 1 })} aria-current={sortMode === 'featured' ? 'page' : undefined}>Featured</a>
-                    <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'page' : undefined}>Top Rated</a>
-                    <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'page' : undefined}>A–Z</a>
+                    <a class="c-chip" href={hubHref({ sort: 'featured', page: 1 })} aria-current={sortMode === 'featured' ? 'true' : undefined}>Featured</a>
+                    <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'true' : undefined}>Top Rated</a>
+                    <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'true' : undefined}>A–Z</a>
                   </>
                 ) : (
                   <>
-                    <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'page' : undefined}>Top Rated</a>
-                    <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'page' : undefined}>A–Z</a>
+                    <a class="c-chip" href={hubHref({ sort: 'score', page: 1 })} aria-current={sortMode === 'score' ? 'true' : undefined}>Top Rated</a>
+                    <a class="c-chip" href={hubHref({ sort: 'az', page: 1 })} aria-current={sortMode === 'az' ? 'true' : undefined}>A–Z</a>
                   </>
                 )}
               </div>
