@@ -1,0 +1,64 @@
+{
+  "slug": "sheila-rossi",
+  "type": "star",
+  "name": "Sheila Rossi",
+  "url": "http://www.wikidata.org/entity/Q25634038",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [
+    "referral"
+  ],
+  "summary": "Sheila Rossi — Hungarian pornographic actress (b. 1977).",
+  "tags": [
+    "performer",
+    "veteran"
+  ],
+  "ranking_rationale": "Verified performer record anchored by adult database identifiers on Wikidata and a license-clean Wikimedia Commons SFW solo portrait.",
+  "pricing": {
+    "model": "Varies by platform",
+    "free_tier": null,
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "No single public price. Check the performer’s current platform pages."
+  },
+  "platforms": [
+    "X",
+    "Instagram"
+  ],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": {
+    "src": "/media/entities/stars/sheila-rossi.jpg",
+    "alt": "SFW portrait of Sheila Rossi",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sheila_Rossi_CES2000_1.jpg",
+    "license": "cc-by-sa-2.5",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Wikidata ID",
+      "value": "Q25634038 (Hungary)",
+      "source_url": "http://www.wikidata.org/entity/Q25634038",
+      "checked": "2026-11-28",
+      "evidence_type": "aggregator"
+    },
+    {
+      "key": "Born",
+      "value": "1977",
+      "source_url": "http://www.wikidata.org/entity/Q25634038",
+      "checked": "2026-11-28",
+      "evidence_type": "aggregator"
+    },
+    {
+      "key": "Career timeline",
+      "value": "Credits 1999–2001",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Sheila%20Rossi",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1999 / End 2001; 73 titles"
+    }
+  ],
+  "updated": "2026-11-28"
+}

@@ -1,0 +1,75 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import DealCard from '../components/DealCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getContentRepository } from '../lib/content/local-repository';
+import { presentDeal } from '../lib/content/present';
+import { readReader } from '../lib/reader/cookies';
+import { SITE } from '../lib/site';
+
+const reader = readReader(Astro.cookies, Astro.url.protocol === 'https:');
+const deals = (await getContentRepository().listDeals()).map((deal) => presentDeal(deal, reader));
+const checkedLabel = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  .format(new Date());
+
+const PAST_DEALS = [
+  {
+    ended: 'Nov 30, 2026',
+    offer: 'Lovense Black Friday / Cyber Week: up to 70% off select toys.',
+    storyHref: '/story/lovense-black-friday-cyber-monday-2026',
+    storyLabel: 'Lovense Black Friday and Cyber Monday 2026',
+  },
+  {
+    ended: 'Dec 1, 2026',
+    offer: 'PinkCherry Cyber Monday: 45-90% off with code CYBER.',
+    storyHref: '/story/pinkcherry-store-explainer',
+    storyLabel: 'PinkCherry store explainer',
+  },
+  {
+    ended: 'by Dec 5, 2026',
+    offer: 'LELO Cyber Monday: F1s V3 $259 down to $201.60, sitewide up to 50% off.',
+    storyHref: '/story/lelo-f1s-v3-ai-interactive-gap',
+    storyLabel: 'LELO F1s V3 interactive gap',
+  },
+];
+---
+<BaseLayout title={`Deals · ${SITE.name}`} description="Deals from the desk, and the offers that have already run." reader={reader} noindex={deals.length === 0}>
+  <div class="page deals-page">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Deals' }]} />
+    <header class="hub-head">
+      <p class="kicker">Deals</p>
+      <h1>Deals</h1>
+      <p class="dek">No live deals yet.</p>
+    </header>
+    {deals.length > 0 ? (
+      <div class="profile-grid">
+        {deals.map((deal) => <DealCard deal={deal} uid={`deals-${deal.id}`} />)}
+      </div>
+    ) : (
+      <section class="deals-panel" aria-labelledby="deals-empty-body">
+        <img class="deals-panel-art" src="/media/brand/empty-state.png" alt="" width="640" height="360" />
+        <div class="deals-panel-body">
+          <p id="deals-empty-body" class="deals-panel-line">The desk does not invent discounts. When a real offer is worth a card, it lands here.</p>
+          <div class="deals-actions">
+            <a class="c-btn c-btn--primary" href="/toys">Browse Toys &amp; Tech</a>
+            <a class="c-btn c-btn--secondary" href="/ai">Browse AI</a>
+          </div>
+        </div>
+      </section>
+    )}
+    <p class="meta deals-checked">Last checked {checkedLabel}.</p>
+
+    <section class="hub-row deals-archive" aria-labelledby="deals-archive-title">
+      <h2 id="deals-archive-title">Deals we have run</h2>
+      <ul class="deals-archive-list">
+        {PAST_DEALS.map((entry) => (
+          <li class="deals-archive-item">
+            <p class="deals-archive-ended">Ended {entry.ended}</p>
+            <p class="deals-archive-offer">{entry.offer}</p>
+            <a class="deals-archive-link" href={entry.storyHref}>{entry.storyLabel}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

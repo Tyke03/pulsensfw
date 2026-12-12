@@ -1,0 +1,67 @@
+---
+import CoverPlate from './CoverPlate.astro';
+import Icon from './Icon.astro';
+import renditions from '../lib/media/renditions.json';
+import type { MediaView, TopicId } from '../lib/content/types';
+
+interface Props {
+  media: MediaView;
+  topic: TopicId;
+  uid: string;
+  /** LCP image only (page hero): eager + high fetch priority. Default is lazy. */
+  priority?: boolean;
+  /** Real render width hint so a 1x screen does not pull the largest rendition. */
+  sizes?: string;
+}
+const { media, topic, uid, priority = false, sizes } = Astro.props;
+const isPortrait = topic === 'stars';
+const hasFileSrc = (media.state === 'file' || media.state === 'explicit' || media.state === 'withheld') && Boolean(media.src);
+const loading = priority ? 'eager' : 'lazy';
+const fetchpriority = priority ? 'high' : undefined;
+const renderSizes = sizes ?? (priority ? '(max-width: 1000px) 100vw, 1000px' : '(max-width: 700px) 100vw, 400px');
+type Rendition = { variants: Array<{ src: string; width: number; height: number }>; width?: number; height?: number };
+const rendition = media.state === 'file'
+  ? (renditions as Record<string, Rendition>)[media.src]
+  : undefined;
+const srcset = rendition && rendition.variants.length > 0
+  ? rendition.variants.map((variant) => `${variant.src} ${variant.width}w`).join(', ')
+  : null;
+// The map may declare the original's intrinsic size for files with no AVIF set
+// (per-article covers); fall back to the old hint only when it says nothing.
+const intrinsicWidth = rendition?.width ?? 1200;
+const intrinsicHeight = rendition?.height ?? 750;
+---
+<div class:list={['media', isPortrait && 'media--portrait']}>
+  {media.state === 'plate' && <CoverPlate plate={media.plate} topic={media.topic} alt={media.alt} uid={uid} />}
+  {media.state === 'file' && hasFileSrc && (
+    srcset ? (
+      <picture>
+        <source type="image/avif" srcset={srcset} sizes={renderSizes} />
+        <img src={media.src} alt={media.alt} width={intrinsicWidth} height={intrinsicHeight} loading={loading} fetchpriority={fetchpriority} decoding="async" />
+      </picture>
+    ) : media.avifSrc ? (
+      <picture>
+        <source type="image/avif" srcset={media.avifSrc} />
+        <img src={media.src} alt={media.alt} width={intrinsicWidth} height={intrinsicHeight} loading={loading} fetchpriority={fetchpriority} decoding="async" />
+      </picture>
+    ) : (
+      <img src={media.src} alt={media.alt} width={intrinsicWidth} height={intrinsicHeight} loading={loading} fetchpriority={fetchpriority} decoding="async" />
+    )
+  )}
+  {media.state === 'explicit' && hasFileSrc && <img src={media.src} alt={media.alt} width={intrinsicWidth} height={intrinsicHeight} loading={loading} fetchpriority={fetchpriority} decoding="async" />}
+  {media.state === 'withheld' && (
+    <>
+      {hasFileSrc && <img src={media.src} alt="" width={intrinsicWidth} height={intrinsicHeight} loading={loading} fetchpriority={fetchpriority} decoding="async" />}
+      <div class="withheld">
+        <div class="withheld-full">
+          <p>Available in NSFW mode</p>
+          <button class="c-btn c-btn--primary c-btn--small" type="submit" form="nsfw-toggle">Enable NSFW</button>
+        </div>
+        <button class="withheld-compact" type="submit" form="nsfw-toggle" title="Available in NSFW mode" aria-label="Available in NSFW mode. Enable NSFW">
+          <Icon name="eye" size={18} />
+          <span>NSFW</span>
+        </button>
+      </div>
+    </>
+  )}
+</div>

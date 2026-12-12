@@ -1,0 +1,35 @@
+---
+import MediaFrame from './MediaFrame.astro';
+import ScoreBadge from './ScoreBadge.astro';
+import type { SearchHit } from '../lib/content/types';
+
+interface Props {
+  hit: SearchHit;
+  uid: string;
+  /** 1-based position in the search result set; enables click capture. */
+  rank?: number;
+}
+const { hit, uid, rank } = Astro.props;
+const isCategoryCover = hit.media.state === 'file' && hit.media.src.startsWith('/media/categories/');
+const isArticle = hit.type === 'article';
+const initial = hit.title.trim().charAt(0).toUpperCase();
+const platforms = (hit.platforms ?? []).filter(Boolean).slice(0, 3).join(' / ');
+---
+<article class="card card--standard search-hit" data-search-rank={rank}>
+  {isCategoryCover ? (
+    <div class="media search-hit-mono" aria-hidden="true"><span>{initial}</span></div>
+  ) : (
+    <MediaFrame media={hit.media} topic={hit.topic} uid={uid} />
+  )}
+  <div class="card-body">
+    <div class="card-meta">
+      {!isArticle && hit.score !== null && hit.score !== undefined && <ScoreBadge score={hit.score} />}
+      {platforms && <span class="search-hit-platform">{platforms}</span>}
+      {hit.fromPrice && <span class="search-hit-price">From {hit.fromPrice}</span>}
+    </div>
+    <h3 class="card-title clamp-2">
+      <a class:list={['search-hit-link', hit.media.state !== 'withheld' && 'card-stretch']} href={hit.href}>{hit.title}</a>
+    </h3>
+    {hit.dek && <p class="dek clamp-3 search-hit-dek">{hit.dek}</p>}
+  </div>
+</article>

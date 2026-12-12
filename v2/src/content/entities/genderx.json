@@ -1,0 +1,80 @@
+{
+  "slug": "genderx",
+  "type": "site",
+  "name": "GenderX",
+  "url": "https://www.genderxfilms.com",
+  "affiliate_url": null,
+  "affiliate_status": "program_found_signup_queued",
+  "monetization_methods": [
+    "affiliate"
+  ],
+  "summary": "Cinema-grade 4K trans studio from Mile High Media directed by Ricky Greenwood—blending narrative stories with glossy star showcases.",
+  "tags": [
+    "premium",
+    "studio",
+    "trans",
+    "4k",
+    "story"
+  ],
+  "ranking_rationale": "High-production 4K lighting & story-driven trans features directed by Ricky Greenwood, weighed against smaller catalog than Grooby or TransAngels.",
+  "pricing": {
+    "model": "4K trans cinema pass",
+    "free_tier": null,
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Pricing and promos change frequently; verify directly at official checkout."
+  },
+  "platforms": [
+    "Web",
+    "Mobile web"
+  ],
+  "score": 8.3,
+  "pros": [
+    "High-production 4K lighting & story-driven trans features directed by Ricky Greenwood",
+    "Casts top North American & international trans stars",
+    "Clean modern responsive player"
+  ],
+  "cons": [
+    "Smaller catalog than Grooby or TransAngels",
+    "Mixes melodrama with pure showcases"
+  ],
+  "image": {
+    "src": "/media/entities/sites/genderx.webp",
+    "alt": "GenderX logo and brand card",
+    "source_url": "https://www.genderxfilms.com",
+    "license": "brand-kit",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "Premium Studio",
+      "source_url": "https://www.genderxfilms.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Access model",
+      "value": "4K trans cinema pass",
+      "source_url": "https://www.genderxfilms.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Platforms",
+      "value": "Web, Mobile web",
+      "source_url": "https://www.genderxfilms.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Primary domain",
+      "value": "genderxfilms.com",
+      "source_url": "https://www.genderxfilms.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-30"
+}

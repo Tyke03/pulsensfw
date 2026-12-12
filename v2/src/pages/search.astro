@@ -1,0 +1,214 @@
+---
+import EmptyState from '../components/states/EmptyState.astro';
+import HitCard from '../components/HitCard.astro';
+import RelatedRow from '../components/RelatedRow.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getContentRepository } from '../lib/content/local-repository';
+import { searchCatalog } from '../lib/content/present';
+import { logSearchEvent } from '../lib/search/events';
+import { compareGroups, entityHit, recentOfKind, relatedForSearch } from '../lib/content/related';
+import { readReader } from '../lib/reader/cookies';
+import { SITE } from '../lib/site';
+import { type EntityKind, type SearchHit, type SearchType } from '../lib/content/types';
+
+const reader = readReader(Astro.cookies, Astro.url.protocol === 'https:');
+const q = Astro.url.searchParams.get('q')?.trim() ?? '';
+const requested = Astro.url.searchParams.get('type') ?? 'all';
+const SEARCH_CHIPS = [
+  { id: 'star', label: 'Stars' },
+  { id: 'site', label: 'Sites' },
+  { id: 'ai', label: 'AI' },
+  { id: 'product', label: 'Toys' },
+  { id: 'game', label: 'VR' },
+  { id: 'guides', label: 'Guides' },
+  { id: 'lists', label: 'Lists' },
+  { id: 'news', label: 'News' },
+] as const;
+type ChipId = (typeof SEARCH_CHIPS)[number]['id'] | 'all';
+const isChip = (value: string): value is ChipId => value === 'all' || SEARCH_CHIPS.some((chip) => chip.id === value);
+const activeChip: ChipId = isChip(requested) ? requested : 'all';
+const chipType = (chip: ChipId): SearchType => (chip === 'all' ? 'all' : ['guides', 'lists', 'news'].includes(chip) ? 'article' : chip as SearchType);
+const inChip = (hit: SearchHit, chip: ChipId): boolean => {
+  if (chip === 'all') return true;
+  if (chip === 'guides' || chip === 'lists' || chip === 'news') return hit.type === 'article' && hit.topic === chip;
+  return hit.type === chip;
+};
+
+const repo = getContentRepository();
+const articles = await repo.listArticles();
+const catalog = await repo.listCatalog();
+const pool = q
+  ? searchCatalog(articles, catalog, q, 'all', reader, { limit: 100000 })
+  : activeChip === 'all'
+    ? []
+    : searchCatalog(articles, catalog, '', chipType(activeChip), reader);
+const counts = new Map<ChipId, number>([['all', pool.length]]);
+for (const chip of SEARCH_CHIPS) counts.set(chip.id, pool.filter((hit) => inChip(hit, chip.id)).length);
+const hits = q ? pool.filter((hit) => inChip(hit, activeChip)).slice(0, 36) : pool;
+// DEC-20261206-01: one surface='results' row per served results page, keyed by
+// search_id so a click (including inside the in-page swap) can attach to it.
+const searchId = q ? await logSearchEvent(q, hits.length, 'results') : null;
+const title = q ? `Search “${q}” · ${SITE.name}` : `Search · ${SITE.name}`;
+const related: SearchHit[] = (hits.length > 0 ? relatedForSearch(hits, catalog, articles) : []).map((entity) => entityHit(entity, reader));
+const chips = hits.length > 0 ? compareGroups(hits, catalog) : [];
+
+const PLURAL: Record<EntityKind, string> = {
+  star: 'stars',
+  site: 'sites',
+  ai: 'AI apps',
+  product: 'toys',
+  game: 'games',
+};
+const seeds = (['star', 'site', 'ai', 'product', 'game'] as EntityKind[])
+  .map((kind) => ({ kind, ids: recentOfKind(catalog, kind).slice(0, 4).map((entity) => entity.slug) }))
+  .filter((seed) => seed.ids.length >= 2);
+---
+<BaseLayout title={title} description="Search stars, sites, AI, toys, games, and stories." reader={reader} noindex>
+  <div class="page search-page" style="padding:20px 0 48px">
+    <p class="kicker">Search</p>
+    <h1>{q ? `Results for “${q}”` : 'Search the desk'}</h1>
+    {q && <p class="meta search-count">{hits.length} {hits.length === 1 ? 'match' : 'matches'} for “{q}”</p>}
+    <form class="home-search" action="/search" method="get" data-astro-reload id="search-form" data-search-swap data-search-region="#search-panel" style="margin-top:16px">
+      <label class="sr-only" for="q">Search</label>
+      <input class="c-input" id="q" name="q" type="search" value={q} placeholder="Stars, sites, toys, VR, games…" />
+      <input type="hidden" name="type" value={activeChip} />
+      <button class="c-btn c-btn--primary" type="submit">Search</button>
+    </form>
+    <div id="search-panel" aria-live="polite">
+      <div class="search-types">
+        <a
+          class="c-chip"
+          href={`/search${q ? `?q=${encodeURIComponent(q)}` : ''}`}
+          data-search-type="all"
+          aria-current={activeChip === 'all' ? 'page' : undefined}
+        >All{q && ` (${counts.get('all') ?? 0})`}</a>
+        {SEARCH_CHIPS.map((chip) => (
+          <a
+            class="c-chip"
+            href={`/search?type=${chip.id}${q ? `&q=${encodeURIComponent(q)}` : ''}`}
+            data-search-type={chip.id}
+            aria-current={activeChip === chip.id ? 'page' : undefined}
+          >{chip.label}{q && ` (${counts.get(chip.id) ?? 0})`}</a>
+        ))}
+      </div>
+      {!q && activeChip === 'all' && (
+        <Fragment>
+          <EmptyState title="Ask for a name" body="Search covers stars, sites, toys, games, AI apps, and stories. Pick a type to browse that slice." />
+          {seeds.length > 0 && (
+            <div class="search-types">
+              {seeds.map((seed) => (
+                <a class="c-btn c-btn--secondary c-btn--small" href={`/compare?ids=${seed.ids.join(',')}`}>{`Compare the ${seed.ids.length} newest ${PLURAL[seed.kind]}`}</a>
+              ))}
+            </div>
+          )}
+        </Fragment>
+      )}
+      {(q || activeChip !== 'all') && hits.length === 0 && <EmptyState title="No matches" body={`Nothing in the catalog matches${q ? ` “${q}”` : ''}. Try a shorter word.`} />}
+      {hits.length > 0 && (
+        <div class:list={['results', hits.length === 4 && 'results--four']} data-search-id={searchId ?? ''}>
+          {hits.map((hit, index) => <HitCard hit={hit} uid={`hit-${index}-${hit.href}`} rank={index + 1} />)}
+        </div>
+      )}
+      {chips.length > 0 && (
+        <div class="search-types compare-band">
+          <span class="kicker">Compare</span>
+          {chips.map((chip) => (
+            <a class="c-chip c-chip--compare" href={`/compare?ids=${chip.ids.join(',')}`}>{chip.label}</a>
+          ))}
+        </div>
+      )}
+      <RelatedRow hits={related} uidPrefix="search-related" title="Related to these results" />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Progressive enhancement only. With JS off, the plain GET form above does
+  // everything; this debounce swaps the #search-panel subtree in place.
+  const DEBOUNCE_MS = 280;
+
+  const form = document.querySelector('[data-search-swap]');
+
+  function regionRoot(): HTMLElement | null {
+    if (!(form instanceof HTMLFormElement)) return null;
+    const selector = form.dataset.searchRegion;
+    if (!selector) return null;
+    return document.querySelector(selector);
+  }
+
+  async function swapResults(formElement: HTMLFormElement, signal: AbortSignal): Promise<'ok' | 'reload' | 'aborted'> {
+    const region = regionRoot();
+    if (!region) return 'reload';
+    const params = new URLSearchParams();
+    for (const [key, value] of new FormData(formElement).entries()) {
+      if (typeof value === 'string' && value) params.append(key, value);
+    }
+    try {
+      const response = await fetch(`/search?${params}`, { signal, credentials: 'same-origin' });
+      if (!response.ok) return 'reload';
+      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const fresh = doc.getElementById('search-panel');
+      if (!fresh) return 'reload';
+      region.replaceChildren(...Array.from(fresh.childNodes));
+      document.title = doc.title;
+      history.replaceState(null, '', `/search?${params}`);
+      return 'ok';
+    } catch (error) {
+      return (error as Error).name === 'AbortError' ? 'aborted' : 'reload';
+    }
+  }
+
+  function currentForm(): HTMLFormElement | null {
+    return form instanceof HTMLFormElement ? form : null;
+  }
+
+  let controller: AbortController | null = null;
+  function run() {
+    const formElement = currentForm();
+    if (!formElement) return;
+    controller?.abort();
+    controller = new AbortController();
+    regionRoot()?.classList.add('is-searching');
+    void swapResults(formElement, controller.signal).then((state) => {
+      regionRoot()?.classList.remove('is-searching');
+      if (state === 'reload') {
+        const params = new URLSearchParams();
+        for (const [key, value] of new FormData(formElement).entries()) {
+          if (typeof value === 'string') params.append(key, value);
+        }
+        window.location.assign(`/search?${params}`);
+      }
+    });
+  }
+
+  if (form instanceof HTMLFormElement) {
+    let timer = 0;
+    const input = form.querySelector<HTMLInputElement>('input[name="q"]');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      run();
+    });
+    input?.addEventListener('input', () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(run, DEBOUNCE_MS);
+    });
+    input?.addEventListener('search', () => {
+      if (input.value === '') run();
+    });
+    regionRoot()?.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const chip = event.target.closest('[data-search-type]');
+      if (!(chip instanceof HTMLElement)) return;
+      event.preventDefault();
+      const nextType = chip.dataset.searchType ?? 'all';
+      const hidden = form.querySelector<HTMLInputElement>('input[name="type"]');
+      if (hidden) hidden.value = nextType;
+      document.querySelectorAll('[data-search-type]').forEach((node) => {
+        const element = node as HTMLElement;
+        if (element.dataset.searchType === nextType) element.setAttribute('aria-current', 'page');
+        else element.removeAttribute('aria-current');
+      });
+      run();
+    });
+  }
+</script>

@@ -1,0 +1,105 @@
+{
+  "slug": "lovense",
+  "type": "product",
+  "name": "Lovense",
+  "url": "https://www.lovense.com/",
+  "affiliate_url": null,
+  "affiliate_status": "program_found_signup_queued",
+  "monetization_methods": [
+    "affiliate"
+  ],
+  "summary": "App-controlled sex-toy brand operated by HYTTO PTE. LTD.: a direct-to-consumer store plus the free Lovense Remote app, which the company has built its long-distance, interactive and cam-sync ecosystem around since 2010.",
+  "tags": [
+    "app",
+    "interactive",
+    "long-distance",
+    "brand"
+  ],
+  "pricing": {
+    "model": "One-time hardware per toy",
+    "free_tier": "Lovense Remote app is free",
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Prices differ per toy and move with seasonal campaigns; no price is carried in this record."
+  },
+  "platforms": [
+    "iOS",
+    "Android",
+    "Bluetooth"
+  ],
+  "score": null,
+  "image": {
+    "src": "/media/entities/products/lovense.jpg",
+    "alt": "Lovense storefront share card: the Lovense wordmark in pink above the line 'Closing the Distance' on a neon-wave background",
+    "source_url": "https://www.lovense.com/",
+    "license": "unverified-tracked",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "App-controlled sex-toy brand: direct-to-consumer store plus the Lovense Remote control app",
+      "source_url": "https://www.lovense.com/",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Operator",
+      "value": "Terms of use define \"Lovense\" as HYTTO PTE. LTD., \"the owner and operator of the websites, products, services, and software applications\"",
+      "source_url": "https://www.lovense.com/terms-and-conditions",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Founded",
+      "value": "Company copy: \"Since 2010, Lovense has not only revolutionized intimacy through technology\"",
+      "source_url": "https://www.lovense.com/sextoys/about-us",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Origin",
+      "value": "Company account: in 2009 the founder was in a long-distance relationship, and the first toys were built to interact with each other and be remotely controlled from the app",
+      "source_url": "https://www.lovense.com/sextoys/about-us",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Control app",
+      "value": "Lovense Remote, described on the storefront as \"Our flagship app with dynamic features\"; the apps section is headed \"All free apps that support Lovense toys\"",
+      "source_url": "https://www.lovense.com/",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Ecosystem",
+      "value": "Storefront \"Possibilities\" menu, under the heading \"Interactive Experiences\": Interactive Gaming, Interactive Adult Content, Generate Vibes with Lovense AI Sync, Erotic Audio Stories, Lovense AI Doll; under the heading \"Connection & Control\": Long-Distance Play, Toy Sync",
+      "source_url": "https://www.lovense.com/",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Product range",
+      "value": "Storefront lists Lush 4, Lush Mini, Lush 3, Lush 2, Lush Anal, Ferri, Hush 2, Domi 2, Gemini, Flexer, Nora, Osci 3, Ridge, Ambi, Spinel, Fizz, Mission 2, Velvo, Glint, Dolce, Lapis, Hyphy, Vulse, Exomoon and Tenera 2",
+      "source_url": "https://www.lovense.com/sextoys/about-us",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Press room",
+      "value": "Newsroom at /sextoys/press-room (HTTP 200) with a documented \"Download Lovense Press Kit\" link pointing to a public Google Drive folder",
+      "source_url": "https://www.lovense.com/sextoys/press-room",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "2026 seasonal sale",
+      "value": "Black Friday / Cyber Week campaign runs on a standalone landing page at /black-friday-cyber-monday-sex-toy-deals; the 2026-12-02 read served the title \"Cyber Week Deals 2026: Up to 60% Off + Free Toy\" and the H1 \"Cyber Week 2026: Up to 60% Off Sex Toys + a Free Toy\"",
+      "source_url": "https://www.lovense.com/black-friday-cyber-monday-sex-toy-deals",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-12-04"
+}

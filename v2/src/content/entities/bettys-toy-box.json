@@ -1,0 +1,57 @@
+{
+  "slug": "bettys-toy-box",
+  "type": "site",
+  "name": "Betty's Toy Box",
+  "url": "https://www.bettystoybox.com/",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [],
+  "summary": "US online sex-toy boutique and AVN Awards 2027 Best Web Retail Store nominee; self-described women-owned, family-run, sex-positive.",
+  "tags": [
+    "retail",
+    "toys",
+    "storefront",
+    "awards"
+  ],
+  "pricing": {
+    "model": "Retail storefront",
+    "free_tier": null,
+    "from_price": null,
+    "currency": null,
+    "plans": [],
+    "notes": null
+  },
+  "platforms": [
+    "Web"
+  ],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": null,
+  "portrait_note": "portrait_missing",
+  "nominations": [
+    {
+      "award": "AVN Awards",
+      "year": 2027,
+      "category": "Best Web Retail Store",
+      "status": "nominated"
+    }
+  ],
+  "facts": [
+    {
+      "key": "AVN nomination",
+      "value": "AVN Awards 2027 Best Web Retail Store nominee (RETAIL section of the official nominees page)",
+      "source_url": "https://awards.avn.com/nominees/2027",
+      "checked": "2026-11-29",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Self-description",
+      "value": "Describes itself as a women-owned, family-run sex-positive boutique; free US shipping on orders $75+; storefront content served 2026-11-29",
+      "source_url": "https://www.bettystoybox.com/",
+      "checked": "2026-11-29",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-29"
+}

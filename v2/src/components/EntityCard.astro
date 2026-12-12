@@ -1,0 +1,85 @@
+---
+import MediaFrame from './MediaFrame.astro';
+import type { EntityCard as EntityCardModel } from '../lib/content/types';
+
+interface Props {
+  card: EntityCardModel;
+  uid: string;
+  /** Single-category rails drop the repeating section kicker. */
+  showKicker?: boolean;
+  /** Informative replacement for the generic type kicker (e.g. local vs cloud). */
+  kickerOverride?: string;
+  /** Tags that repeat the section and should not be rendered as pills. */
+  dropTags?: string[];
+}
+const { card, uid, showKicker = true, kickerOverride, dropTags = [] } = Astro.props;
+const isStar = card.type === 'star';
+const META_FLAGS = new Set(['awards', 'solo', 'hall of fame', 'trans']);
+const visibleTags = card.tags.filter((tag) => !dropTags.includes(tag.toLowerCase()));
+const starTags = isStar
+  ? visibleTags.filter((tag) => !META_FLAGS.has(tag.toLowerCase())).slice(0, 2)
+  : visibleTags.slice(0, 2);
+const extraTags = isStar ? 0 : Math.max(0, visibleTags.length - 2);
+const movedFlags = isStar
+  ? card.tags.filter((tag) => META_FLAGS.has(tag.toLowerCase())).map((tag) => tag.charAt(0).toUpperCase() + tag.slice(1))
+  : [];
+const metaText = [card.meta, ...movedFlags].filter(Boolean).join(' · ');
+const cardMeta = isStar ? metaText : trimAtSeparator(metaText, 34);
+const domain = card.type === 'ai_app' || card.type === 'frontend' ? hostOf(card.image?.source_url) : null;
+
+function hostOf(url: string | undefined): string | null {
+  if (!url) return null;
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+}
+
+function trimAtSeparator(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const parts = text.split(' · ');
+  let out = '';
+  for (const part of parts) {
+    const next = out ? `${out} · ${part}` : part;
+    if (next.length > max) break;
+    out = next;
+  }
+  return out ? `${out}…` : `${text.slice(0, max)}…`;
+}
+const scoreBand = card.score === null
+  ? null
+  : card.score >= 8.5
+    ? 'great'
+    : card.score >= 7.5
+      ? 'good'
+      : card.score >= 6
+        ? 'mid'
+        : 'low';
+---
+<article class:list={['profile-card', isStar ? 'profile-card--star' : 'profile-card--brand']}>
+  <div class="profile-media-wrap">
+    <MediaFrame media={card.media} topic={card.topic} uid={uid} />
+    {card.score !== null && scoreBand && (
+      <span class:list={['profile-score', `profile-score--${scoreBand}`]} title={`Pulse score ${card.score.toFixed(1)} out of 10`}>
+        <b>{card.score.toFixed(1)}<span class="profile-score-max">/10</span></b>
+        <span class="sr-only">Pulse score {card.score.toFixed(1)} out of 10</span>
+      </span>
+    )}
+    {card.score === null && !isStar && (
+      <span class="profile-score profile-score--na">Not scored</span>
+    )}
+  </div>
+  <a class:list={['card-body', card.media.state !== 'withheld' && 'card-stretch']} href={card.href}>
+    {showKicker && <span class="kicker">{kickerOverride ?? card.kicker}</span>}
+    <strong class="card-title clamp-2">{card.title}</strong>
+    {domain && <span class="card-domain">{domain}</span>}
+    <span class="meta">{cardMeta}</span>
+    {starTags.length > 0 && (
+      <span class="tag-row">
+        {starTags.map((tag) => <span class="c-chip">{tag}</span>)}
+        {extraTags > 0 && <span class="c-chip c-chip--more">+{extraTags}</span>}
+      </span>
+    )}
+  </a>
+</article>

@@ -1,0 +1,57 @@
+{
+  "slug": "steam-frame",
+  "type": "game",
+  "name": "Valve Steam Frame",
+  "url": "https://store.steampowered.com/hardware/steamframe",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [],
+  "summary": "Valve's standalone VR headset running SteamOS: 2160x2160 LCD per eye, 72-144 Hz, Snapdragon 8 Gen 3, Wi-Fi 7 and an included wireless adapter, sold by waitlist only.",
+  "tags": [
+    "vr",
+    "hardware",
+    "headsets",
+    "steamos"
+  ],
+  "pricing": {
+    "model": "Hardware (waitlist only)",
+    "free_tier": null,
+    "from_price": "$1,059",
+    "currency": "USD",
+    "plans": [],
+    "notes": "256GB Kit $1,059; 1TB Kit $1,299 (as-seen 2026-12-02). The page says join the waitlist; no buy-now or pre-order."
+  },
+  "platforms": [
+    "Standalone VR (SteamOS)"
+  ],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": null,
+  "portrait_note": "portrait_missing",
+  "nominations": [],
+  "facts": [
+    {
+      "key": "Availability",
+      "value": "Sold by waitlist only: 256GB Kit $1,059, 1TB Kit $1,299; the page says 'join the waitlist', never buy now or pre-order",
+      "source_url": "https://store.steampowered.com/hardware/steamframe",
+      "checked": "2026-12-02",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Specs",
+      "value": "4nm Snapdragon 8 Gen 3, 16GB LPDDR5X, 256GB UFS plus microSD, 21.6Wh battery, 2160x2160 LCD per eye, 72-144Hz (144 experimental), inside-out tracking, Wi-Fi 7, wireless adapter (Wi-Fi 6E) included, Bluetooth 5.4, SteamOS 3, 6-DOF controllers, Half-Life: Alyx included; power supply not included ($29 accessory)",
+      "source_url": "https://store.steampowered.com/hardware/steamframe",
+      "checked": "2026-12-02",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Player support",
+      "value": "Whirligig is the only player with a first-party Steam Frame claim - standalone Android version in betas from v5.8002, current beta v5.81074 (2026-11-29); DeoVR does not list Steam Frame as supported as of 2026-12-02",
+      "source_url": "https://store.steampowered.com/feeds/news/app/451650/",
+      "checked": "2026-12-02",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-12-02"
+}

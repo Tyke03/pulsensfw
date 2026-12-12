@@ -1,0 +1,61 @@
+{
+  "slug": "tony-carrera",
+  "type": "star",
+  "name": "Tony Carrera",
+  "url": "http://www.wikidata.org/entity/Q3531717",
+  "affiliate_url": null,
+  "affiliate_status": "needs_search",
+  "monetization_methods": [
+    "referral"
+  ],
+  "summary": "Tony Carrera — French pornographic actor (b. 1970).",
+  "tags": [
+    "performer",
+    "veteran"
+  ],
+  "ranking_rationale": "Verified performer record anchored by adult database identifiers on Wikidata and a license-clean Wikimedia Commons SFW solo portrait.",
+  "pricing": {
+    "model": "Varies by platform",
+    "free_tier": null,
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "No single public price. Check the performer’s current platform pages."
+  },
+  "platforms": [],
+  "score": null,
+  "pros": [],
+  "cons": [],
+  "image": {
+    "src": "/media/entities/stars/tony-carrera.jpg",
+    "alt": "SFW portrait of Tony Carrera",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tony_Carrera_Gonzo2.jpg",
+    "license": "cc-by-sa-4.0",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Wikidata ID",
+      "value": "Q3531717 (France)",
+      "source_url": "http://www.wikidata.org/entity/Q3531717",
+      "checked": "2026-11-30",
+      "evidence_type": "aggregator"
+    },
+    {
+      "key": "Born",
+      "value": "1970",
+      "source_url": "http://www.wikidata.org/entity/Q3531717",
+      "checked": "2026-11-30",
+      "evidence_type": "aggregator"
+    },
+    {
+      "key": "Career timeline",
+      "value": "Credits 1998–2024",
+      "source_url": "https://www.iafd.com/ramesearch.asp?searchtype=comprehensive&searchstring=Tony%20Carrera",
+      "checked": "2026-12-06",
+      "evidence_type": "aggregator",
+      "notes": "IAFD Start 1998 / End 2024; 528 titles"
+    }
+  ],
+  "updated": "2026-11-30"
+}

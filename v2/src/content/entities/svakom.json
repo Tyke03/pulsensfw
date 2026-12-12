@@ -1,0 +1,105 @@
+{
+  "slug": "svakom",
+  "type": "product",
+  "name": "SVAKOM",
+  "url": "https://www.svakom.com/",
+  "affiliate_url": null,
+  "affiliate_status": "program_found_signup_queued",
+  "monetization_methods": [
+    "affiliate"
+  ],
+  "summary": "Sex-toy brand founded in the USA in 2012 by David Yu, selling its own vibrator, masturbator and app-controlled lines direct through svakom.com and pairing them with the KooSync app.",
+  "tags": [
+    "app",
+    "interactive",
+    "affiliate-program",
+    "brand"
+  ],
+  "pricing": {
+    "model": "One-time hardware per toy",
+    "free_tier": null,
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Prices differ per product and move with storewide offers; no price is carried in this record."
+  },
+  "platforms": [
+    "iOS",
+    "Android",
+    "Bluetooth"
+  ],
+  "score": null,
+  "image": {
+    "src": "/media/entities/products/svakom.jpg",
+    "alt": "SVAKOM brand campaign image: the SVAKOM wordmark above three women in white robes holding wine glasses and a \"FEEL GOOD\" cushion",
+    "source_url": "https://www.svakom.com/",
+    "license": "unverified-tracked",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "Sex-toy brand selling its own product lines direct through svakom.com",
+      "source_url": "https://www.svakom.com/",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Legal entity",
+      "value": "Storefront footer reads \"© 2026 SVAKOM by SVAKOM DESIGN USA LIMITED\"",
+      "source_url": "https://www.svakom.com/",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Founded",
+      "value": "Company About page: \"Founded in the USA in 2012 by David Yu\"",
+      "source_url": "https://www.svakom.com/pages/about-us",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Name meaning",
+      "value": "Company About page: \"SVAKOM means 'to everyone' in several Slavic languages\"",
+      "source_url": "https://www.svakom.com/pages/about-us",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "First product",
+      "value": "Company says it started with Siime Eye, which it calls \"the world's first vibrator with an internal camera\" — the brand's own claim, not independently verified",
+      "source_url": "https://www.svakom.com/pages/about-us",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Control app",
+      "value": "KooSync app; the storefront navigation pairs it with \"FeelXVideos Free Content\" and the footer carries Google Play and App Store download links",
+      "source_url": "https://www.svakom.com/",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Product families",
+      "value": "Navigation lists Female Sex Toys, Male Sex Toys, Sex Toys for Couples, App Toys, Interactive Sex Toys, Remote-control Toys, Accessories, Vibrators, Masturbator, Anal Toys and Perineum Toys",
+      "source_url": "https://www.svakom.com/",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Affiliate program",
+      "value": "Self-serve affiliate page at /pages/svakom-world (HTTP 200): \"Join the SVAKOM Affiliate Program — Creators, influencers, and industry professionals ... are invited to join\"",
+      "source_url": "https://www.svakom.com/pages/svakom-world",
+      "checked": "2026-12-04",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Trade presence",
+      "value": "Co-presenter, with Kaotik, of the 2027 XMA Pleasure & Retail edition on 2027-01-09 at Avalon Hollywood",
+      "source_url": "https://www.xbiz.com/news/302086/2027-xma-nominees-announced",
+      "checked": "2026-12-04",
+      "evidence_type": "press"
+    }
+  ],
+  "updated": "2026-12-04"
+}

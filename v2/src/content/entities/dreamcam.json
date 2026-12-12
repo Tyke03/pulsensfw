@@ -1,0 +1,80 @@
+{
+  "slug": "dreamcam",
+  "type": "site",
+  "name": "DreamCam",
+  "url": "https://dreamcam.com",
+  "affiliate_url": null,
+  "affiliate_status": "program_found_signup_queued",
+  "monetization_methods": [
+    "affiliate"
+  ],
+  "summary": "Dedicated stereoscopic 180-degree 3D VR live webcam platform streaming interactive Lovense-synced cam rooms directly into Meta Quest & WebXR headsets.",
+  "tags": [
+    "vr",
+    "cams",
+    "live",
+    "interactive"
+  ],
+  "ranking_rationale": "True stereoscopic 3D 180°/4K live VR webcam streams viewable directly in Quest Browser or DeoVR, weighed against smaller simultaneous 3D VR broadcaster count than 2D mega-sites.",
+  "pricing": {
+    "model": "Token-based live VR cams",
+    "free_tier": "Free open VR rooms + paid tokens",
+    "from_price": null,
+    "currency": "USD",
+    "plans": [],
+    "notes": "Pricing and promos change frequently; verify directly at official checkout."
+  },
+  "platforms": [
+    "Web",
+    "Meta Quest",
+    "PCVR"
+  ],
+  "score": 8.2,
+  "pros": [
+    "True stereoscopic 3D 180°/4K live VR webcam streams viewable directly in Quest Browser or DeoVR",
+    "Real-time Lovense interactive toy tipping inside VR",
+    "Free open VR lobby previews before tipping tokens"
+  ],
+  "cons": [
+    "Smaller simultaneous 3D VR broadcaster count than 2D mega-sites",
+    "Requires strong Wi-Fi bandwidth for smooth 4K VR live decoding"
+  ],
+  "image": {
+    "src": "/media/entities/sites/dreamcam.webp",
+    "alt": "DreamCam logo and brand card",
+    "source_url": "https://dreamcam.com",
+    "license": "brand-kit",
+    "nsfw": false
+  },
+  "facts": [
+    {
+      "key": "Category",
+      "value": "VR Studio",
+      "source_url": "https://dreamcam.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Access model",
+      "value": "Token-based live VR cams",
+      "source_url": "https://dreamcam.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Platforms",
+      "value": "Web, Meta Quest, PCVR",
+      "source_url": "https://dreamcam.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    },
+    {
+      "key": "Primary domain",
+      "value": "dreamcam.com",
+      "source_url": "https://dreamcam.com",
+      "checked": "2026-11-30",
+      "evidence_type": "first_party"
+    }
+  ],
+  "updated": "2026-11-30"
+}

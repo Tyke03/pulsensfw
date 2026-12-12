@@ -1,0 +1,79 @@
+---
+title: "Apple's new age-rating questionnaire pulls AI companion apps toward 18+ — what changes by January 12, 2027"
+dek: "Apple has added two new content descriptors to the App Store age-rating questionnaire, and its own definition of one — \"Dating and Relationships\" — explicitly covers \"a virtual companion that engages a user in sexual or romantic content.\" Declaring it floors an app's rating at 18+, and in three countries the store already blocks under-18 downloads of 18+ apps by default. What changes by January 12, 2027, and what Apple still hasn't said."
+topic: news
+kind: news
+publishedAt: "2026-11-30"
+updatedAt: "2026-11-30"
+badges: ["new"]
+author: "Pulse Desk"
+kicker: "News · AI Companions · November 30, 2026"
+readingMinutes: 6
+placement: none
+rails: ["latest","trending"]
+tags: ["news", "app-store", "age-rating", "apple"]
+cover: {"alt": "PulseNSFW news category cover", "url": "/media/categories/news/cover.png", "license": "brand-kit", "explicit": false, "credit": "PulseNSFW brand kit"}
+entities: ["character-ai"]
+sources: [{"label": "Apple Developer News item \"Upcoming: New age rating content descriptors in App Store Connect,\" dated November 2, 2026 - the two new descriptors, the verbatim \"Dating and Relationships\" definition (\"a virtual companion that engages a user in sexual or romantic content\"), the verbatim 18+ floor, the Shared Location softer line, the Brazil MJSP route, the January 12, 2027 all-apps deadline, and the absence of any stated consequence for missing it", "url": "https://developer.apple.com/news/?id=yxkh08us", "checked": "2026-11-30"}, {"label": "App Store Connect release notes - November 19, 2026 entry: the two content descriptors live in the Age Rating questionnaire; Brazil auto-assignment (A16/A18); the January 12, 2027 deadline restated", "url": "https://developer.apple.com/help/app-store-connect/release-notes/", "checked": "2026-11-30"}, {"label": "Apple age assurance frameworks Q&A - \"If my app is rated 18+, do I still need to implement the Declared Age Range API? Yes...\", \"Yes, developers are responsible for their own age restrictions\", and the iOS 18/iPadOS 18-or-earlier accounts item", "url": "https://developer.apple.com/support/age-assurance/", "checked": "2026-11-30"}, {"label": "Apple Developer News, February 24, 2026 - verbatim: \"Apple will block users in Australia, Brazil, and Singapore from downloading apps rated 18+ unless they have been confirmed to be adults through reasonable methods. The App Store will perform this confirmation automatically.\"; Utah (May 6, 2026) and Louisiana (July 1, 2026) account age categories", "url": "https://developer.apple.com/news/?id=f5zj08ey", "checked": "2026-11-30"}, {"label": "Apple iTunes search API, US storefront, fetched 2026-11-30 - \"Character AI: Chat, Talk, Text\" (Character Technologies, Inc.), trackId 1671705818, contentAdvisoryRating \"17+\"", "url": "https://itunes.apple.com/search?term=character.ai&entity=software&country=us&limit=5", "checked": "2026-11-30"}, {"label": "Press and analysis (aggregator leads, attributed only): The Verge (Nov 3), PCMag/Gizmodo (Nov 3, no stated consequence for missing Jan 12), JR Devhub (Nov 8, prior-deadline consequence was update-submission interruption), Agentic-affairs (Nov 3, self-declared questionnaire, AU/BR/SG the enforcement exception)", "url": "https://www.theverge.com/tech/1025185/apple-app-store-age-rating-dating-apps-ai-companion", "checked": "2026-11-30"}, {"label": "pulsensfw.com sitemap and coverage records, fetched 2026-11-30 - 3,324 URLs, no prior story on the age-rating descriptors; /ai/character-ai and the removal-wave stories live", "url": "https://pulsensfw.com/sitemap.xml", "checked": "2026-11-30"}]
+checkedAt: "2026-11-30"
+---
+
+Apple is re-shelving [its App Store](https://www.apple.com/app-store/), not removing anything from it. On November 2, 2026, Apple told developers that the age-rating questionnaire in App Store Connect - the form every app fills out - would gain two new content descriptors, with declarations due from every app by **January 12, 2027**. The one that matters to this desk is "Dating and Relationships," whose Apple definition, verbatim:
+
+> "Dating and Relationships: Features that enable dating or relationship connections between real people and/or a virtual companion that engages a user in sexual or romantic content."
+
+By Apple's wording, the descriptor covers AI companion apps - and declaring it has a hard consequence: "Apps that include Dating and Relationships receive a minimum age rating of 18+."
+
+Nothing is removed by this rule - it re-shelves apps. Here is what changes, where the 18+ label already bites, and what Apple has left unsaid, all checked today against Apple's own pages.
+
+## The two new questions on Apple's form
+
+The questionnaire now asks developers to declare whether their app includes:
+
+- **Shared Location** - "Sharing of real-world location with another person or group."
+- **Dating and Relationships** - the definition quoted above.
+
+One date quirk we won't paper over: Apple's November 2 notice says the descriptors arrive "Starting November 16, 2026," while the App Store Connect release notes log the go-live under **November 19, 2026**. Both dates are Apple's own, and neither page explains the gap. Either way, the form is live now: declarations are required "when submitting an app update or making changes to your age rating questionnaire," and by January 12, 2027 for all apps.
+
+## What declaring "Dating and Relationships" does
+
+Two things, both stated by Apple:
+
+1. **It floors the rating at 18+.** That is Apple's verbatim language, not our inference. The other new descriptor is softer: "Apps that include Shared Location may not have an impact on their minimum age rating in some regions."
+2. **In Brazil, it triggers local ratings law.** Declaring either descriptor auto-assigns A16 or A18 in Brazil; a developer that believes its app qualifies for less can request an official rating directly from Brazil's Ministry of Justice and Public Security (MJSP).
+
+Apple does not say what happens if a developer *doesn't* declare a feature it has. The questionnaires have long been substantially self-declared - a pressure point analysts flagged this month - and Apple's announcement describes no new verification system.
+
+## Where 18+ already blocks downloads - and where it doesn't
+
+This is the difference between a label and a lock:
+
+**In Australia, Brazil and Singapore, the lock is real and Apple turns it.** Since **February 24, 2026**, Apple states verbatim: "Apple will block users in Australia, Brazil, and Singapore from downloading apps rated 18+ unless they have been confirmed to be adults through reasonable methods. The App Store will perform this confirmation automatically." Developers there "may have separate obligations to independently confirm" their users are adults.
+
+**In the US and most other regions, 18+ is a store label, not an automatic in-app gate.** Apple's age-assurance Q&A is explicit: "If my app is rated 18+, do I still need to implement the Declared Age Range API? Yes. In regions where legally required, you need to check the age of the people using your app with the Declared Age Range API." And the responsibility line: "Yes, developers are responsible for their own age restrictions." Elsewhere the label works through parental controls like Screen Time, where a child can request a parent's exception to download a restricted app.
+
+Two more boundaries, both Apple's own: new Apple Accounts in **Utah** (May 6, 2026) and **Louisiana** (July 1, 2026) get law-driven age categories shared with apps through the Declared Age Range API - tooling, not store blocking. And accounts on **iOS 18 and iPadOS 18 or earlier**, "including adult and child accounts for kids and teens," won't be affected.
+
+## What it means for companion apps like Character.AI
+
+The flagship example sits below the line today. Apple's own storefront API shows [Character.AI](https://character.ai/)'s US listing - "Character AI: Chat, Talk, Text" by Character Technologies, Inc. - rated **17+** at our fetch on November 30, 2026. That can change only if its developer declares the Dating and Relationships descriptor, which would floor it at 18+ in every storefront. **Nobody can say which apps will declare what, and we won't pretend to know.** Our [Character.AI profile](/ai/character-ai) covers the platform itself.
+
+Context we refuse to connect: several AI companion apps left the App Store this fall - we covered that wave, including our [Chai status check](/story/chai-app-store-removal-october-2026) - and no cause was ever stated. Those removals predate this questionnaire; we don't tie them to it.
+
+## What Apple still hasn't said
+
+What happens to an app that misses January 12, 2027? Apple has said nothing: neither the November 2 notice nor the release-notes entry states a consequence for missing the deadline. Press reports flagged the same gap (PCMag/Gizmodo), and one developer-side analysis notes that for the two prior questionnaire deadlines, Apple's stated consequence was only an interruption when submitting updates. Anyone telling you apps "will be removed on January 13" is guessing.
+
+## What to do now
+
+- **If you use an AI companion app on iPhone:** nothing changes on your phone today. Expect some ratings to move to 18+ by January 12, and watch for new in-app age checks where law requires them.
+- **If you're a parent:** the 18+ label is enforced automatically only in Australia, Brazil and Singapore. Elsewhere, set Screen Time app restrictions - and expect an exception request if your child wants a re-rated app.
+- **If you build companion apps:** the declarations are due with your next app update, or by January 12 for all apps. Don't count on the deadline slipping; don't assume missing it means removal - Apple hasn't said that.
+
+## Keep exploring
+
+More like this: check out our other [AI companion guides and news](/ai). Also looking for a new site? Try <a href="/go/spicychat" rel="sponsored noopener noreferrer">SpicyChat</a>.
+
+---
+
+*Disclosure: some links on this page are affiliate links; we may earn a commission if you sign up through them.*
